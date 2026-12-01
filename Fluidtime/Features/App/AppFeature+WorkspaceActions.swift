@@ -7,6 +7,12 @@ extension AppFeature {
         case .openMainWindow:
             state.isMenuBarPresented = false
             return .run { [system] _ in await system.openMainWindow() }
+        case .unlockInvoice:
+            guard state.workspace.tab == .invoice, state.lastSynced != nil, let user = state.user else { return .none }
+            return .send(.earnings(.interface(.unlockInvoice(
+                useSavedRate: state.preferences.workspace.earningsEnabled,
+                calendar: user.calendar
+            ))))
         case let .workspacePreferencesChanged(value):
             var value = value
             value.dailyGoalHours = value.dailyGoalHours.isFinite ? max(0, min(value.dailyGoalHours, 24)) : 0
@@ -14,8 +20,9 @@ extension AppFeature {
             value.idleReminderMinutes = max(0, value.idleReminderMinutes)
             value.longTimerReminderHours = max(0, value.longTimerReminderHours)
             value.lunchWindow = value.lunchWindow.normalized
+            let earningsChanged = state.preferences.workspace.earningsEnabled != value.earningsEnabled
             state.preferences.workspace = value
-            if !value.earningsEnabled {
+            if earningsChanged {
                 state.earnings = EarningsFeature.State(accountScope: state.accountScope)
                 return .merge(persistWorkspace(state), .send(.earnings(.interface(.lock))))
             }
@@ -47,10 +54,15 @@ extension AppFeature {
         }
     }
 
-    func concealOverviewEarningsIfNeeded(_ state: State) -> Effect<Action> {
-        let isHidden = state.workspace.tab != .overview
-        let hasPrivateState = state.earnings.surface == .preview || state.earnings.pendingSurface == .preview
-        return isHidden && hasPrivateState ? .send(.earnings(.interface(.conceal(.preview)))) : .none
+    func concealWorkspaceEarningsIfNeeded(_ state: State) -> Effect<Action> {
+        switch state.earnings.surface ?? state.earnings.pendingSurface {
+        case .preview where (state.workspace.tab ?? .overview) != .overview:
+            .send(.earnings(.interface(.conceal(.preview))))
+        case .invoice where state.workspace.tab != .invoice:
+            .send(.earnings(.interface(.conceal(.invoice))))
+        default:
+            .none
+        }
     }
 
     private func startPreset(_ preset: TimerPreset, state: inout State) -> Effect<Action> {

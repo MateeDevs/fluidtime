@@ -50,6 +50,7 @@ extension AppFeature.Action {
         case openInstanceTapped
         case quitTapped
         case openMainWindow
+        case unlockInvoice
         case projectVisibilityChanged(String, isVisible: Bool)
         case allProjectsVisibilityChanged(isVisible: Bool)
         case workspacePreferencesChanged(WorkspacePreferences)

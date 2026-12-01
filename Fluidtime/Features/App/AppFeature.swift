@@ -190,7 +190,7 @@ struct AppFeature {
                     state.workspace.tab = WorkspaceFeature.Tab(rawValue: navigation.destination) ?? .overview
                     state.workspace.showsSidebar = navigation.showsSidebar ?? true
                 }
-                return .none
+                return concealWorkspaceEarningsIfNeeded(state)
             case .workspace(.view(.binding(\.tab))),
                  .workspace(.view(.binding(\.columnVisibility))),
                  .workspace(.view(.toggleSidebar)),
@@ -200,7 +200,7 @@ struct AppFeature {
                     destination: (state.workspace.tab ?? .overview).rawValue,
                     showsSidebar: state.workspace.showsSidebar
                 )
-                return .merge(persistWorkspace(state), concealOverviewEarningsIfNeeded(state))
+                return .merge(persistWorkspace(state), concealWorkspaceEarningsIfNeeded(state))
             case .workspace: return .none
             case let .reminderInputReceived(id, seconds):
                 return handleReminder(entryId: id, idleSeconds: seconds, state: &state)
@@ -208,7 +208,7 @@ struct AppFeature {
                 return setProjectVisibility([id], isVisible: isVisible, state: &state)
             case let .view(.allProjectsVisibilityChanged(isVisible)):
                 return setProjectVisibility(Set(state.availableProjects.map(\.id)), isVisible: isVisible, state: &state)
-            case .view(.openMainWindow), .view(.workspacePreferencesChanged),
+            case .view(.openMainWindow), .view(.unlockInvoice), .view(.workspacePreferencesChanged),
                  .view(.pinEntry), .view(.startPreset), .view(.removePreset),
                  .view(.dismissReminder):
                 guard case let .view(viewAction) = action else { return .none }

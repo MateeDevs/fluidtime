@@ -20,7 +20,7 @@ struct WorkspaceCommands: Commands {
     }
 
     private var canExport: Bool {
-        canUseWorkspace && store?.isBusy == false && store?.lastSynced != nil
+        canUseWorkspace && store?.isBusy == false && store?.lastSynced != nil && store?.workspace.tab != .invoice
     }
 
     var body: some Commands {

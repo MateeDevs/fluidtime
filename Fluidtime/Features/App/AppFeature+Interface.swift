@@ -44,9 +44,12 @@ extension AppFeature {
             guard state.isMainWindowOpen != isOpen else { return .none }
             state.isMainWindowOpen = isOpen
             let showDock = state.showsDockIcon
-            let hasPrivateValues = state.earnings.surface == .preview || state.earnings.pendingSurface == .preview
-            let privacy: Effect<Action> = !isOpen && hasPrivateValues
-                ? .send(.earnings(.interface(.conceal(.preview)))) : .none
+            let surface = state.earnings.surface ?? state.earnings.pendingSurface
+            let privacy: Effect<Action> = if !isOpen, let surface, surface != .settings {
+                .send(.earnings(.interface(.conceal(surface))))
+            } else {
+                .none
+            }
             return .merge(privacy, .run { [system] _ in await system.setDockIconVisible(showDock) })
         case let .editorPresentationChanged(isOpen):
             guard state.isEditorPresented != isOpen else { return .none }

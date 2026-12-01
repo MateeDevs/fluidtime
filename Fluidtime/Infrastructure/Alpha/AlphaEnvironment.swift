@@ -9,6 +9,7 @@
         private let savedConnection: LockIsolated<Connection?>
         private let savedPreferences: LockIsolated<AppPreferences>
         private let rates = LockIsolated<[String: EarningsSettings]>([:])
+        private let invoiceAdditions = LockIsolated<[String: [InvoiceAddition]]>([:])
         private let loginEnabled = LockIsolated(false)
 
         init(now: Date = .now) throws {
@@ -34,6 +35,10 @@
             dependencies.earnings = EarningsClient(
                 load: { rates.value[$0] ?? EarningsSettings(currency: "USD", hourlyRate: 25) },
                 save: { scope, settings in rates.withValue { $0[scope] = settings } }
+            )
+            dependencies.invoiceAdditions = InvoiceAdditionsClient(
+                load: { invoiceAdditions.value[$0] ?? [] },
+                save: { scope, additions in invoiceAdditions.withValue { $0[scope] = additions } }
             )
             dependencies.biometrics = BiometricsClient(authenticate: { true })
             dependencies.loginItem = LoginItemClient(

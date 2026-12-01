@@ -61,7 +61,7 @@ extension WorkspaceFeature {
     }
 
     enum Tab: String, CaseIterable, Identifiable {
-        case overview, history, analysis, daily
+        case overview, history, analysis, daily, invoice
         var id: Self {
             self
         }
@@ -72,6 +72,7 @@ extension WorkspaceFeature {
             case .history: .workspaceHistory
             case .analysis: .overviewCharts
             case .daily: .analyticsDailyDetails
+            case .invoice: .invoiceTitle
             }
         }
 
@@ -81,6 +82,7 @@ extension WorkspaceFeature {
             case .history: "2"
             case .analysis: "3"
             case .daily: "4"
+            case .invoice: "5"
             }
         }
 
@@ -90,6 +92,7 @@ extension WorkspaceFeature {
             case .history: "list.bullet.rectangle"
             case .analysis: "chart.xyaxis.line"
             case .daily: "calendar"
+            case .invoice: "doc.text"
             }
         }
     }

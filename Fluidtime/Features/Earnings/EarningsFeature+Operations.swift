@@ -2,26 +2,25 @@ import ComposableArchitecture
 import Foundation
 
 extension EarningsFeature {
-    func unlock(_ surface: Surface, state: inout State) -> Effect<Action> {
+    func unlock<Value: Sendable>(
+        _ surface: Surface, state: inout State, load: @escaping @Sendable (String) async throws -> Value,
+        response: @escaping @Sendable (UUID, Result<Value?, Failure>) -> Action
+    ) -> Effect<Action> {
+        guard !state.accountScope.isEmpty, state.operation == nil else { return .none }
         let id = uuid()
         let scope = state.accountScope
-        state.settings = nil
-        state.savedSettings = nil
-        state.surface = nil
-        state.pendingSurface = surface
-        state.operation = id
-        state.error = nil
+        state = State(accountScope: scope, pendingSurface: surface, operation: id)
         return .merge(
-            .run { [biometrics, earnings] send in
+            .run { [biometrics] send in
                 do {
                     let authenticated = try await biometrics.authenticate()
                     try Task.checkCancellation()
-                    let settings = try authenticated ? earnings.load(scope) : nil
+                    let value = try await authenticated ? load(scope) : nil
                     try Task.checkCancellation()
-                    await send(.unlockResponse(id, .success(settings)))
+                    await send(response(id, .success(value)))
                 } catch {
                     guard !Task.isCancelled else { return }
-                    await send(.unlockResponse(id, .failure(Failure(error))))
+                    await send(response(id, .failure(Failure(error))))
                 }
             }.cancellable(id: CancelID.operation, cancelInFlight: true),
             progress(id)
@@ -55,7 +54,13 @@ extension EarningsFeature {
         )
     }
 
-    private func progress(_ id: UUID) -> Effect<Action> {
+    func finishOperation(_ state: inout State) -> Effect<Action> {
+        state.operation = nil
+        state.showsProgress = false
+        return .cancel(id: CancelID.progress)
+    }
+
+    func progress(_ id: UUID) -> Effect<Action> {
         .run { [clock] send in
             try await clock.sleep(for: .seconds(2))
             await send(.showProgress(id))

@@ -32,7 +32,7 @@ struct AnalyticsView: View {
                         case .daily:
                             DailyAnalysisTable(days: analysis.days)
                                 .environment(\.timeZone, store.calendar.timeZone)
-                        case .history:
+                        case .history, .invoice:
                             EmptyView()
                         }
                     }

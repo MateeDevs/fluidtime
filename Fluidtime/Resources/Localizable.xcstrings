@@ -6479,19 +6479,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show your hourly rate or earnings preview"
+            "value": "Access your private financial information"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zobrazení hodinové sazby nebo odhadu výdělku"
+            "value": "Přístup k soukromým finančním údajům"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zobrazenie hodinovej sadzby alebo odhadu zárobku"
+            "value": "Prístup k súkromným finančným údajom"
           }
         }
       }
@@ -7212,6 +7212,678 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zbaliť časovač"
+          }
+        }
+      }
+    },
+    "invoice.title": {
+      "extractionState": "manual",
+      "comment": "Sidebar destination and native window title.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invoice"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faktura"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faktúra"
+          }
+        }
+      }
+    },
+    "invoice.locked": {
+      "extractionState": "manual",
+      "comment": "Title shown before authentication.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invoice is locked"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faktura je zamčená"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faktúra je zamknutá"
+          }
+        }
+      }
+    },
+    "invoice.privacyHelp": {
+      "extractionState": "manual",
+      "comment": "Explanation on the locked Invoice screen.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Touch ID to view your invoice hours and saved additions."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hodiny k fakturaci a uložené položky zobrazíte pomocí Touch ID."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hodiny na fakturáciu a uložené položky zobrazíte pomocou Touch ID."
+          }
+        }
+      }
+    },
+    "invoice.unlock": {
+      "extractionState": "manual",
+      "comment": "Button that starts Touch ID authentication for Invoice.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock with Touch ID"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odemknout pomocí Touch ID"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odomknúť pomocou Touch ID"
+          }
+        }
+      }
+    },
+    "invoice.lock": {
+      "extractionState": "manual",
+      "comment": "Help and accessibility label for the lock button.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lock invoice"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamknout fakturu"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamknúť faktúru"
+          }
+        }
+      }
+    },
+    "invoice.trackedTime": {
+      "extractionState": "manual",
+      "comment": "Invoice row showing completed tracked work in decimal hours.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tracked time"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpracovaný čas"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpracovaný čas"
+          }
+        }
+      }
+    },
+    "invoice.totalHours": {
+      "extractionState": "manual",
+      "comment": "Invoice total in decimal hours.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total hours"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hodiny celkem"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hodiny celkom"
+          }
+        }
+      }
+    },
+    "invoice.totalHelp": {
+      "extractionState": "manual",
+      "comment": "Help explaining why displayed rounded rows may not add up exactly to the displayed total.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The total uses the unrounded hours from each row."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celkový počet hodin vychází z nezaokrouhlených hodnot v jednotlivých řádcích."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celkový počet hodín vychádza z nezaokrúhlených hodnôt v jednotlivých riadkoch."
+          }
+        }
+      }
+    },
+    "invoice.amount": {
+      "extractionState": "manual",
+      "comment": "Text field for a fixed amount to add in the selected currency.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Additional amount"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Částka navíc"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suma navyše"
+          }
+        }
+      }
+    },
+    "invoice.add": {
+      "extractionState": "manual",
+      "comment": "Button that adds the entered amount to the invoice.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přidat"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pridať"
+          }
+        }
+      }
+    },
+    "invoice.remove": {
+      "extractionState": "manual",
+      "comment": "Button that removes an additional amount from the invoice.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odebrat"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odobrať"
+          }
+        }
+      }
+    },
+    "invoice.removeTitle": {
+      "extractionState": "manual",
+      "comment": "Title of the confirmation shown before removing a saved amount.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove this amount?"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odebrat tuto částku?"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odobrať túto sumu?"
+          }
+        }
+      }
+    },
+    "invoice.removeMessage": {
+      "extractionState": "manual",
+      "comment": "Confirmation detail. The parameter is the entry name, or the formatted amount and its currency.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ will be removed from your saved additions."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Položka ve výši %@ bude odebrána z uložených položek."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Položka vo výške %@ sa odoberie z uložených položiek."
+          }
+        }
+      }
+    },
+    "invoice.excludedCurrency": {
+      "extractionState": "manual",
+      "comment": "Row status when the amount currency differs from the rate currency.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluded · different currency"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nezahrnuto · jiná měna"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nezahrnuté · iná mena"
+          }
+        }
+      }
+    },
+    "invoice.hoursUnavailable": {
+      "extractionState": "manual",
+      "comment": "Shown when decimal hours cannot be calculated.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hours unavailable"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hodiny nelze spočítat"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hodiny sa nedajú vypočítať"
+          }
+        }
+      }
+    },
+    "invoice.temporaryRateHelp": {
+      "extractionState": "manual",
+      "comment": "Explains the temporary rate when Earnings is turned off.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a positive hourly rate. Locking Invoice clears it."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadejte kladnou hodinovou sazbu. Zamknutím faktury se sazba smaže."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadajte kladnú hodinovú sadzbu. Zamknutím faktúry sa sadzba vymaže."
+          }
+        }
+      }
+    },
+    "invoice.savedRateMissing": {
+      "extractionState": "manual",
+      "comment": "Shown when the saved hourly rate is missing or zero.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a positive hourly rate in Earnings settings to convert additional amounts."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přidané částky můžete přepočítat po nastavení kladné hodinové sazby v nastavení výdělků."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pridané sumy môžete prepočítať po nastavení kladnej hodinovej sadzby v nastaveniach zárobkov."
+          }
+        }
+      }
+    },
+    "invoice.validAmount": {
+      "extractionState": "manual",
+      "comment": "Validation error for a blank, invalid, or nonpositive amount.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a valid amount greater than zero."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadejte platnou částku větší než nula."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadajte platnú sumu väčšiu ako nula."
+          }
+        }
+      }
+    },
+    "invoice.saving": {
+      "extractionState": "manual",
+      "comment": "Accessibility label for delayed progress while writing saved additions.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving invoice additions"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukládání dalších položek faktury"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukladanie ďalších položiek faktúry"
+          }
+        }
+      }
+    },
+    "invoice.readFailed": {
+      "extractionState": "manual",
+      "comment": "Error when saved invoice additions could not be read from Keychain.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t load your saved invoice additions. Try unlocking again."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložené položky faktury se nepodařilo načíst. Zkuste fakturu znovu odemknout."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložené položky faktúry sa nepodarilo načítať. Skúste faktúru znova odomknúť."
+          }
+        }
+      }
+    },
+    "invoice.saveFailed": {
+      "extractionState": "manual",
+      "comment": "Error when a change to the saved invoice additions could not be written.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t save your invoice changes. Try again."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Změny faktury se nepodařilo uložit. Zkuste to znovu."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmeny faktúry sa nepodarilo uložiť. Skúste to znova."
+          }
+        }
+      }
+    },
+    "invoice.entryColumn": {
+      "extractionState": "manual",
+      "comment": "Column heading for tracked time and the names of additional amounts.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entry"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Položka"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Položka"
+          }
+        }
+      }
+    },
+    "invoice.amountColumn": {
+      "extractionState": "manual",
+      "comment": "Invoice column heading and field label for the additional monetary amount.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amount"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Částka"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suma"
+          }
+        }
+      }
+    },
+    "invoice.optionalName": {
+      "extractionState": "manual",
+      "comment": "Field label for the optional name of an additional amount.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name (optional)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Název (nepovinné)"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Názov (nepovinné)"
+          }
+        }
+      }
+    },
+    "invoice.rename": {
+      "extractionState": "manual",
+      "comment": "Menu action and dialog title for renaming an invoice addition.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename entry"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přejmenovat položku"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premenovať položku"
+          }
+        }
+      }
+    },
+    "invoice.saveName": {
+      "extractionState": "manual",
+      "comment": "Button that saves the name of an invoice addition.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložit"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložiť"
+          }
+        }
+      }
+    },
+    "invoice.entryActions": {
+      "extractionState": "manual",
+      "comment": "Help for the menu of actions for an invoice addition.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entry actions"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akce položky"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akcie položky"
+          }
+        }
+      }
+    },
+    "invoice.actionsForEntry": {
+      "extractionState": "manual",
+      "comment": "Accessibility label. The parameter is the entry name or formatted amount.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions for %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akce pro %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akcie pre %@"
           }
         }
       }

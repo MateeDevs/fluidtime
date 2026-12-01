@@ -17,7 +17,7 @@ struct MainWindowView: View {
                     } else {
                         ToolbarItemGroup {
                             refreshButton
-                            if store.isConnected {
+                            if store.isConnected, store.workspace.tab != .invoice {
                                 exportButton.labelStyle(.iconOnly)
                             }
                         }
@@ -43,10 +43,10 @@ struct MainWindowView: View {
                 data: store.data,
                 preferences: store.preferences.workspace, scope: store.accountScope,
                 isBusy: store.isBusy || store.destination != nil,
-                availableWidth: availableWidth
-            ) {
-                timerHeader
-            }
+                availableWidth: availableWidth,
+                unlockInvoice: { send(.unlockInvoice) },
+                header: { timerHeader }
+            )
         } else if store.isLoadingAccount {
             AccountLoadingView(showsProgress: store.showsProgress)
         } else if store.isConfigured || store.error != nil {
@@ -68,7 +68,7 @@ struct MainWindowView: View {
             Button { send(.refreshTapped) } label: { Label(.refreshTimeEntries, systemImage: "arrow.clockwise") }
                 .labelStyle(.titleAndIcon)
                 .disabled(store.isBusy || !store.isConfigured || store.destination != nil)
-            if store.isConnected {
+            if store.isConnected, store.workspace.tab != .invoice {
                 exportButton.labelStyle(.titleAndIcon)
             }
             Divider()

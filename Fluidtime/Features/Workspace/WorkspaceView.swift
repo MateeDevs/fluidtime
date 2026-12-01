@@ -10,6 +10,7 @@ struct WorkspaceView<Header: View>: View {
     let scope: String
     let isBusy: Bool
     let availableWidth: CGFloat
+    let unlockInvoice: () -> Void
     @ViewBuilder let header: Header
 
     var body: some View {
@@ -81,9 +82,12 @@ struct WorkspaceView<Header: View>: View {
 
     @ViewBuilder
     private func page(_ tab: WorkspaceFeature.Tab) -> some View {
-        if tab == .history {
+        switch tab {
+        case .history:
             EntryHistoryView(store: store, data: data, preferences: preferences, isBusy: isBusy)
-        } else {
+        case .invoice:
+            InvoiceView(store: earnings, data: data, unlock: unlockInvoice)
+        default:
             AnalyticsView(store: store, earnings: earnings, data: data, preferences: preferences, tab: tab)
         }
     }
