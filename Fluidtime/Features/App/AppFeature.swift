@@ -10,7 +10,7 @@ struct AppFeature {
     @Dependency(\.continuousClock) var clock
     @Dependency(\.date.now) var now
     @Dependency(\.uuid) var uuid
-    enum CancelID { case lifecycle, work, progress }
+    enum CancelID { case lifecycle, work, progress, refresh }
 
     var body: some ReducerOf<Self> {
         Scope(state: \.generalSettings, action: \.generalSettings) { GeneralSettingsFeature() }
@@ -31,9 +31,11 @@ struct AppFeature {
             case .view(.binding): return .none
             case let .interface(action):
                 return handleInterface(action, state: &state)
+            case .view(.accountFooterTapped):
+                state.settingsTab = .account
+                return handleInterface(.menuBarPresentationChanged(false), state: &state)
             case .view(.settingsOpened):
-                state.isMenuBarPresented = false
-                return .none
+                return handleInterface(.menuBarPresentationChanged(false), state: &state)
             case let .restored(id, saved, result):
                 guard state.lifecycle == .restoring(id) else { return .none }
                 state.lifecycle = .running(id)
@@ -165,19 +167,20 @@ struct AppFeature {
                     state.showsProgress = true
                 }
                 return .none
-            case let .view(.editTapped(entry, anchor)):
-                return editEntry(entry, anchor: anchor, state: &state)
-            case let .destination(.presented(.editor(.delegate(.saved(entry))))):
-                state.data.apply(entry, at: now)
-                state.reminder = nil
-                if state.active?.id == entry.id {
-                    state.description = entry.description ?? ""
-                    state.projectId = entry.projectId ?? ""
-                }
+            case let .view(.editTapped(entry, surface, change)):
+                let cancel = surface == .history ? interruptEntryRefresh(&state) : .none
+                return .merge(cancel, editEntry(entry, surface: surface, change: change, state: &state))
+            case let .destination(.presented(.editor(.saveResponse(.failure(failure)))))
+                where state.destination?.editor?.dismissOnFailure == true:
                 state.destination = nil
-                return state.isEditorPresented ? .run { [system] _ in await system.closeEntryEditor() } : .none
-            case .destination(.dismiss):
-                return state.isEditorPresented ? .run { [system] _ in await system.closeEntryEditor() } : .none
+                state.error = failure.message
+                return .none
+            case let .destination(.presented(.editor(.delegate(.saved(entry))))):
+                applyEditedEntry(entry, to: &state)
+                state.destination = nil
+                return .none
+            case let .destination(.presented(.historyEditors(.editors(.element(id, action))))):
+                return handleHistoryEditor(id, action: action, state: &state)
             case let .destination(.presented(.deleteEntry(.confirm(entry)))):
                 return deleteEntry(entry, state: &state)
             case let .deleteResponse(id, entryID, result):
@@ -185,22 +188,8 @@ struct AppFeature {
             case .destination, .generalSettings, .earnings: return .none
             case let .workspace(.delegate(action)):
                 return handleWorkspaceDelegate(action, state: &state)
-            case .workspace(.view(.appeared)):
-                if let navigation = state.preferences.workspace.navigation[state.accountScope] {
-                    state.workspace.tab = WorkspaceFeature.Tab(rawValue: navigation.destination) ?? .overview
-                    state.workspace.showsSidebar = navigation.showsSidebar ?? true
-                }
-                return concealWorkspaceEarningsIfNeeded(state)
-            case .workspace(.view(.binding(\.tab))),
-                 .workspace(.view(.binding(\.columnVisibility))),
-                 .workspace(.view(.toggleSidebar)),
-                 .workspace(.view(.find)):
-                guard !state.accountScope.isEmpty else { return .none }
-                state.preferences.workspace.navigation[state.accountScope] = WorkspaceNavigation(
-                    destination: (state.workspace.tab ?? .overview).rawValue,
-                    showsSidebar: state.workspace.showsSidebar
-                )
-                return .merge(persistWorkspace(state), concealWorkspaceEarningsIfNeeded(state))
+            case .workspace(.view(.appeared)), .workspace(.view(.binding(\.tab))), .workspace(.view(.find)):
+                return handleWorkspaceNavigation(&state)
             case .workspace: return .none
             case let .reminderInputReceived(id, seconds):
                 return handleReminder(entryId: id, idleSeconds: seconds, state: &state)

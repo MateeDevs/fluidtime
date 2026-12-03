@@ -4,36 +4,18 @@ import SwiftUI
 struct RunningTrackerView: View {
     let store: StoreOf<AppFeature>
     let entry: TimeEntry
-    let style: TimerTrackerView.Style
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if style == .window {
-                ViewThatFits(in: .horizontal) {
-                    wideLayout.frame(minWidth: 560)
-                    compactLayout
-                }
-            } else {
-                compactLayout
-            }
+            compactLayout
             if store.activeInAnotherOrganization {
                 Text(.yourTimerIsRunningInAnotherOrganizationStopItHereOrSelectItsOrganizationToEditIt)
                     .font(.callout).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-    }
-
-    private var wideLayout: some View {
-        HStack(spacing: 24) {
-            VStack(alignment: .leading, spacing: 4) {
-                TrackerElapsedTime(entry: entry)
-                TrackerStatus(isRunning: true)
-            }
-            context.frame(maxWidth: .infinity, alignment: .leading)
-            VStack(alignment: .trailing, spacing: 10) {
-                TrackerPrimaryButton(store: store)
-                editingControls
+            } else {
+                RunningEntryFields(store: store, entry: entry,
+                                   surface: .timerPanel)
+                    .id(entry.id)
             }
         }
     }
@@ -56,19 +38,8 @@ struct RunningTrackerView: View {
                     TrackerPrimaryButton(store: store)
                 }
             }
-            context
-        }
-    }
-
-    private var context: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(entry.title).font(.headline).lineLimit(2).textSelection(.enabled).help(entry.title)
             if store.activeInAnotherOrganization {
-                Text(.timerOtherOrganization).font(.callout).foregroundStyle(.secondary)
-            } else {
-                ProjectLabel(project: store.data.projects.first { $0.id == entry.projectId },
-                             fallback: entry.projectId == nil ? .noProject : .unavailableProject)
-                    .font(.callout).foregroundStyle(.secondary).lineLimit(1)
+                Text(entry.title).lineLimit(2)
             }
         }
     }
@@ -76,7 +47,7 @@ struct RunningTrackerView: View {
     @ViewBuilder
     private var editingControls: some View {
         if !store.activeInAnotherOrganization {
-            TrackerEditingControls(store: store, entry: entry, style: style)
+            TrackerPinButton(store: store, entry: entry)
         }
     }
 }

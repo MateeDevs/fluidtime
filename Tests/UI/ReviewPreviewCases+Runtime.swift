@@ -8,7 +8,7 @@ extension ReviewPreviewFixtures {
     }
 
     private func timerBannerCases() -> [ReviewPreviewCase] {
-        [640, 820, 1040].flatMap { width in
+        [860, 940, 1040].flatMap { width in
             [true, false].map { running in
                 let name = "timer-banner-\(running ? "running" : "idle")-\(width)"
                 var item = preview(name, .main) {
@@ -28,12 +28,10 @@ extension ReviewPreviewFixtures {
     private func runtimeWindowCases() -> [ReviewPreviewCase] {
         var cases: [ReviewPreviewCase] = []
         for tab in WorkspaceFeature.Tab.allCases {
-            for width in [640, 820, 1040] {
+            for width in [860, 940, 1040] {
                 var item = preview("runtime-\(tab.rawValue)-\(width)", .main) { $0.workspace.tab = tab }
                 item.size = NSSize(width: width, height: 620)
                 cases.append(item)
-                item.state.workspace.showsSidebar = false
-                cases.append(copy(item, name: item.name + "-detail"))
             }
         }
         for tab in WorkspaceFeature.Tab.allCases {
@@ -41,7 +39,7 @@ extension ReviewPreviewFixtures {
                 $0.workspace.tab = tab
                 $0.workspace.history.period = .custom
             }
-            item.size = NSSize(width: 640, height: 560)
+            item.size = NSSize(width: 860, height: 560)
             cases.append(item)
         }
         var loading = AppFeature.State()
@@ -85,10 +83,9 @@ extension ReviewPreviewFixtures {
         var short = preview("runtime-history-short", .main) {
             $0.workspace.tab = .history
             $0.workspace.history.period = .custom
-            $0.workspace.showsSidebar = false
             $0.error = String(localized: .solidtimeDidntReturnTheNumberOfTimeEntries)
         }
-        short.size = NSSize(width: 640, height: 560)
+        short.size = NSSize(width: 860, height: 560)
         cases.append(short)
         var large = preview("runtime-earnings-large", .main) {
             $0.preferences.workspace.earningsEnabled = true

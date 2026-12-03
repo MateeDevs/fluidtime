@@ -35,17 +35,12 @@ final class ReviewPreviewCapture {
             try captureNativeWindow(preview)
             return
         }
-        if case .editor = preview.screen {
-            try captureNativeWindow(preview)
-            return
-        }
         if case let .feedback(feedback) = preview.screen {
             try captureFeedback(feedback, preview: preview)
             return
         }
         let chrome: NSWindow.StyleMask = switch preview.screen {
         case .main: [.titled, .closable, .miniaturizable, .resizable]
-        case .editor: [.titled, .closable, .miniaturizable]
         case .settings, .settingsContent, .projectVisibility: [.borderless]
         default: [.borderless]
         }

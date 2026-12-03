@@ -2,8 +2,11 @@ import ComposableArchitecture
 import Foundation
 
 extension AppFeature {
+    enum SettingsTab: Hashable { case general, tracking, workspace, earnings, menuBar, account }
+
     @ObservableState
     struct State: Equatable {
+        var settingsTab = SettingsTab.general
         var generalSettings = GeneralSettingsFeature.State()
         var workspace = WorkspaceFeature.State()
         var earnings = EarningsFeature.State()
@@ -16,11 +19,11 @@ extension AppFeature {
         var projectId = ""
         var error: String?
         var workID: UUID?
+        var isRefreshingEntries = false
         var showsProgress = false
         var isMenuBarPresented = false
         var isSettingsWindowOpen = false
         var isMainWindowOpen = false
-        var isEditorPresented = false
         var reminder: TimerReminder?
         var remindedEntryId: String?
         var remindedKinds: Set<TimerReminder> = []
@@ -29,6 +32,7 @@ extension AppFeature {
 
         var isBusy: Bool {
             lifecycle.isRestoring || workID != nil || destination?.editor?.isSaving == true
+                || destination?.historyEditors?.editors.contains(where: \.isSaving) == true
         }
 
         var canChangeAccount: Bool {

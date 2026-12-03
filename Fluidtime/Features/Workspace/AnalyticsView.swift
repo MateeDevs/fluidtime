@@ -10,12 +10,14 @@ struct AnalyticsView: View {
     let tab: WorkspaceFeature.Tab
 
     var body: some View {
-        TimelineView(.periodic(from: (store.tab ?? .overview) == tab ? .now : .distantFuture, by: 1)) { context in
-            let date = (store.tab ?? .overview) == tab ? context.date : Date.now
+        TimelineView(.periodic(from: store.tab == tab ? .now : .distantFuture, by: 1)) { context in
+            let date = store.tab == tab ? context.date : Date.now
             let analysis = store.state.analysis(data, at: date, lunchWindow: preferences.lunchWindow)
             VStack(alignment: .leading, spacing: 12) {
-                AnalysisPeriodPicker(store: store)
-                    .padding(.horizontal, 16)
+                if store.analysisPeriod == .custom {
+                    CustomPeriodDates(start: $store.customStart, end: $store.customEnd)
+                        .padding([.horizontal, .top], 16)
+                }
                 Group {
                     if data.lastSynced == nil {
                         ContentUnavailableView {
@@ -32,17 +34,13 @@ struct AnalyticsView: View {
                         case .daily:
                             DailyAnalysisTable(days: analysis.days)
                                 .environment(\.timeZone, store.calendar.timeZone)
-                        case .history, .invoice:
+                        default:
                             EmptyView()
                         }
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                if let error = store.exportError {
-                    Text(error).font(.callout).foregroundStyle(.secondary).padding(.horizontal, 16)
-                }
             }
-            .padding(.top, 16)
         }
     }
 }

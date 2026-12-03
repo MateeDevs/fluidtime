@@ -13,8 +13,6 @@ extension SystemClient: DependencyKey {
             }
         },
         openMainWindow: { AppWindows.shared.showMain() },
-        openEntryEditor: { AppWindows.shared.showEditor(anchor: $0) },
-        closeEntryEditor: { AppWindows.shared.closeEditor() },
         showTimerFeedback: { TimerFeedbackPanel.shared.show($0) },
         idleSeconds: {
             // kCGAnyInputEventType is not imported into Swift; its C value has every bit set.

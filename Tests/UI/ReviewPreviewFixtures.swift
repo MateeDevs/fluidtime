@@ -18,6 +18,7 @@ struct ReviewPreviewFixtures {
         state.instanceAddress = AlphaSampleData.instanceAddress
         state.data = sample.session
         state.earnings.accountScope = state.accountScope
+        state.workspace.tab = .overview
         state.workspace.accountScope = state.accountScope
         state.workspace.calendar = calendar
         state.workspace.customStart = calendar.date(byAdding: .day, value: -14, to: today)!

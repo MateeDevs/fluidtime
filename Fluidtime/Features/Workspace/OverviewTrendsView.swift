@@ -25,10 +25,10 @@ struct OverviewTrendsView: View {
                             .fixedSize(horizontal: true, vertical: false)
                         }
                         MetricGrid {
-                            metric(.analyticsAverageDay, averages.day)
-                            metric(.analyticsAverageWeek, averages.week)
-                            metric(.analyticsAverageMonth, averages.month)
-                            metric(.analyticsAverageLunch, averages.lunchTime)
+                            metric(.analyticsAverageDay, "sun.max", averages.day)
+                            metric(.analyticsAverageWeek, "calendar", averages.week)
+                            metric(.analyticsAverageMonth, "calendar.badge.clock", averages.month)
+                            metric(.analyticsAverageLunch, "fork.knife", averages.lunchTime)
                         }
                     }.padding(6)
                 } label: { InfoLabel(title: .analyticsAverages, explanation: .analyticsAverageHelp) }
@@ -42,14 +42,15 @@ struct OverviewTrendsView: View {
         let previous = store.state.previousAnalysis(data, at: now, lunchWindow: preferences.lunchWindow)
         return HStack {
             MetricView(title: store.analysisPeriod == .month ? .analyticsPreviousMonthToDate : .analyticsPreviousWork,
-                       value: TrackedTime.clock(previous.work), explanation: .analyticsComparisonHelp)
-            MetricView(title: .analyticsChange, value: previous.work > 0
+                       symbol: "clock.arrow.circlepath", value: TrackedTime.clock(previous.work),
+                       explanation: .analyticsComparisonHelp)
+            MetricView(title: .analyticsChange, symbol: "chart.line.uptrend.xyaxis", value: previous.work > 0
                 ? (analysis.work / previous.work - 1).formatted(.percent.precision(.fractionLength(0)))
                 : String(localized: .durationUnavailable))
         }
     }
 
-    private func metric(_ title: LocalizedStringResource, _ seconds: TimeInterval) -> some View {
-        MetricView(title: title, value: TrackedTime.clock(seconds))
+    private func metric(_ title: LocalizedStringResource, _ symbol: String, _ seconds: TimeInterval) -> some View {
+        MetricView(title: title, symbol: symbol, value: TrackedTime.clock(seconds))
     }
 }

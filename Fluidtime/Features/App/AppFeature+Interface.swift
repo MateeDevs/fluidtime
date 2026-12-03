@@ -9,8 +9,7 @@ extension AppFeature {
         case .shutdown:
             return shutdown(&state)
         case .toggleMenuBar:
-            state.isMenuBarPresented.toggle()
-            return .none
+            return handleMenuBarPresentation(!state.isMenuBarPresented, state: &state)
         case .toggleTimer:
             if !state.isConnected || state.data.membership == nil || state.lastSynced == nil {
                 return .run { [system] _ in await system.openMainWindow() }
@@ -20,13 +19,16 @@ extension AppFeature {
             return .run { [system] _ in await system.openMainWindow() }
         case let .menuBarPresentationChanged(isPresented):
             return handleMenuBarPresentation(isPresented, state: &state)
-        case .settingsWindowOpenChanged, .mainWindowOpenChanged, .editorPresentationChanged:
+        case .settingsWindowOpenChanged, .mainWindowOpenChanged:
             return handleWindowEvent(action, state: &state)
         }
     }
 
     private func handleMenuBarPresentation(_ isPresented: Bool, state: inout State) -> Effect<Action> {
         state.isMenuBarPresented = isPresented
+        if !isPresented {
+            state.cancelInlineEditor(on: .timerPanel)
+        }
         return .none
     }
 
@@ -43,6 +45,10 @@ extension AppFeature {
         case let .mainWindowOpenChanged(isOpen):
             guard state.isMainWindowOpen != isOpen else { return .none }
             state.isMainWindowOpen = isOpen
+            if !isOpen {
+                state.cancelInlineEditor(on: .history)
+                state.cancelInlineEditor(on: .timerWindow)
+            }
             let showDock = state.showsDockIcon
             let surface = state.earnings.surface ?? state.earnings.pendingSurface
             let privacy: Effect<Action> = if !isOpen, let surface, surface != .settings {
@@ -51,14 +57,6 @@ extension AppFeature {
                 .none
             }
             return .merge(privacy, .run { [system] _ in await system.setDockIconVisible(showDock) })
-        case let .editorPresentationChanged(isOpen):
-            guard state.isEditorPresented != isOpen else { return .none }
-            state.isEditorPresented = isOpen
-            let showDock = state.showsDockIcon
-            return .merge(
-                !isOpen && state.destination?.editor != nil ? .send(.destination(.dismiss)) : .none,
-                .run { [system] _ in await system.setDockIconVisible(showDock) }
-            )
         default: return .none
         }
     }

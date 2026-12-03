@@ -7,8 +7,6 @@ struct SystemClient: Sendable {
     var quit: @MainActor @Sendable () -> Void
     var setDockIconVisible: @MainActor @Sendable (Bool) -> Void
     var openMainWindow: @MainActor @Sendable () -> Void
-    var openEntryEditor: @MainActor @Sendable (String?) -> Void
-    var closeEntryEditor: @MainActor @Sendable () -> Void
     var showTimerFeedback: @MainActor @Sendable (TimerFeedback) -> Void
     var idleSeconds: @Sendable () -> TimeInterval = { 0 }
     var exportCSV: @MainActor @Sendable (CSVDocument) async throws -> Bool

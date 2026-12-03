@@ -11,7 +11,7 @@ struct MenuBarView: View {
             header
             Divider()
             if store.isConnected {
-                TimerTrackerView(store: store, style: .panel)
+                TimerTrackerView(store: store)
                     .padding(.horizontal, 16).padding(.top, 12).padding(.bottom, 8)
                 totals.padding(.horizontal, 16).padding(.bottom, 12)
                 Divider()
@@ -39,6 +39,8 @@ struct MenuBarView: View {
             footer
         }
         .frame(width: 380, height: store.isConnected ? 620 : (store.error == nil ? 290 : 420))
+        .environment(\.calendar, store.user?.calendar ?? .current)
+        .environment(\.timeZone, store.user?.calendar.timeZone ?? .current)
     }
 
     private var header: some View {
@@ -142,7 +144,7 @@ struct MenuBarView: View {
                     .help(startLabel)
                     .accessibilityLabel(startLabel)
                 }
-                .disabled(store.isBusy)
+                .disabled(store.isBusy || store.destination != nil)
                 if entry.id != entries.last?.id {
                     Divider()
                 }

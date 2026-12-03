@@ -26,9 +26,9 @@ Fluidtime keeps your Solidtime timer, entries, and workday insights close in a n
   <img src=".github/screenshots/overview.png" width="1040" alt="Fluidtime overview with a running timer, work totals, daily insights, and work targets">
 </p>
 
-- **Track without breaking focus.** Start, stop, and switch tasks from the menu bar or customizable global shortcuts.
+- **Track without breaking focus.** Start or stop from the sidebar without leaving your current page, or use the menu bar or a global shortcut.
 - **See your day add up.** Follow live totals, work targets, charts, and daily timelines.
 - **Keep entries organized.** Search and filter your history, edit entries, and pin tasks you return to often.
-- **Understand your workday.** Explore work patterns, estimated lunch gaps, and period comparisons. Export entries or daily summaries as CSV.
+- **Understand your workday.** Explore work patterns, estimated lunch gaps, and period comparisons. Export filtered entries as CSV from Time entries.
 - **Keep earnings private.** Reveal estimates with Touch ID. Your rate stays in Keychain and out of CSV exports.
 - **Use your own Solidtime.** Connect your instance and organization with an API key stored in macOS Keychain.

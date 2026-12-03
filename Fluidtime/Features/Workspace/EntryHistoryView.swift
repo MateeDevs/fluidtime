@@ -4,6 +4,8 @@ import SwiftUI
 @ViewAction(for: WorkspaceFeature.self)
 struct EntryHistoryView: View {
     @Bindable var store: StoreOf<WorkspaceFeature>
+    @FocusedValue(\.historyEditorID) private var focusedEditorID
+    let app: StoreOf<AppFeature>
     let data: SessionData
     let preferences: WorkspacePreferences
     let isBusy: Bool
@@ -15,8 +17,11 @@ struct EntryHistoryView: View {
                                               day: store.calendar.startOfDay(for: .now))
         let sections = store.historyPresentation?.scope == input.scope ? store.historyPresentation?.sections : nil
         VStack(alignment: .leading, spacing: 12) {
-            HistoryFilterControls(store: store, projects: data.projects)
-                .padding(.horizontal, 8)
+            if store.history.period == .custom {
+                CustomPeriodDates(start: $store.history.start, end: $store.history.end)
+                    .padding([.top, .horizontal], 16)
+                    .disabled(app.destination?.historyEditors != nil)
+            }
             if let error = store.exportError {
                 Text(error).font(.callout).foregroundStyle(.secondary).padding(.horizontal, 8)
             }
@@ -35,24 +40,56 @@ struct EntryHistoryView: View {
                         } header: {
                             Text(group.id, format: .dateTime.weekday(.wide).day().month(.wide).year())
                         }
+                        .listSectionSeparator(.hidden)
                     }
                 }
                 .listStyle(.plain)
                 .contentMargins(.horizontal, 0, for: .scrollContent)
             }
         }
-        .padding(.vertical, 20)
         .task(id: input) { await send(.historyInputChanged(input)).finish() }
     }
 
     private func historyRow(_ row: HistoryPresentation.Row) -> some View {
-        EntryHistoryRow(entry: row.entry, project: row.project,
-                        isPinned: row.isPinned, hasActiveTimer: data.active != nil,
-                        edit: { send(.editTapped(row.entry, anchor: "history.\(row.id)")) },
-                        start: { send(.startTapped(row.entry)) },
-                        pin: { send(.pinTapped(row.entry)) },
-                        delete: { send(.deleteTapped(row.entry)) })
-            .disabled(isBusy)
-            .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 12))
+        let id = row.id
+        let editor: StoreOf<EntryEditorFeature>? = app.scope(state: \.destination?.historyEditors?.editors[id: id],
+                                                             action: \.destination.historyEditors.editors[id: id])
+        let canExpand = !isBusy || (app.destination?.historyEditors != nil && !app.isBusy)
+        return VStack(alignment: .leading, spacing: 0) {
+            EntryHistoryRow(entry: row.entry, project: row.project,
+                            isPinned: row.isPinned, hasActiveTimer: data.active != nil,
+                            isExpanded: editor != nil, canEdit: editor.map { !$0.isSaving } ?? canExpand,
+                            disablesActions: isBusy,
+                            edit: {
+                                if let editor {
+                                    editor.send(.view(.cancelTapped))
+                                } else {
+                                    app.send(.view(.editTapped(row.entry)))
+                                }
+                            },
+                            start: { send(.startTapped(row.entry)) },
+                            pin: { send(.pinTapped(row.entry)) },
+                            delete: { send(.deleteTapped(row.entry)) })
+            if let editor {
+                EntryEditorView(store: editor, usesWindowShortcuts: focusedEditorID == id ||
+                    app.destination?.historyEditors?.editors.count == 1)
+                    .focusedValue(\.historyEditorID, id)
+                    .background(.quaternary.opacity(0.35), in: .rect(cornerRadius: 8))
+                    .padding(.bottom, 8)
+            }
+        }
+        .listRowSeparator(.hidden)
+        .listRowInsets(EdgeInsets(top: 0, leading: 14, bottom: 0, trailing: 16))
+    }
+}
+
+private struct HistoryEditorIDKey: FocusedValueKey {
+    typealias Value = String
+}
+
+private extension FocusedValues {
+    var historyEditorID: String? {
+        get { self[HistoryEditorIDKey.self] }
+        set { self[HistoryEditorIDKey.self] = newValue }
     }
 }

@@ -13,7 +13,7 @@ struct Connection: Equatable, Sendable {
         else {
             throw AppError.message(String(localized: .enterAValidInstanceAddressSuchAsHttpsAppSolidtimeIo))
         }
-        if scheme == "http" && !["localhost", "127.0.0.1", "::1"].contains(host) {
+        if scheme == "http", !["localhost", "127.0.0.1", "::1"].contains(host) {
             throw AppError.message(String(localized: .useAnHttpsAddressToKeepYourApiKeySecure))
         }
         var path = components.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))

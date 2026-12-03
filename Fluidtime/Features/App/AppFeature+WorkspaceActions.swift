@@ -44,19 +44,27 @@ extension AppFeature {
 
     func handleWorkspaceDelegate(_ action: WorkspaceFeature.Delegate, state: inout State) -> Effect<Action> {
         switch action {
-        case let .edit(entry, anchor): return editEntry(entry, anchor: anchor, state: &state)
-        case let .delete(entry): return requestEntryDeletion(entry, state: &state)
+        case let .delete(entry):
+            let cancel = interruptEntryRefresh(&state)
+            return .merge(cancel, requestEntryDeletion(entry, state: &state))
         case let .pin(entry): return handleWorkspaceAction(.pinEntry(entry), state: &state)
         case let .start(entry):
-            guard state.canChangeAccount else { return .none }
+            let cancel = interruptEntryRefresh(&state)
+            guard state.canChangeAccount else { return cancel }
             useRecent(entry, state: &state)
-            return startTimer(&state, stoppingActiveEntry: true)
+            return .merge(cancel, startTimer(&state, stoppingActiveEntry: true))
         }
     }
 
-    func concealWorkspaceEarningsIfNeeded(_ state: State) -> Effect<Action> {
-        switch state.earnings.surface ?? state.earnings.pendingSurface {
-        case .preview where (state.workspace.tab ?? .overview) != .overview:
+    func handleWorkspaceNavigation(_ state: inout State) -> Effect<Action> {
+        if state.workspace.tab != .timer {
+            state.cancelInlineEditor(on: .timerWindow)
+        }
+        if state.workspace.tab != .history {
+            state.cancelInlineEditor(on: .history)
+        }
+        return switch state.earnings.surface ?? state.earnings.pendingSurface {
+        case .preview where state.workspace.tab != .overview:
             .send(.earnings(.interface(.conceal(.preview))))
         case .invoice where state.workspace.tab != .invoice:
             .send(.earnings(.interface(.conceal(.invoice))))

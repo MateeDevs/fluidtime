@@ -4,28 +4,21 @@ import SwiftUI
 @ViewAction(for: AppFeature.self)
 struct TimerTrackerView: View {
     let store: StoreOf<AppFeature>
-    var style = Style.window
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    enum Style { case window, panel }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Group {
                 if let active = store.active {
-                    RunningTrackerView(store: store, entry: active, style: style)
+                    RunningTrackerView(store: store, entry: active)
                         .transition(stateTransition)
                 } else {
-                    ReadyTrackerView(store: store, style: style)
+                    ReadyTrackerView(store: store)
+                        .disabled(store.isBusy || store.destination != nil)
                         .transition(stateTransition)
                 }
             }
-            .frame(minHeight: style == .panel ? 0 : 80, alignment: .center)
-            .disabled(store.isBusy || store.destination != nil)
-            if style == .window, !store.pinnedPresets.isEmpty {
-                PinnedTasksView(store: store)
-            }
-            if style == .panel, let reminder = store.reminder {
+            if let reminder = store.reminder {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(reminder.message).font(.callout).foregroundStyle(.secondary)
                     Button(.reminderDismiss) { send(.dismissReminder) }

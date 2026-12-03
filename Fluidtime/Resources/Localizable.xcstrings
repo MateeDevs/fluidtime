@@ -3232,6 +3232,78 @@
         }
       }
     },
+    "workspace.timer": {
+      "extractionState": "manual",
+      "comment": "Sidebar destination for starting and editing the timer.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timer"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Časovač"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Časovač"
+          }
+        }
+      }
+    },
+    "workspace.timerReady": {
+      "extractionState": "manual",
+      "comment": "Sidebar timer status when no timer is running.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready to start"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Připraveno ke spuštění"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pripravené na spustenie"
+          }
+        }
+      }
+    },
+    "workspace.reports": {
+      "extractionState": "manual",
+      "comment": "Sidebar section containing reporting destinations.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reports"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přehledy"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prehľady"
+          }
+        }
+      }
+    },
     "workspace.overview": {
       "extractionState": "manual",
       "comment": "Main window navigation destination for time statistics.",
@@ -4528,6 +4600,54 @@
         }
       }
     },
+    "history.entryActions": {
+      "extractionState": "manual",
+      "comment": "Menu of additional actions for a time entry.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entry actions"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akce záznamu"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akcie záznamu"
+          }
+        }
+      }
+    },
+    "history.filters": {
+      "extractionState": "manual",
+      "comment": "Toolbar button for project and billability filters.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filters"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtry"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtre"
+          }
+        }
+      }
+    },
     "history.billability": {
       "extractionState": "manual",
       "comment": "Picker label for client billing status.",
@@ -5748,6 +5868,78 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ukladanie zmien"
+          }
+        }
+      }
+    },
+    "editor.dateFor %@": {
+      "extractionState": "manual",
+      "comment": "Accessibility and calendar label. The argument is the localized start or end field label.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date (%@)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datum (%@)"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dátum (%@)"
+          }
+        }
+      }
+    },
+    "editor.timeFor %@": {
+      "extractionState": "manual",
+      "comment": "Accessibility label for a time field. The argument is the localized start or end label.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time (%@)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čas (%@)"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čas (%@)"
+          }
+        }
+      }
+    },
+    "editor.collapse": {
+      "extractionState": "manual",
+      "comment": "Accessibility label for collapsing an expanded entry and discarding unsaved changes.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel edit and collapse"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zrušit úpravy a sbalit"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zrušiť úpravy a zbaliť"
           }
         }
       }

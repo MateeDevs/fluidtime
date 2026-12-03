@@ -13,18 +13,15 @@ extension WorkspaceFeature {
     enum View: BindableAction, Equatable {
         case binding(BindingAction<State>)
         case appeared(String, Calendar)
-        case editTapped(TimeEntry, anchor: String? = nil)
         case deleteTapped(TimeEntry)
         case startTapped(TimeEntry)
         case pinTapped(TimeEntry)
         case export(CSVDocument)
         case find
-        case toggleSidebar
         case historyInputChanged(HistoryPresentation.Input)
     }
 
     enum Delegate: Equatable {
-        case edit(TimeEntry, anchor: String? = nil)
         case delete(TimeEntry)
         case start(TimeEntry)
         case pin(TimeEntry)

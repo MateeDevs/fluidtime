@@ -4,7 +4,6 @@ import SwiftUI
 @ViewAction(for: AppFeature.self)
 struct TrackerPrimaryButton: View {
     let store: StoreOf<AppFeature>
-    var isCompact = false
     var showsFullTitle = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -26,10 +25,10 @@ struct TrackerPrimaryButton: View {
                 .frame(width: 16, height: 16)
                 .animation(reduceMotion ? nil : .easeInOut(duration: 0.15), value: store.showsProgress)
                 Text(title)
-            }.frame(minWidth: isCompact ? 0 : 72)
+            }.frame(minWidth: 72)
         }
         .buttonStyle(.borderedProminent)
-        .controlSize(isCompact ? .small : .large)
+        .controlSize(.large)
         .help(store.active == nil ? .startTimer : .stopTimer)
         .accessibilityLabel(store.active == nil ? .startTimer : .stopTimer)
         .disabled(store.isBusy || store.destination != nil || (store.active == nil && store.lastSynced == nil))

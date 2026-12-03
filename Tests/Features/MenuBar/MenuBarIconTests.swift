@@ -27,10 +27,13 @@ struct MenuBarIconTests {
         let data = try #require(image.tiffRepresentation)
         let bitmap = try #require(NSBitmapImageRep(data: data))
         let scale = Double(bitmap.pixelsWide) / image.size.width
-        let dot = try #require(bitmap.colorAt(x: Int(21 * scale), y: Int(9 * scale))?.usingColorSpace(.sRGB))
-        #expect(dot.redComponent > 0.9)
-        #expect(dot.greenComponent < 0.1)
-        #expect(dot.blueComponent < 0.1)
+        let rgb = try #require(bitmap.converting(to: .sRGB, renderingIntent: .relativeColorimetric))
+        var pixel = Array(repeating: 0, count: rgb.samplesPerPixel)
+        rgb.getPixel(&pixel, atX: Int(21 * scale), y: Int(9 * scale))
+        let maximum = (1 << rgb.bitsPerSample) - 1
+        #expect(pixel[0] > maximum * 9 / 10)
+        #expect(pixel[1] < maximum / 10)
+        #expect(pixel[2] < maximum / 10)
         #expect(MenuBarIcon.active(projectHex: "invalid", isDark: isDark) === MenuBarIcon.active)
         #expect(MenuBarIcon.active(projectHex: nil, isDark: isDark) === MenuBarIcon.active)
     }

@@ -31,20 +31,20 @@ struct OverviewSummaryView: View {
     private func metrics(_ analysis: TimeAnalysis) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             MetricGrid {
-                metric(.analyticsWorkTime, analysis.work, explanation: .analyticsWorkHelp)
-                metric(.analyticsLunchTime, analysis.lunch, explanation: .analyticsLunchHelp)
-                metric(.analyticsTimeAtWork, analysis.timeAtWork, explanation: .analyticsAttendanceHelp)
-                metric(.analyticsUntrackedGaps, analysis.gaps, explanation: .analyticsGapsHelp)
+                metric(.analyticsWorkTime, "timer", analysis.work, explanation: .analyticsWorkHelp)
+                metric(.analyticsLunchTime, "fork.knife", analysis.lunch, explanation: .analyticsLunchHelp)
+                metric(.analyticsTimeAtWork, "building.2", analysis.timeAtWork, explanation: .analyticsAttendanceHelp)
+                metric(.analyticsUntrackedGaps, "pause.circle", analysis.gaps, explanation: .analyticsGapsHelp)
             }
         }
     }
 
     private func currentTotals(at now: Date) -> some View {
         MetricGrid {
-            metric(.analyticsTodayWork, analysis(.day, at: now).work)
-            metric(.analyticsWeekWork, analysis(.weekOfYear, at: now).work)
-            metric(.analyticsMonthWork, analysis(.month, at: now).work)
-            metric(.analyticsTodayAtWork, analysis(.day, at: now).timeAtWork)
+            metric(.analyticsTodayWork, "sun.max", analysis(.day, at: now).work)
+            metric(.analyticsWeekWork, "calendar", analysis(.weekOfYear, at: now).work)
+            metric(.analyticsMonthWork, "calendar.badge.clock", analysis(.month, at: now).work)
+            metric(.analyticsTodayAtWork, "building.2", analysis(.day, at: now).timeAtWork)
         }
     }
 
@@ -85,11 +85,11 @@ struct OverviewSummaryView: View {
     }
 
     private func metric(
-        _ title: LocalizedStringResource,
+        _ title: LocalizedStringResource, _ symbol: String,
         _ seconds: TimeInterval,
         explanation: LocalizedStringResource? = nil
     ) -> some View {
-        MetricView(title: title, value: TrackedTime.clock(seconds), explanation: explanation)
+        MetricView(title: title, symbol: symbol, value: TrackedTime.clock(seconds), explanation: explanation)
     }
 
     private func analysis(_ component: Calendar.Component, at now: Date) -> TimeAnalysis {

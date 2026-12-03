@@ -43,8 +43,6 @@ struct TrackingSettingsView: View {
                     Label(error, systemImage: "exclamationmark.triangle")
                         .font(.callout)
                         .fixedSize(horizontal: false, vertical: true)
-                    Button(.refreshTimeEntries) { send(.refreshTapped) }
-                        .disabled(!store.isConfigured || !store.canChangeAccount)
                 }
             }
         }

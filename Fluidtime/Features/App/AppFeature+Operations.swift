@@ -33,6 +33,7 @@ extension AppFeature {
     func refresh(_ state: inout State, full: Bool) -> Effect<Action> {
         guard !state.isBusy, state.destination == nil, let connection = state.connection else { return .none }
         let id = beginWork(&state)
+        state.isRefreshingEntries = state.isConnected && state.lastSynced != nil
         let previous = state.data
         let preferred = state.preferences.membershipId
         let date = now
@@ -53,6 +54,13 @@ extension AppFeature {
                 await send(.syncResponse(id, .failure(Failure(error))))
             }
         }
+        .cancellable(id: CancelID.refresh)
+    }
+
+    func interruptEntryRefresh(_ state: inout State) -> Effect<Action> {
+        guard state.isRefreshingEntries else { return .none }
+        finishWork(&state)
+        return .cancel(id: CancelID.refresh)
     }
 
     func startTimer(_ state: inout State, stoppingActiveEntry: Bool = false) -> Effect<Action> {
@@ -105,6 +113,7 @@ extension AppFeature {
         state.earnings = EarningsFeature.State(accountScope: state.accountScope)
         state.lifecycle = .stopped
         state.workID = nil
+        state.isRefreshingEntries = false
         state.showsProgress = false
         state.destination = nil
         state.isMenuBarPresented = false
@@ -124,6 +133,7 @@ extension AppFeature {
 
     func finishWork(_ state: inout State) {
         state.workID = nil
+        state.isRefreshingEntries = false
         state.showsProgress = false
     }
 

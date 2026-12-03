@@ -72,12 +72,11 @@ extension AppFeatureTests {
             draft: EntryDraft(entry: existing), entry: existing, connection: connection,
             membership: member, projects: [visibilityProject], hiddenProjectIDs: [visibilityProject.id]
         )
-        let store = TestStore(initialState: initial) { AppFeature() } withDependencies: {
-            $0.system.openEntryEditor = { _ in }
-        }
-        await store.send(.view(.editTapped(existing))) { $0.destination = .editor(editor) }
-        #expect(store.state.destination?.editor?.selectableProjects.isEmpty == true)
-        #expect(store.state.destination?.editor?.draft.projectId == visibilityProject.id)
+        let store = TestStore(initialState: initial) { AppFeature() }
+        await store.send(.view(.editTapped(existing))) { $0.destination = .historyEditors(.init(editors: [editor])) }
+        #expect(store.state.destination?.historyEditors?.editors[id: existing.id]?.selectableProjects.isEmpty == true)
+        #expect(store.state.destination?.historyEditors?.editors[id: existing.id]?.draft.projectId == visibilityProject
+            .id)
         await store.send(.destination(.dismiss)) { $0.destination = nil }
         await store.finish()
     }

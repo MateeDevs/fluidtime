@@ -5,14 +5,7 @@ import SwiftUI
 extension WorkspaceFeature {
     @ObservableState
     struct State: Equatable {
-        var tab: Tab? = .overview
-        var isTimerCollapsed = false
-        var columnVisibility = NavigationSplitViewVisibility.all
-        var showsSidebar: Bool {
-            get { columnVisibility != .detailOnly }
-            set { columnVisibility = newValue ? .all : .detailOnly }
-        }
-
+        var tab: Tab? = .timer
         var searchFocusRequest = 0
         var history = HistoryFilter()
         var historyPresentation: HistoryPresentation?
@@ -61,13 +54,14 @@ extension WorkspaceFeature {
     }
 
     enum Tab: String, CaseIterable, Identifiable {
-        case overview, history, analysis, daily, invoice
+        case timer, overview, history, analysis, daily, invoice
         var id: Self {
             self
         }
 
         var title: LocalizedStringResource {
             switch self {
+            case .timer: .workspaceTimer
             case .overview: .workspaceOverview
             case .history: .workspaceHistory
             case .analysis: .overviewCharts
@@ -78,6 +72,7 @@ extension WorkspaceFeature {
 
         var shortcut: Character {
             switch self {
+            case .timer: "0"
             case .overview: "1"
             case .history: "2"
             case .analysis: "3"
@@ -88,6 +83,7 @@ extension WorkspaceFeature {
 
         var symbol: String {
             switch self {
+            case .timer: "timer"
             case .overview: "chart.bar"
             case .history: "list.bullet.rectangle"
             case .analysis: "chart.xyaxis.line"

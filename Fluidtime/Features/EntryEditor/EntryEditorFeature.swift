@@ -3,15 +3,29 @@ import Foundation
 
 @Reducer
 struct EntryEditorFeature {
+    enum Surface: Equatable { case history, timerWindow, timerPanel }
+
+    enum InitialChange: Equatable {
+        case project(String)
+        case start(Date)
+        case billable(Bool)
+    }
+
     @ObservableState
-    struct State: Equatable {
+    struct State: Equatable, Identifiable {
+        var id: String {
+            entry.id
+        }
+
         var draft: EntryDraft
         let entry: TimeEntry
         let connection: Connection
         let membership: Membership
         let projects: [Project]
         var hiddenProjectIDs: Set<String> = []
-        var presentationAnchor: String?
+        var surface: Surface = .history
+        var focusesDescription = true
+        var dismissOnFailure = false
 
         var selectableProjects: [Project] {
             projects.filter { !hiddenProjectIDs.contains($0.id) }
@@ -111,7 +125,7 @@ struct EntryEditorFeature {
                     return .none
                 }
             case .view(.cancelTapped):
-                guard !state.isSaving else { return .none }
+                guard !state.isSaving, state.surface != .history else { return .none }
                 return .run { [dismiss] _ in await dismiss() }
             case .showProgress:
                 if state.isSaving {

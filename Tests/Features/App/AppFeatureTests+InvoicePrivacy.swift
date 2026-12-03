@@ -10,15 +10,9 @@ extension AppFeatureTests {
         initial.earnings.pendingSurface = .invoice
         initial.earnings.operation = id
         let scope = initial.accountScope
-        let store = TestStore(initialState: initial) { AppFeature() } withDependencies: {
-            $0.preferences.setWorkspace = { _ in }
-        }
+        let store = TestStore(initialState: initial) { AppFeature() }
         await store.send(.workspace(.view(.binding(.set(\.tab, .overview))))) {
             $0.workspace.tab = .overview
-            $0.preferences.workspace.navigation[scope] = WorkspaceNavigation(
-                destination: WorkspaceFeature.Tab.overview.rawValue,
-                showsSidebar: true
-            )
         }
         await store.receive(.earnings(.interface(.conceal(.invoice)))) {
             $0.earnings = EarningsFeature.State(accountScope: scope)

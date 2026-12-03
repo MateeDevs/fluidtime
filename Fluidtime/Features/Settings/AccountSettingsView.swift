@@ -28,7 +28,7 @@ struct AccountSettingsView: View {
                         store.apiKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !store.canChangeAccount
                     )
                     if store.showsProgress {
-                        ProgressView().controlSize(.small)
+                        ProgressView().controlSize(.small).accessibilityLabel(.updatingSolidtime)
                     }
                     Spacer()
                     if store.isConfigured {

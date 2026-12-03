@@ -12,14 +12,20 @@ struct ProjectWorkChart: View {
         let seconds: TimeInterval
     }
 
+    @ScaledMetric(relativeTo: .caption) private var labelWidth: CGFloat = 110
+
     var body: some View {
-        let rowsByID = Dictionary(rows.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         Chart(rows) { row in
             BarMark(
                 x: .value(String(localized: .analyticsHours), row.seconds / 3600),
                 y: .value(String(localized: .project), row.id)
             )
             .foregroundStyle(row.color)
+            .annotation(position: .leading, alignment: .center, spacing: 6) {
+                Text(verbatim: row.name).font(.caption).foregroundStyle(.secondary)
+                    .lineLimit(1).frame(width: labelWidth, alignment: .trailing)
+                    .accessibilityHidden(true)
+            }
             .accessibilityLabel(row.name)
             .accessibilityValue(TrackedTime.clock(row.seconds))
             .annotation(
@@ -38,15 +44,9 @@ struct ProjectWorkChart: View {
                 hoveredProjectID = nil
             }
         }
-        .chartYAxis {
-            AxisMarks(values: rows.map(\.id)) { value in
-                AxisValueLabel {
-                    if let id = value.as(String.self), let row = rowsByID[id] {
-                        Text(verbatim: row.name)
-                    }
-                }
-            }
-        }
+        .chartXScale(domain: 0 ... max(1, (rows.map(\.seconds).max() ?? 0) / 3600))
+        .chartYAxis(.hidden)
         .chartXAxisLabel(String(localized: .analyticsHours))
+        .padding(.leading, labelWidth + 6)
     }
 }

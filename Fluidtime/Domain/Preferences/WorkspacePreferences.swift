@@ -9,7 +9,6 @@ struct WorkspacePreferences: Codable, Equatable, Sendable {
     var longTimerReminderHours = 0
     var presets: [TimerPreset] = []
     var lunchWindow = LunchWindow()
-    var navigation: [String: WorkspaceNavigation] = [:]
 }
 
 struct TimerPreset: Identifiable, Codable, Equatable, Sendable {
@@ -26,7 +25,7 @@ struct TimerPreset: Identifiable, Codable, Equatable, Sendable {
 extension WorkspacePreferences {
     private enum CodingKeys: String, CodingKey {
         case dailyGoalHours, weeklyGoalHours, timerFeedback, earningsEnabled
-        case idleReminderMinutes, longTimerReminderHours, presets, lunchWindow, navigation
+        case idleReminderMinutes, longTimerReminderHours, presets, lunchWindow
     }
 
     init(from decoder: any Decoder) throws {
@@ -39,13 +38,7 @@ extension WorkspacePreferences {
         idleReminderMinutes = try values.decodeIfPresent(Int.self, forKey: .idleReminderMinutes) ?? idleReminderMinutes
         longTimerReminderHours = try values.decodeIfPresent(Int.self, forKey: .longTimerReminderHours)
             ?? longTimerReminderHours
-        navigation = try values.decodeIfPresent([String: WorkspaceNavigation].self, forKey: .navigation) ?? [:]
         presets = try values.decodeIfPresent([TimerPreset].self, forKey: .presets) ?? presets
         lunchWindow = try values.decodeIfPresent(LunchWindow.self, forKey: .lunchWindow)?.normalized ?? lunchWindow
     }
-}
-
-struct WorkspaceNavigation: Codable, Equatable, Sendable {
-    var destination: String
-    var showsSidebar: Bool?
 }

@@ -77,6 +77,7 @@ struct NativePreviewTests {
             $0.system = .testValue
             $0.system.setDockIconVisible = { _ in }
             $0.loginItem = .previewValue
+            $0.updates.statuses = { .finished }
         }
     }
 

@@ -38,9 +38,6 @@ struct WorkspaceFeature {
                 state.historyRequestID = nil
                 state.historyPresentation = presentation
                 return .none
-            case .view(.toggleSidebar):
-                state.showsSidebar.toggle()
-                return .none
             case .view(.find):
                 state.tab = .history
                 state.searchFocusRequest += 1
@@ -58,7 +55,6 @@ struct WorkspaceFeature {
                 }
                 return .none
             case let .view(.deleteTapped(entry)): return .send(.delegate(.delete(entry)))
-            case let .view(.editTapped(entry, anchor)): return .send(.delegate(.edit(entry, anchor: anchor)))
             case let .view(.startTapped(entry)): return .send(.delegate(.start(entry)))
             case let .view(.pinTapped(entry)): return .send(.delegate(.pin(entry)))
             case let .view(.export(document)):

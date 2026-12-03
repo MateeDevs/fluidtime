@@ -45,7 +45,9 @@ extension AppFeature.Action {
         case startRecent(TimeEntry)
         case startTapped
         case stopTapped
-        case editTapped(TimeEntry, anchor: String? = nil)
+        case editTapped(TimeEntry, surface: EntryEditorFeature.Surface = .history,
+                        change: EntryEditorFeature.InitialChange? = nil)
+        case accountFooterTapped
         case settingsOpened
         case openInstanceTapped
         case quitTapped
@@ -67,7 +69,6 @@ extension AppFeature.Action {
         case menuBarPresentationChanged(Bool)
         case settingsWindowOpenChanged(Bool)
         case mainWindowOpenChanged(Bool)
-        case editorPresentationChanged(Bool)
         case toggleTimer
         case openPrimaryInterface
     }

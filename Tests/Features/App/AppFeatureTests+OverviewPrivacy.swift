@@ -9,6 +9,7 @@ extension AppFeatureTests {
         _ pending: Bool, _ tab: WorkspaceFeature.Tab
     ) async {
         var initial = state
+        initial.workspace.tab = .overview
         if pending {
             initial.earnings.pendingSurface = .preview
             initial.earnings.operation = id
@@ -17,16 +18,9 @@ extension AppFeatureTests {
             initial.earnings.settings = EarningsSettings(currency: "USD", hourlyRate: 25)
             initial.earnings.savedSettings = initial.earnings.settings
         }
-        let scope = initial.accountScope
-        let store = TestStore(initialState: initial) { AppFeature() } withDependencies: {
-            $0.preferences.setWorkspace = { _ in }
-        }
+        let store = TestStore(initialState: initial) { AppFeature() }
         await store.send(.workspace(.view(.binding(.set(\.tab, tab))))) {
             $0.workspace.tab = tab
-            $0.preferences.workspace.navigation[scope] = WorkspaceNavigation(
-                destination: tab.rawValue,
-                showsSidebar: true
-            )
         }
         await store.receive(.earnings(.interface(.conceal(.preview)))) {
             $0.earnings = EarningsFeature.State(accountScope: $0.accountScope)

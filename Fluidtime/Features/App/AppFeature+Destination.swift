@@ -5,6 +5,7 @@ extension AppFeature {
     @Reducer
     enum Destination {
         case editor(EntryEditorFeature)
+        case historyEditors(HistoryEditorsFeature)
         case disconnect(ConfirmationDialogState<Disconnect>)
         case deleteEntry(ConfirmationDialogState<DeleteEntry>)
     }

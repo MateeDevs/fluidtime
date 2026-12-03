@@ -36,7 +36,6 @@ struct PreferencesClientTests {
         client.setMenuBarUsesProjectColor(true)
         var workspace = WorkspacePreferences()
         workspace.lunchWindow = LunchWindow(startMinute: 12 * 60, endMinute: 14 * 60)
-        workspace.navigation["account"] = WorkspaceNavigation(destination: "history")
         workspace.dailyGoalHours = 7.5
         workspace.idleReminderMinutes = 10
         client.setWorkspace(workspace)
@@ -55,13 +54,11 @@ struct PreferencesClientTests {
         #expect(client.load() == stored)
     }
 
-    @Test func `sidebar preferences preserve selection and visibility`() throws {
+    @Test func `legacy sidebar selection does not override the launch destination`() throws {
         let data = Data(#"{"navigation":{"account":{"destination":"history","showsSidebar":false}}}"#.utf8)
         let preferences = try JSONDecoder().decode(WorkspacePreferences.self, from: data)
-        #expect(preferences.navigation["account"] == WorkspaceNavigation(destination: "history", showsSidebar: false))
         let encoded = try JSONEncoder().encode(preferences)
         let object = try #require(JSONSerialization.jsonObject(with: encoded) as? [String: Any])
-        let navigation = try #require(object["navigation"] as? [String: [String: Any]])
-        #expect(navigation["account"]?["showsSidebar"] as? Bool == false)
+        #expect(object["navigation"] == nil)
     }
 }
