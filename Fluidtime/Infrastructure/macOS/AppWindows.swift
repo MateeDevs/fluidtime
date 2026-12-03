@@ -31,7 +31,7 @@ final class AppWindows: NSObject, NSWindowDelegate {
             #else
                 let title = String(localized: .fluidtime)
             #endif
-            let window = makeWindow(title: title, size: NSSize(width: 1040, height: 760))
+            let window = makeWindow(title: title, size: NSSize(width: 1160, height: 760))
             // Keep native toolbar backgrounds and content in the same window coordinate space.
             window.styleMask.formUnion([.resizable, .fullSizeContentView])
             window.toolbarStyle = .unified

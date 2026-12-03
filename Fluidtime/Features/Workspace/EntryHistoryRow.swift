@@ -1,7 +1,6 @@
 import SwiftUI
 
 struct EntryHistoryRow: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let entry: TimeEntry
     let project: Project?
     let isPinned: Bool
@@ -12,6 +11,8 @@ struct EntryHistoryRow: View {
     let edit: () -> Void
     let start: () -> Void
     let pin: () -> Void
+    let duplicate: () -> Void
+    let split: () -> Void
     let delete: () -> Void
 
     var body: some View {
@@ -36,19 +37,20 @@ struct EntryHistoryRow: View {
 
     private var rowActions: some View {
         HStack(spacing: 12) {
-            Button(action: pin) {
-                Image(systemName: isPinned ? "pin.fill" : "pin")
-                    .contentTransition(reduceMotion ? .identity : .symbolEffect(.replace))
-                    .animation(reduceMotion ? nil : .easeInOut(duration: 0.18), value: isPinned)
-            }
-            .help(isPinned ? .presetsUnpin : .presetsPin)
-            .accessibilityLabel(isPinned ? .presetsUnpin : .presetsPin)
             Button(action: start) { Image(systemName: "play.fill") }
                 .help(hasActiveTimer ? .stopTheCurrentTimerAndStartANewTimerFor(entry.title) :
                     .startANewTimerFor(entry.title))
                 .accessibilityLabel(hasActiveTimer ? .stopTheCurrentTimerAndStartANewTimerFor(entry.title) :
                     .startANewTimerFor(entry.title))
             Menu {
+                Button(action: pin) {
+                    Label(isPinned ? .presetsUnpin : .presetsPin, systemImage: isPinned ? "pin.slash" : "pin")
+                }
+                Button(.entryDuplicate, systemImage: "plus.square.on.square", action: duplicate)
+                    .disabled(entry.end == nil)
+                Button(.entrySplit, systemImage: "scissors", action: split)
+                    .disabled(SplitEntryFeature.State(entry: entry) == nil)
+                Divider()
                 Button(.entryDelete, role: .destructive, action: delete)
             } label: { Label(.historyEntryActions, systemImage: "ellipsis.circle").labelStyle(.iconOnly) }
                 .menuStyle(.borderlessButton)

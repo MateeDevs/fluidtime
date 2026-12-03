@@ -24,11 +24,11 @@ struct ReviewPreviewCase {
         self.screen = screen
         self.state = state
         switch screen {
-        case .menu: size = NSSize(width: 380, height: state.isConnected ? 620 : (state.error == nil ? 290 : 420))
-        case .main: size = NSSize(width: 1040, height: 760)
+        case .menu: size = NSSize(width: 420, height: state.isConnected ? 620 : (state.error == nil ? 290 : 420))
+        case .main: size = NSSize(width: 1160, height: 760)
         case .settings, .settingsContent, .projectVisibility, .generalSettingsContent,
              .menuBarSettingsContent: size = NSSize(
-                width: 540,
+                width: 600,
                 height: 460
             )
         case .editor: size = NSSize(width: 460, height: 440)

@@ -37,6 +37,7 @@ struct ProjectWorkChart: View {
                     ChartDurationTooltip(duration: row.seconds) { Text(verbatim: row.name) }
                 }
             }
+            .zIndex(hoveredProjectID == row.id ? 1 : 0)
         }
         .chartYSelection(value: $hoveredProjectID)
         .onHover {

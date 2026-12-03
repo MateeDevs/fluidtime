@@ -1,6 +1,246 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "entry.duplicate": {
+      "extractionState": "manual",
+      "comment": "History menu action that creates a completed copy.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicate"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplikovat"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplikovať"
+          }
+        }
+      }
+    },
+    "entry.split": {
+      "extractionState": "manual",
+      "comment": "Split a completed time entry into two entries.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split entry"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozdělit záznam"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozdeliť záznam"
+          }
+        }
+      }
+    },
+    "entry.splitAt": {
+      "extractionState": "manual",
+      "comment": "Time within a completed entry where it will be divided.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split at"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozdělit v"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozdeliť o"
+          }
+        }
+      }
+    },
+    "entry.splitPartial": {
+      "extractionState": "manual",
+      "comment": "Recovery after the copy was created but shortening the original could not be confirmed.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The second entry was created. Refresh, then adjust the original end time if the entries overlap."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Druhý záznam byl vytvořen. Obnovte data. Pokud se záznamy překrývají, upravte konec původního záznamu."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Druhý záznam bol vytvorený. Obnovte údaje. Ak sa záznamy prekrývajú, upravte koniec pôvodného záznamu."
+          }
+        }
+      }
+    },
+    "history.entryChanged": {
+      "extractionState": "manual",
+      "comment": "The entry changed since history was loaded.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This entry changed. Refresh and try again."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Záznam se změnil. Obnovte data a zkuste to znovu."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Záznam sa zmenil. Obnovte údaje a skúste to znova."
+          }
+        }
+      }
+    },
+    "calendar.zoomIn": {
+      "extractionState": "manual",
+      "comment": "Increase the height of each calendar hour.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom in"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přiblížit"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priblížiť"
+          }
+        }
+      }
+    },
+    "calendar.zoomOut": {
+      "extractionState": "manual",
+      "comment": "Decrease the height of each calendar hour.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom out"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oddálit"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oddialiť"
+          }
+        }
+      }
+    },
+    "calendar.title": {
+      "extractionState": "manual",
+      "comment": "Workspace destination for the weekly time entry calendar.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalendář"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalendár"
+          }
+        }
+      }
+    },
+    "calendar.previousWeek": {
+      "extractionState": "manual",
+      "comment": "Navigate to the preceding calendar week.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous week"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Předchozí týden"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Predchádzajúci týždeň"
+          }
+        }
+      }
+    },
+    "calendar.nextWeek": {
+      "extractionState": "manual",
+      "comment": "Navigate to the following calendar week.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next week"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Další týden"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasledujúci týždeň"
+          }
+        }
+      }
+    },
     "finish.expectedAt": {
       "extractionState": "manual",
       "comment": "Small caption below today's tracked total. The parameter is the localized finish time in the account time zone.",
@@ -7548,6 +7788,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odpracovaný čas"
+          }
+        }
+      }
+    },
+    "invoice.totalAmount": {
+      "extractionState": "manual",
+      "comment": "Monetary total for tracked work and additions in the invoice currency.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total amount"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celková částka"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celková suma"
+          }
+        }
+      }
+    },
+    "invoice.amountUnavailable": {
+      "extractionState": "manual",
+      "comment": "Shown when the invoice amount cannot be calculated.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amount unavailable"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Částka není k dispozici"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suma nie je k dispozícii"
           }
         }
       }

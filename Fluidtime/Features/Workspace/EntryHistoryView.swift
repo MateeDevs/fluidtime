@@ -69,6 +69,8 @@ struct EntryHistoryView: View {
                             },
                             start: { send(.startTapped(row.entry)) },
                             pin: { send(.pinTapped(row.entry)) },
+                            duplicate: { app.send(.view(.duplicateTapped(row.entry))) },
+                            split: { app.send(.view(.splitTapped(row.entry))) },
                             delete: { send(.deleteTapped(row.entry)) })
             if let editor {
                 EntryEditorView(store: editor, usesWindowShortcuts: focusedEditorID == id ||

@@ -8,7 +8,9 @@ struct WorkspaceSidebarTimer: View {
     var body: some View {
         HStack(spacing: 4) {
             NavigationLink(value: WorkspaceFeature.Tab.timer) {
-                Label {
+                HStack(spacing: 8) {
+                    Image(systemName: WorkspaceFeature.Tab.timer.symbol)
+                        .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         if let entry = store.active {
                             Text(verbatim: entry.title)
@@ -23,9 +25,9 @@ struct WorkspaceSidebarTimer: View {
                             }
                         }
                     }
-                } icon: { Image(systemName: WorkspaceFeature.Tab.timer.symbol) }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
             }
             .help(.workspaceTimer)
             Button {

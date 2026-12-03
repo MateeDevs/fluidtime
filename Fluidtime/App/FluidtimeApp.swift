@@ -27,7 +27,7 @@ struct FluidtimeApp: App {
         Settings {
             SettingsView(store: store)
         }
-        .defaultSize(width: 540, height: 460)
+        .defaultSize(width: 600, height: 460)
         .commands {
             WorkspaceCommands()
             CommandGroup(replacing: .newItem) {

@@ -10,10 +10,14 @@ struct LunchSettingsSection: View {
 
     var body: some View {
         Section(.lunchTitle) {
-            DatePicker(.lunchStart, selection: time(\.startMinute),
-                       in: date(0) ... date(window.endMinute - 1), displayedComponents: .hourAndMinute)
-            DatePicker(.lunchEnd, selection: time(\.endMinute),
-                       in: date(window.startMinute + 1) ... date(1439), displayedComponents: .hourAndMinute)
+            LabeledContent {
+                TimeEntryField(title: .lunchStart, selection: time(\.startMinute),
+                               range: date(0) ... date(window.endMinute - 1))
+            } label: { Text(.lunchStart) }
+            LabeledContent {
+                TimeEntryField(title: .lunchEnd, selection: time(\.endMinute),
+                               range: date(window.startMinute + 1) ... date(1439))
+            } label: { Text(.lunchEnd) }
             Text(.lunchHelp).font(.callout).foregroundStyle(.secondary)
         }
         .environment(\.calendar, calendar)

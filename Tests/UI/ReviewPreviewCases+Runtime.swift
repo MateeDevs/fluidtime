@@ -65,7 +65,7 @@ extension ReviewPreviewFixtures {
             cases.append(copy(item, name: item.name + "-dark"))
         }
         var projects = preview("runtime-project-visibility", .projectVisibility)
-        projects.size = NSSize(width: 540, height: 460)
+        projects.size = NSSize(width: 600, height: 460)
         cases.append(projects)
         return cases
     }

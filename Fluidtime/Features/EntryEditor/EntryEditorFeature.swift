@@ -3,7 +3,7 @@ import Foundation
 
 @Reducer
 struct EntryEditorFeature {
-    enum Surface: Equatable { case history, timerWindow, timerPanel }
+    enum Surface: Equatable { case history, calendar, timerWindow, timerPanel }
 
     enum InitialChange: Equatable {
         case project(String)

@@ -8,6 +8,9 @@ struct MainWindowView: View {
 
     var body: some View {
         content
+            .sheet(item: $store.scope(state: \.destination?.splitEntry, action: \.destination.splitEntry)) {
+                SplitEntryView(store: $0)
+            }
             .confirmationDialog($store.scope(state: \.destination?.deleteEntry, action: \.destination.deleteEntry))
             .focusedValue(\.workspaceStore, store)
             .environment(\.calendar, store.user?.calendar ?? .current)

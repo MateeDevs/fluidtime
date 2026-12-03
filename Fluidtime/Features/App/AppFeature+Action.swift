@@ -17,6 +17,7 @@ extension AppFeature {
         case mutationResponse(UUID, Result<MutationResponse, Failure>)
         case timerShortcutResponse(UUID, Result<MutationResponse, Failure>)
         case timerStopped(UUID, TimeEntry)
+        case historyCopyFinished(UUID, [TimeEntry], Failure?)
         case deleteResponse(UUID, String, Result<Bool, Failure>)
         case disconnectResponse(UUID, Result<Bool, Failure>)
         case destination(PresentationAction<Destination.Action>)
@@ -45,6 +46,8 @@ extension AppFeature.Action {
         case startRecent(TimeEntry)
         case startTapped
         case stopTapped
+        case duplicateTapped(TimeEntry)
+        case splitTapped(TimeEntry)
         case editTapped(TimeEntry, surface: EntryEditorFeature.Surface = .history,
                         change: EntryEditorFeature.InitialChange? = nil)
         case accountFooterTapped

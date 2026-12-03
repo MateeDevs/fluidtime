@@ -21,27 +21,29 @@ struct RunningEntryFields: View {
             if isTimerPage {
                 TimerDescriptionField(text: pageDescription, history: store.data.entries,
                                       projects: store.selectableProjects, selectProject: selectSuggestedProject)
+                Grid(alignment: .leading, horizontalSpacing: 8, verticalSpacing: 8) {
+                    GridRow {
+                        Text(.project)
+                        projectPicker
+                    }
+                    GridRow {
+                        Text(.editorStart)
+                        startFields
+                    }
+                    GridRow {
+                        Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
+                        billableToggle
+                    }
+                }
             } else {
                 titleField
-            }
-            Grid(alignment: .leading, horizontalSpacing: 8, verticalSpacing: 8) {
-                GridRow {
-                    Text(.project)
-                    ProjectPicker(projects: store.selectableProjects, selected: projectSelection,
-                                  currentProject: store.availableProjects
-                                      .first { $0.id == projectSelection.wrappedValue },
-                                  showsLabel: false)
+                HStack(spacing: 8) {
+                    projectPicker
+                    startFields
+                        .labelStyle(.iconOnly)
+                        .fixedSize()
                 }
-                GridRow {
-                    Text(.editorStart)
-                    EntryDateTimeFields(title: .editorStart, timestamp: startTime, timeFirst: isTimerPage)
-                        .labelsHidden()
-                }
-                GridRow {
-                    Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
-                    Toggle(.historyBillable, isOn: billability)
-                        .help(.editorBillableHelp)
-                }
+                billableToggle
             }
             if let editor {
                 EntryEditorActions(store: editor)
@@ -53,6 +55,22 @@ struct RunningEntryFields: View {
                 editsTitle = false
             }
         }
+    }
+
+    private var projectPicker: some View {
+        ProjectPicker(projects: store.selectableProjects, selected: projectSelection,
+                      currentProject: store.availableProjects.first { $0.id == projectSelection.wrappedValue },
+                      showsLabel: false)
+    }
+
+    private var startFields: some View {
+        EntryDateTimeFields(title: .editorStart, timestamp: startTime)
+            .labelsHidden()
+    }
+
+    private var billableToggle: some View {
+        Toggle(.historyBillable, isOn: billability)
+            .help(.editorBillableHelp)
     }
 
     @ViewBuilder

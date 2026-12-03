@@ -40,7 +40,7 @@ struct WorkspaceView<Header: View>: View {
         List(selection: $store.tab) {
             WorkspaceSidebarTimer(store: app)
                 .tag(WorkspaceFeature.Tab.timer)
-            destinations(.settingsWorkspace, tabs: [.overview, .history])
+            destinations(.settingsWorkspace, tabs: [.overview, .history, .calendar])
             destinations(.workspaceReports, tabs: [.analysis, .daily, .invoice])
         }
         .listStyle(.sidebar)
@@ -63,6 +63,11 @@ struct WorkspaceView<Header: View>: View {
         }
     }
 
+    private var calendarEditor: StoreOf<EntryEditorFeature>? {
+        guard app.destination?.editor?.surface == .calendar else { return nil }
+        return app.scope(state: \.destination?.editor, action: \.destination.editor)
+    }
+
     @ViewBuilder
     private func page(_ tab: WorkspaceFeature.Tab) -> some View {
         switch tab {
@@ -75,6 +80,13 @@ struct WorkspaceView<Header: View>: View {
                 data: data,
                 preferences: preferences,
                 isBusy: isBusy && !app.isRefreshingEntries
+            )
+        case .calendar:
+            EntryCalendarView(
+                data: data,
+                canEdit: !isBusy || app.isRefreshingEntries,
+                editor: calendarEditor,
+                edit: { app.send(.view(.editTapped($0, surface: .calendar))) }
             )
         case .invoice:
             InvoiceView(store: earnings, data: data, unlock: unlockInvoice)

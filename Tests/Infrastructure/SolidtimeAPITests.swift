@@ -66,6 +66,31 @@ import Testing
         _ = try await api().create(membership: membership(), description: "Work", project: project)
     }
 
+    @Test func `copies the requested interval and original metadata into a completed entry`() async throws {
+        let start = try AnalyticsFixtures.date("2026-10-21T10:00:00Z")
+        let end = start.addingTimeInterval(3600)
+        let entry = TimeEntry(id: "original", start: start, end: end, description: "Design",
+                              projectId: "project", taskId: "task", organizationId: "org-id", userId: "me",
+                              billable: false, tags: ["tag"])
+        let response = entryJSON.replacingOccurrences(of: "\"end\":null", with: "\"end\":\"2026-10-21T11:00:00Z\"")
+        MockProtocol.handler = { request in
+            let body = try Self.body(request)
+            #expect(request.httpMethod == "POST")
+            #expect(body["member_id"] as? String == "member-id")
+            #expect(body["description"] as? String == "Design")
+            #expect(body["project_id"] as? String == "project")
+            #expect(body["task_id"] as? String == "task")
+            #expect(body["tags"] as? [String] == ["tag"])
+            #expect(body["billable"] as? Bool == false)
+            #expect(body["start"] as? String == "2026-10-21T10:00:00Z")
+            #expect(body["end"] as? String == "2026-10-21T11:00:00Z")
+            return (201, Data("{\"data\":\(response)}".utf8))
+        }
+        let copy = try await api().copyCompleted(membership: membership(), entry: entry,
+                                                 interval: DateInterval(start: start, end: end))
+        #expect(copy.end == end)
+    }
+
     @Test func `stops without overwriting other fields`() async throws {
         let entryJSON = entryJSON
         MockProtocol.handler = { request in

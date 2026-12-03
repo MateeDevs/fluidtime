@@ -63,6 +63,10 @@
                 projects: { try await session.projects($0, organization: $1) },
                 entries: { try await session.history($0, membership: $1, since: $2) },
                 create: { try await session.create($0, membership: $1, description: $2, project: $3, at: $4) },
+                matchesCompleted: { connection, membership, entry in
+                    try await session.history(connection, membership: membership, since: entry.start).contains(entry)
+                },
+                copyCompleted: { try await session.copyCompleted($0, membership: $1, entry: $2, interval: $3) },
                 delete: { try await session.delete($0, entry: $1) },
                 update: { try await session.update($0, update: $1) }
             )

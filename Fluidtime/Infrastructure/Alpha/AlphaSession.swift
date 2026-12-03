@@ -55,6 +55,20 @@
             return entry
         }
 
+        func copyCompleted(
+            _ connection: Connection, membership: Membership, entry: TimeEntry, interval: DateInterval
+        ) throws -> TimeEntry {
+            try validate(connection)
+            guard AlphaSampleData.memberships.contains(membership), membership.organization.id == entry.organizationId
+            else { throw AppError.http(403) }
+            let copy = TimeEntry(id: UUID().uuidString, start: interval.start, end: interval.end,
+                                 description: entry.description, projectId: entry.projectId, taskId: entry.taskId,
+                                 organizationId: entry.organizationId, userId: entry.userId,
+                                 billable: entry.billable, tags: entry.tags)
+            entries.append(copy)
+            return copy
+        }
+
         func update(_ connection: Connection, update: EntryUpdate) throws -> TimeEntry {
             try validate(connection)
             let index = try index(of: update.entry)

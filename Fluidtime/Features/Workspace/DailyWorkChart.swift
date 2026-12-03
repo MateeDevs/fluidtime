@@ -25,6 +25,7 @@ struct DailyWorkChart: View {
                     }
                 }
             }
+            .zIndex(hoveredDate == day.date ? 1 : 0)
         }
         .chartXSelection(value: Binding(get: { hoveredDate }, set: selectDate))
         .onHover {

@@ -3,20 +3,16 @@ import SwiftUI
 struct EntryDateTimeFields: View {
     let title: LocalizedStringResource
     @Binding var timestamp: Date
-    var timeFirst = false
+    var range: ClosedRange<Date>?
     @Environment(\.calendar) private var calendar
     @State private var showsCalendar = false
 
     var body: some View {
         LabeledContent {
             HStack(spacing: 8) {
-                if timeFirst {
-                    timeField
-                }
+                TimeEntryField(title: .editorTimeFor(String(localized: title)), selection: $timestamp,
+                               range: range ?? .distantPast ... .distantFuture)
                 calendarButton
-                if !timeFirst {
-                    timeField
-                }
             }
         } label: { Text(title) }
     }
@@ -31,22 +27,15 @@ struct EntryDateTimeFields: View {
         .accessibilityValue(Text(timestamp, format: .dateTime.year().month().day()))
         .popover(isPresented: $showsCalendar) {
             DatePicker(.editorDateFor(String(localized: title)), selection: day,
-                       in: ...Date.now, displayedComponents: .date)
+                       in: dayRange, displayedComponents: .date)
                 .datePickerStyle(.graphical)
                 .padding(12)
         }
     }
 
-    private var timeField: some View {
-        DatePicker(.editorTimeFor(String(localized: title)), selection: $timestamp,
-                   displayedComponents: .hourAndMinute)
-            .labelsHidden()
-            .datePickerStyle(.stepperField)
-            .controlSize(.large)
-            .fixedSize()
-            .scaleEffect(1.22)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 4)
+    private var dayRange: ClosedRange<Date> {
+        guard let range else { return .distantPast ... .now }
+        return calendar.startOfDay(for: range.lowerBound) ... calendar.startOfDay(for: range.upperBound)
     }
 
     private var day: Binding<Date> {
@@ -55,7 +44,7 @@ struct EntryDateTimeFields: View {
             guard let adjusted = calendar.date(bySettingHour: clock.hour ?? 0, minute: clock.minute ?? 0,
                                                second: clock.second ?? 0, of: date),
                 calendar.isDate(adjusted, inSameDayAs: date) else { return }
-            timestamp = adjusted
+            timestamp = range.map { min(max(adjusted, $0.lowerBound), $0.upperBound) } ?? adjusted
             showsCalendar = false
         })
     }

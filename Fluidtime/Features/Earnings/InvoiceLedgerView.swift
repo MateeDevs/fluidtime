@@ -26,7 +26,12 @@ struct InvoiceLedgerView: View {
             rowDivider
             GridRow {
                 Label(.invoiceTrackedTime, systemImage: "clock")
-                Color.clear.frame(width: 0, height: 0)
+                if let amount = invoice.trackedAmount(hours: tracked) {
+                    Text(amount, format: .currency(code: invoice.currency).presentation(.isoCode))
+                        .monospacedDigit()
+                } else {
+                    Text(.invoiceAmountUnavailable).foregroundStyle(.secondary)
+                }
                 hours(tracked)
             }
             ForEach(invoice.additions) { addition in

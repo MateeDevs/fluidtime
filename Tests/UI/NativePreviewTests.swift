@@ -12,16 +12,16 @@ struct NativePreviewTests {
         let app = NSApplication.shared
         app.setActivationPolicy(.accessory)
         var state = try makePreviewState()
-        try capture(MenuBarView(store: makeStore(state)), name: "running", size: NSSize(width: 380, height: 620))
+        try capture(MenuBarView(store: makeStore(state)), name: "running", size: NSSize(width: 420, height: 620))
         state.data.active = nil
         state.data.entries.removeFirst()
-        try capture(MenuBarView(store: makeStore(state)), name: "idle", size: NSSize(width: 380, height: 620))
-        try capture(SettingsView(store: makeStore(state)), name: "settings", size: NSSize(width: 540, height: 460))
+        try capture(MenuBarView(store: makeStore(state)), name: "idle", size: NSSize(width: 420, height: 620))
+        try capture(SettingsView(store: makeStore(state)), name: "settings", size: NSSize(width: 600, height: 460))
         try capture(
-            TrackingSettingsView(store: makeStore(state)), name: "tracking", size: NSSize(width: 540, height: 460)
+            TrackingSettingsView(store: makeStore(state)), name: "tracking", size: NSSize(width: 600, height: 460)
         )
         try capture(
-            MenuBarSettingsView(store: makeStore(state)), name: "menu-bar", size: NSSize(width: 540, height: 460)
+            MenuBarSettingsView(store: makeStore(state)), name: "menu-bar", size: NSSize(width: 600, height: 460)
         )
         let editor = try EntryEditorFeature.State(
             draft: EntryDraft(entry: state.data.entries[0]), entry: state.data.entries[0],
@@ -33,7 +33,7 @@ struct NativePreviewTests {
             name: "editor", size: NSSize(width: 460, height: 440)
         )
         try capture(
-            MenuBarView(store: makeStore(AppFeature.State())), name: "welcome", size: NSSize(width: 380, height: 290)
+            MenuBarView(store: makeStore(AppFeature.State())), name: "welcome", size: NSSize(width: 420, height: 290)
         )
         let iconData = try #require(MenuBarIcon.active.tiffRepresentation)
         let bitmap = try #require(NSBitmapImageRep(data: iconData))

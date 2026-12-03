@@ -38,7 +38,7 @@ struct MenuBarView: View {
             Divider()
             footer
         }
-        .frame(width: 380, height: store.isConnected ? 620 : (store.error == nil ? 290 : 420))
+        .frame(width: 420, height: store.isConnected ? 620 : (store.error == nil ? 290 : 420))
         .environment(\.calendar, store.user?.calendar ?? .current)
         .environment(\.timeZone, store.user?.calendar.timeZone ?? .current)
     }

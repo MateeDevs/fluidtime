@@ -10,7 +10,7 @@ extension AppFeature {
               state.destination == nil || (surface == .history && state.destination?.historyEditors != nil),
               state.data.entries.contains(where: { $0.id == entry.id }) || state.active?.id == entry.id
         else { return .none }
-        if surface != .history {
+        if surface == .timerPanel || surface == .timerWindow {
             guard state.active?.id == entry.id, !state.activeInAnotherOrganization else { return .none }
         }
         do {

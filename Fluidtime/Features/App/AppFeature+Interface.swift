@@ -46,6 +46,10 @@ extension AppFeature {
             guard state.isMainWindowOpen != isOpen else { return .none }
             state.isMainWindowOpen = isOpen
             if !isOpen {
+                if state.destination?.splitEntry != nil {
+                    state.destination = nil
+                }
+                state.cancelInlineEditor(on: .calendar)
                 state.cancelInlineEditor(on: .history)
                 state.cancelInlineEditor(on: .timerWindow)
             }

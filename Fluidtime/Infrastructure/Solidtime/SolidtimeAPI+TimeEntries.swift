@@ -1,7 +1,7 @@
 import Foundation
 
 extension SolidtimeAPI {
-    func entries(membership: Membership, since: Date? = nil) async throws -> [TimeEntry] {
+    func entries(membership: Membership, since: Date? = nil, until: Date? = nil) async throws -> [TimeEntry] {
         var entries: [TimeEntry] = []
         while true {
             try Task.checkCancellation()
@@ -12,6 +12,9 @@ extension SolidtimeAPI {
             ]
             if let since {
                 query.append(URLQueryItem(name: "start", value: Self.timestamp(since)))
+            }
+            if let until {
+                query.append(URLQueryItem(name: "end", value: Self.timestamp(until)))
             }
             let response: CollectionPage<TimeEntry> = try await request(
                 "organizations/\(membership.organization.id)/time-entries", query: query
@@ -41,6 +44,19 @@ extension SolidtimeAPI {
             "project_id": project?.id as Any? ?? NSNull(), "task_id": NSNull(),
             "start": Self.timestamp(date), "end": NSNull(),
             "billable": project?.isBillable ?? false, "type": "work"
+        ]
+        let response: Envelope<TimeEntry> = try await request(
+            "organizations/\(membership.organization.id)/time-entries", method: "POST", body: body
+        )
+        return response.data
+    }
+
+    func copyCompleted(membership: Membership, entry: TimeEntry, interval: DateInterval) async throws -> TimeEntry {
+        let body: [String: Any] = [
+            "member_id": membership.id, "description": entry.description as Any? ?? NSNull(),
+            "project_id": entry.projectId as Any? ?? NSNull(), "task_id": entry.taskId as Any? ?? NSNull(),
+            "start": Self.timestamp(interval.start), "end": Self.timestamp(interval.end),
+            "billable": entry.billable, "tags": entry.tags, "type": "work"
         ]
         let response: Envelope<TimeEntry> = try await request(
             "organizations/\(membership.organization.id)/time-entries", method: "POST", body: body

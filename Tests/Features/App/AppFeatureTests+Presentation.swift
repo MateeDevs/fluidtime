@@ -19,6 +19,27 @@ extension AppFeatureTests {
         await store.finish()
     }
 
+    @Test func `calendar opens a completed entry and closes its popover when the main window closes`() async {
+        var initial = state
+        let existing = entry(end: date)
+        initial.data.entries = [existing]
+        initial.isMainWindowOpen = true
+        let editor = EntryEditorFeature.State(
+            draft: EntryDraft(entry: existing), entry: existing, connection: connection,
+            membership: member, projects: [], surface: .calendar
+        )
+        let store = TestStore(initialState: initial) { AppFeature() } withDependencies: {
+            $0.system.setDockIconVisible = { _ in }
+        }
+        await store.send(.view(.editTapped(existing, surface: .calendar))) { $0.destination = .editor(editor) }
+        await store.send(.interface(.mainWindowOpenChanged(false))) {
+            $0.isMainWindowOpen = false
+            $0.destination = nil
+        }
+        #expect(!store.state.showsDockIcon)
+        await store.finish()
+    }
+
     @Test func `editor cancel dismisses through parent presentation`() async {
         var initial = state
         let existing = entry(end: date)

@@ -130,18 +130,31 @@ private struct InvoiceDetailsView: View {
         let total = InvoiceHours.total(
             tracked: tracked, additions: invoice.additions, currency: invoice.currency, rate: invoice.rate
         )
-        return HStack {
-            Text(.invoiceTotalHours).font(.headline)
-            Spacer(minLength: 12)
-            if let total {
-                Text(total, format: InvoiceNumber.hours.locale(locale))
-                    .font(.title2.monospacedDigit().weight(.semibold))
-                    .textSelection(.enabled)
-                    .help(.invoiceTotalHelp)
-            } else {
-                Text(.invoiceHoursUnavailable).foregroundStyle(.secondary)
+        return VStack(spacing: 8) {
+            HStack {
+                Text(.invoiceTotalHours)
+                Spacer(minLength: 12)
+                if let total {
+                    Text(total, format: InvoiceNumber.hours.locale(locale))
+                        .help(.invoiceTotalHelp)
+                } else {
+                    Text(.invoiceHoursUnavailable).foregroundStyle(.secondary)
+                }
             }
+            .accessibilityElement(children: .combine)
+            HStack {
+                Text(.invoiceTotalAmount)
+                Spacer(minLength: 12)
+                if let amount = invoice.totalAmount(trackedHours: tracked) {
+                    Text(amount, format: .currency(code: invoice.currency).presentation(.isoCode))
+                } else {
+                    Text(.invoiceAmountUnavailable).foregroundStyle(.secondary)
+                }
+            }
+            .accessibilityElement(children: .combine)
         }
+        .font(.headline.monospacedDigit())
+        .textSelection(.enabled)
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
         .background(Color.accentColor.opacity(0.10), in: RoundedRectangle(cornerRadius: 10))

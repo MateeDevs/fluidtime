@@ -28,7 +28,7 @@ struct SettingsView: View {
                 .tag(AppFeature.SettingsTab.account)
                 .tabItem { Label(.account, systemImage: "person.crop.circle") }
         }
-        .frame(width: 540, height: 460)
+        .frame(width: 600, height: 460)
         .background {
             SettingsWindowObserver(store: store)
         }

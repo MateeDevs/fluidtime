@@ -60,6 +60,9 @@ extension AppFeature {
         if state.workspace.tab != .timer {
             state.cancelInlineEditor(on: .timerWindow)
         }
+        if state.workspace.tab != .calendar {
+            state.cancelInlineEditor(on: .calendar)
+        }
         if state.workspace.tab != .history {
             state.cancelInlineEditor(on: .history)
         }

@@ -47,6 +47,20 @@ struct InvoiceHoursTests {
         #expect(InvoiceHours.total(tracked: tracked, additions: additions, currency: "USD", rate: nil) == tracked)
     }
 
+    @Test func `invoice amount adds the original amounts in the selected currency to tracked work`() {
+        var invoice = InvoiceSession(additions: [
+            InvoiceAddition(id: UUID(0), amount: 125, currency: "CZK"),
+            InvoiceAddition(id: UUID(1), amount: 75, currency: "EUR")
+        ], savedRate: nil, calendar: .current, now: .now)
+        invoice.temporaryCurrency = "CZK"
+        #expect(invoice.totalAmount(trackedHours: 1) == nil)
+        #expect(invoice.totalAmount(trackedHours: 0) == 125)
+        invoice.temporaryRate = 750
+        let hours = Decimal(105) / 10
+        #expect(invoice.trackedAmount(hours: hours) == 7875)
+        #expect(invoice.totalAmount(trackedHours: hours) == 8000)
+    }
+
     @Test func `amount entry accepts the local decimal separator and validates the whole field`() {
         let locale = Locale(identifier: "cs_CZ")
         #expect(InvoiceNumber.positive("10,50", locale: locale) == Decimal(105) / 10)

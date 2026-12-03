@@ -24,7 +24,7 @@ struct ReviewSettingsTabs: View {
             AccountSettingsView(store: store)
                 .tabItem { Label(.account, systemImage: "person.crop.circle") }.tag(0)
         }
-        .frame(width: 540, height: 460)
+        .frame(width: 600, height: 460)
         .confirmationDialog($store.scope(state: \.destination?.disconnect, action: \.destination.disconnect))
     }
 }

@@ -4,6 +4,9 @@ Fluidtime tracks work recorded in Solidtime and summarizes progress toward work 
 
 ## Language
 
+**Time entry**:
+A record of tracked work in a Solidtime organization. It has a start time and stays open until the timer stops.
+
 **Daily target**:
 The desired amount of tracked work for a day. A zero target means no daily target is set.
 

@@ -8,6 +8,7 @@ struct AnalysisPeriodPicker: View {
             Picker(.analyticsPeriod, selection: $period) {
                 ForEach(AnalysisPeriod.allCases, id: \.self) { Text($0.title).tag($0) }
             }
+            .pickerStyle(.inline)
         } label: {
             Label(period.title, systemImage: "calendar")
                 .labelStyle(.titleAndIcon)

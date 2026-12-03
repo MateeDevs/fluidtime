@@ -167,8 +167,23 @@ struct AppFeature {
                     state.showsProgress = true
                 }
                 return .none
+            case let .view(.duplicateTapped(entry)):
+                let cancel = interruptEntryRefresh(&state)
+                return .merge(cancel, copyHistoryEntry(entry, split: nil, state: &state))
+            case let .view(.splitTapped(entry)):
+                let cancel = interruptEntryRefresh(&state)
+                guard state.canChangeAccount, state.data.entries.contains(entry),
+                      let split = SplitEntryFeature.State(entry: entry) else { return cancel }
+                state.destination = .splitEntry(split)
+                return cancel
+            case .destination(.presented(.splitEntry(.view(.confirm)))):
+                guard let split = state.destination?.splitEntry, split.range.contains(split.point) else { return .none }
+                state.destination = nil
+                return copyHistoryEntry(split.entry, split: split.point, state: &state)
+            case let .historyCopyFinished(id, entries, failure):
+                return finishHistoryCopy(id: id, entries: entries, failure: failure, state: &state)
             case let .view(.editTapped(entry, surface, change)):
-                let cancel = surface == .history ? interruptEntryRefresh(&state) : .none
+                let cancel = [.history, .calendar].contains(surface) ? interruptEntryRefresh(&state) : .none
                 return .merge(cancel, editEntry(entry, surface: surface, change: change, state: &state))
             case let .destination(.presented(.editor(.saveResponse(.failure(failure)))))
                 where state.destination?.editor?.dismissOnFailure == true:

@@ -4,6 +4,7 @@ import Foundation
 extension AppFeature {
     @Reducer
     enum Destination {
+        case splitEntry(SplitEntryFeature)
         case editor(EntryEditorFeature)
         case historyEditors(HistoryEditorsFeature)
         case disconnect(ConfirmationDialogState<Disconnect>)
