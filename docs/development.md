@@ -30,6 +30,18 @@ To package a built Release app as a DMG with an Applications shortcut and a SHA-
 bash scripts/create-dmg.sh /path/to/Release/Fluidtime.app /private/tmp/fluidtime-release
 ```
 
+## iPhone and iPad
+
+The same **Fluidtime** target builds for iOS and iPadOS 18 or later. Select the **Fluidtime** scheme and an iPhone or iPad device or simulator, then build and run. Select your own development team to run it on a device. Sparkle, KeyboardShortcuts, and MenuBarExtraAccess are linked only on macOS.
+
+To compile it without launching:
+
+```sh
+xcodebuild -project Fluidtime.xcodeproj -scheme Fluidtime \
+  -configuration Debug -destination 'generic/platform=iOS Simulator' \
+  -derivedDataPath /tmp/fluidtime-ios-build CODE_SIGNING_ALLOWED=NO build
+```
+
 For codebase conventions and development workflows, see [AGENTS.md](../AGENTS.md).
 
 [Back to Fluidtime](../README.md)

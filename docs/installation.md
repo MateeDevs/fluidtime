@@ -11,4 +11,8 @@ If macOS blocks an older, development-signed release on first launch, confirm th
 
 To update Fluidtime, quit it before replacing it in Applications. Any running Solidtime timer continues during the update. Fluidtime checks for updates automatically. Manage update checks and automatic installation in **Settings → General → App updates**.
 
+## iPhone and iPad
+
+The iPhone and iPad version requires **iOS or iPadOS 18 or later**. It isn't distributed yet; to try it, build and run it from Xcode on your own device as described in [Build from source](development.md).
+
 [Get started](usage.md) · [Back to Fluidtime](../README.md)

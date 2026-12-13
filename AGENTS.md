@@ -1,6 +1,6 @@
 # Working on Fluidtime
 
-Fluidtime is a native SwiftUI client for Solidtime. Target macOS 14 or later, Xcode 27 or later, and Swift 6.4. The bundle identifier is `cz.matee.fluidtime`. The main window opens on launch and the window-style `MenuBarExtra` is always available, with separate native Settings and entry editor windows. Do not restore a selector for choosing between them. Show the Dock icon while any app window is open and return to accessory mode when the last window closes, including after reopening the same window.
+Fluidtime is a native SwiftUI client for Solidtime. Target macOS 14 or later and iOS/iPadOS 18 or later from the single multiplatform Fluidtime target, with Xcode 27 or later and Swift 6.4. The bundle identifier is `cz.matee.fluidtime`. The main window opens on launch and the window-style `MenuBarExtra` is always available, with separate native Settings and entry editor windows. Do not restore a selector for choosing between them. Show the Dock icon while any app window is open and return to accessory mode when the last window closes, including after reopening the same window.
 
 ## Current verification restrictions
 
@@ -10,6 +10,15 @@ Fluidtime is a native SwiftUI client for Solidtime. Target macOS 14 or later, Xc
 - Preview rendering must stay offscreen and must not activate the app, change focus, or open windows on the user's display. Both preview helpers default to bitmap rendering in hidden hosts. Use `FLUIDTIME_VISIBLE_PREVIEWS=1` only when the user explicitly requests visible desktop checks; ordinary preview authorization does not permit it.
 - Preserve existing tracked and untracked changes, including Xcode user data. Avoid modifying generated build artifacts or dependency checkouts.
 - The initial release is v1.0.0 and is currently unreleased. Local commits are allowed; do not push, publish releases, upload update feeds, or replace the installed app without new authorization.
+
+## iPhone and iPad
+
+- The macOS app must keep its existing behavior. Gate AppKit, MenuBarExtra, Sparkle, KeyboardShortcuts, MenuBarExtraAccess, login items, and window code with `#if os(macOS)`. Those packages are linked only on macOS (`.when(platforms: [.macOS])` in SwiftPM and `platformFilters = (macos, )` in Xcode).
+- iOS live clients live in `Infrastructure/iOS` with `+Mobile` file names, because the synchronized Xcode group can't contain two sources with the same file name. iOS views live in `Features/Mobile`.
+- `FluidtimeMobileAppDelegate` owns the single root store. `MobileRootView` composes the existing features; don't create a second store.
+- Compact width uses a bottom tab bar (Timer, Time entries, Calendar, Reports, Settings). Regular width uses `TabView` with `.sidebarAdaptable`. Tab selection stays in `WorkspaceFeature`; the Settings tab reuses `settingsWindowOpenChanged`.
+- On iOS, history and calendar editing use the `.sheet` editor surface. Lock private earnings when the scene goes to the background, or becomes inactive with no biometric check pending. Biometrics stay biometric-only on every platform.
+- Device-specific wording (Face ID or Touch ID, "this device") uses string catalog device variations: `mac` keeps the Mac text and `other` covers iPhone and iPad.
 
 ## Code organization
 
@@ -124,6 +133,9 @@ These commands compile without executing tests:
 xcodebuild -project Fluidtime.xcodeproj -scheme Fluidtime \
   -configuration Debug -destination 'platform=macOS' \
   -derivedDataPath /tmp/fluidtime-build CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project Fluidtime.xcodeproj -scheme Fluidtime \
+  -configuration Debug -destination 'generic/platform=iOS Simulator' \
+  -derivedDataPath /tmp/fluidtime-ios-build CODE_SIGNING_ALLOWED=NO build
 swift build --target FluidtimeCoreTests --scratch-path /tmp/fluidtime-tests
 ```
 
