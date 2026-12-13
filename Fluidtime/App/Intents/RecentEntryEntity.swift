@@ -15,12 +15,10 @@ struct RecentEntryEntity: AppEntity, Equatable {
     let lastUsedAt: Date
 
     var displayRepresentation: DisplayRepresentation {
-        let title = taskDescription.isEmpty ? String(localized: .noDescription) : taskDescription
-        return DisplayRepresentation(
-            title: "\(title)",
-            subtitle: projectName.map { name -> LocalizedStringResource in "\(name)" },
-            image: .init(systemName: "clock.arrow.circlepath")
-        )
+        let description = taskDescription.isEmpty ? String(localized: .noDescription) : taskDescription
+        // Spotlight shows only the title, so the project goes into it.
+        let title = projectName.map { "\(description) – \($0)" } ?? description
+        return DisplayRepresentation(title: "\(title)", image: .init(systemName: "clock.arrow.circlepath"))
     }
 
     init(_ entry: TimeEntry, projectName: String?) {
