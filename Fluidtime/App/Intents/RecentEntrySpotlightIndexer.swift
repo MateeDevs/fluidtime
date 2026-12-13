@@ -57,6 +57,5 @@ final class RecentEntrySpotlightIndexer {
         if !entities.isEmpty {
             try? await index.indexAppEntities(entities)
         }
-        FluidtimeShortcuts.updateAppShortcutParameters()
     }
 }
