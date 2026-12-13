@@ -794,25 +794,61 @@
       }
     },
     "earnings.enabledHelp": {
-      "comment": "Explanation of the optional private earnings feature.",
+      "comment": "Explanation of the optional private earnings feature. The iPhone and iPad variation names Face ID or Touch ID and says device instead of Mac.",
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show a private earnings estimate in Overview. Touch ID is required to view earnings or edit your hourly rate."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Show a private earnings estimate in Overview. Touch ID is required to view earnings or edit your hourly rate."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Show a private earnings estimate in Overview. Face ID or Touch ID is required to view earnings or edit your hourly rate."
+                }
+              }
+            }
           }
         },
         "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zobrazí soukromý odhad výdělku v přehledu. Pro zobrazení výdělku nebo úpravu hodinové sazby je potřeba Touch ID."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zobrazí soukromý odhad výdělku v přehledu. Pro zobrazení výdělku nebo úpravu hodinové sazby je potřeba Touch ID."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zobrazí soukromý odhad výdělku v přehledu. Pro zobrazení výdělku nebo úpravu hodinové sazby je potřeba Face ID nebo Touch ID."
+                }
+              }
+            }
           }
         },
         "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zobrazí súkromný odhad zárobku v prehľade. Na zobrazenie zárobku alebo úpravu hodinovej sadzby je potrebné Touch ID."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zobrazí súkromný odhad zárobku v prehľade. Na zobrazenie zárobku alebo úpravu hodinovej sadzby je potrebné Touch ID."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zobrazí súkromný odhad zárobku v prehľade. Na zobrazenie zárobku alebo úpravu hodinovej sadzby je potrebné Face ID alebo Touch ID."
+                }
+              }
+            }
           }
         }
       }
@@ -1129,24 +1165,61 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connect your Solidtime account to track time from the menu bar"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Connect your Solidtime account to track time from the menu bar"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Connect your Solidtime account to start tracking time"
+                }
+              }
+            }
           }
         },
         "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Připojte účet Solidtime a sledujte čas z řádku nabídek"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Připojte účet Solidtime a sledujte čas z řádku nabídek"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Připojte účet Solidtime a začněte sledovat čas"
+                }
+              }
+            }
           }
         },
         "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pripojte účet Solidtime a sledujte čas z lišty"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pripojte účet Solidtime a sledujte čas z lišty"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pripojte účet Solidtime a začnite sledovať čas"
+                }
+              }
+            }
           }
         }
-      }
+      },
+      "comment": " The iPhone and iPad variation names Face ID or Touch ID and says device instead of Mac."
     },
     "Connect your account in the Account tab to choose an organization": {
       "extractionState": "manual",
@@ -1296,25 +1369,61 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn't save your API key on this Mac. Try connecting again."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Couldn't save your API key on this Mac. Try connecting again."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Couldn't save your API key on this device. Try connecting again."
+                }
+              }
+            }
           }
         },
         "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nepodařilo se uložit klíč API na tomto Macu. Zkuste se připojit znovu."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Nepodařilo se uložit klíč API na tomto Macu. Zkuste se připojit znovu."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Nepodařilo se uložit klíč API na tomto zařízení. Zkuste se připojit znovu."
+                }
+              }
+            }
           }
         },
         "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nepodarilo sa uložiť kľúč API na tomto Macu. Skúste sa pripojiť znova."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Nepodarilo sa uložiť kľúč API na tomto Macu. Skúste sa pripojiť znova."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Nepodarilo sa uložiť kľúč API na tomto zariadení. Skúste sa pripojiť znova."
+                }
+              }
+            }
           }
         }
       },
-      "comment": "The API key could not be saved locally during connection. Connecting again retries credential storage."
+      "comment": "The API key could not be saved locally during connection. Connecting again retries credential storage. The iPhone and iPad variation names Face ID or Touch ID and says device instead of Mac."
     },
     "Couldn't update your API key in Keychain": {
       "extractionState": "manual",
@@ -1344,25 +1453,61 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Create an API key in your Solidtime account settings. Fluidtime stores it in Keychain on this Mac."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Create an API key in your Solidtime account settings. Fluidtime stores it in Keychain on this Mac."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Create an API key in your Solidtime account settings. Fluidtime stores it in Keychain on this device."
+                }
+              }
+            }
           }
         },
         "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vytvořte klíč API v nastavení účtu Solidtime. Fluidtime ho uloží do Klíčenky na tomto Macu."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Vytvořte klíč API v nastavení účtu Solidtime. Fluidtime ho uloží do Klíčenky na tomto Macu."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Vytvořte klíč API v nastavení účtu Solidtime. Fluidtime ho uloží do Klíčenky na tomto zařízení."
+                }
+              }
+            }
           }
         },
         "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vytvorte kľúč API v nastaveniach účtu Solidtime. Fluidtime ho uloží do Kľúčenky na tomto Macu."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Vytvorte kľúč API v nastaveniach účtu Solidtime. Fluidtime ho uloží do Kľúčenky na tomto Macu."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Vytvorte kľúč API v nastaveniach účtu Solidtime. Fluidtime ho uloží do Kľúčenky na tomto zariadení."
+                }
+              }
+            }
           }
         }
       },
-      "comment": "Account settings help. API means application programming interface. Solidtime is the service name. Keychain is the macOS credential store; use the platform's localized term for it."
+      "comment": "Account settings help. API means application programming interface. Solidtime is the service name. Keychain is the macOS credential store; use the platform's localized term for it. The iPhone and iPad variation names Face ID or Touch ID and says device instead of Mac."
     },
     "Description": {
       "extractionState": "manual",
@@ -3020,25 +3165,61 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your saved API key will be removed from this Mac. Any running timer will continue on Solidtime."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Your saved API key will be removed from this Mac. Any running timer will continue on Solidtime."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Your saved API key will be removed from this device. Any running timer will continue on Solidtime."
+                }
+              }
+            }
           }
         },
         "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uložený klíč API bude z tohoto Macu odstraněn. Běžící časovač bude v Solidtime pokračovat."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Uložený klíč API bude z tohoto Macu odstraněn. Běžící časovač bude v Solidtime pokračovat."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Uložený klíč API bude z tohoto zařízení odstraněn. Běžící časovač bude v Solidtime pokračovat."
+                }
+              }
+            }
           }
         },
         "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uložený kľúč API bude z tohto Macu odstránený. Bežiaci časovač bude v Solidtime pokračovať."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Uložený kľúč API bude z tohto Macu odstránený. Bežiaci časovač bude v Solidtime pokračovať."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Uložený kľúč API bude z tohto zariadenia odstránený. Bežiaci časovač bude v Solidtime pokračovať."
+                }
+              }
+            }
           }
         }
       },
-      "comment": "Disconnect confirmation body. Only the local saved credential is removed; a server-side running timer continues."
+      "comment": "Disconnect confirmation body. Only the local saved credential is removed; a server-side running timer continues. The iPhone and iPad variation names Face ID or Touch ID and says device instead of Mac."
     },
     "Your finished entries will appear here": {
       "extractionState": "manual",
@@ -5538,48 +5719,120 @@
     },
     "earnings.privacyHelp": {
       "extractionState": "manual",
-      "comment": "Hidden preview description. Touch ID biometric verification is required every time values are revealed; there is no password or Apple Watch fallback.",
+      "comment": "Hidden preview description. Touch ID biometric verification is required every time values are revealed; there is no password or Apple Watch fallback. The iPhone and iPad variation names Face ID or Touch ID and says device instead of Mac.",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Use Touch ID to view an earnings preview based on the hourly rate saved in Earnings settings"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Use Touch ID to view an earnings preview based on the hourly rate saved in Earnings settings"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Use Face ID or Touch ID to view an earnings preview based on the hourly rate saved in Earnings settings"
+                }
+              }
+            }
           }
         },
         "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pomocí Touch ID zobrazíte odhad výdělku podle hodinové sazby uložené v nastavení výdělků"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pomocí Touch ID zobrazíte odhad výdělku podle hodinové sazby uložené v nastavení výdělků"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pomocí Face ID nebo Touch ID zobrazíte odhad výdělku podle hodinové sazby uložené v nastavení výdělků"
+                }
+              }
+            }
           }
         },
         "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pomocou Touch ID zobrazíte odhad zárobku podľa hodinovej sadzby uloženej v nastaveniach zárobkov"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pomocou Touch ID zobrazíte odhad zárobku podľa hodinovej sadzby uloženej v nastaveniach zárobkov"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pomocou Face ID alebo Touch ID zobrazíte odhad zárobku podľa hodinovej sadzby uloženej v nastaveniach zárobkov"
+                }
+              }
+            }
           }
         }
       }
     },
     "earnings.reveal": {
       "extractionState": "manual",
-      "comment": "Accessible label and help for the Touch ID button that reveals the private field or preview after biometric verification.",
+      "comment": "Accessible label and help for the Touch ID button that reveals the private field or preview after biometric verification. The iPhone and iPad variation names Face ID or Touch ID and says device instead of Mac.",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show rate or earnings with Touch ID"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Show rate or earnings with Touch ID"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Show rate or earnings with Face ID or Touch ID"
+                }
+              }
+            }
           }
         },
         "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zobrazit sazbu nebo výdělky přes Touch ID"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zobrazit sazbu nebo výdělky přes Touch ID"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zobrazit sazbu nebo výdělky přes Face ID nebo Touch ID"
+                }
+              }
+            }
           }
         },
         "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zobraziť sadzbu alebo zárobky cez Touch ID"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zobraziť sadzbu alebo zárobky cez Touch ID"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zobraziť sadzbu alebo zárobky cez Face ID alebo Touch ID"
+                }
+              }
+            }
           }
         }
       }
@@ -6834,24 +7087,60 @@
     },
     "earnings.settingsPrivacyHelp": {
       "extractionState": "manual",
-      "comment": "Hidden hourly-rate settings help. No numeric rate or earnings are displayed before successful Touch ID verification.",
+      "comment": "Hidden hourly-rate settings help. No numeric rate or earnings are displayed before successful Touch ID verification. The iPhone and iPad variation names Face ID or Touch ID and says device instead of Mac.",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Use Touch ID to view or change your hourly rate. Your rate stays in Keychain on this Mac."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Use Touch ID to view or change your hourly rate. Your rate stays in Keychain on this Mac."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Use Face ID or Touch ID to view or change your hourly rate. Your rate stays in Keychain on this device."
+                }
+              }
+            }
           }
         },
         "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pomocí Touch ID můžete zobrazit nebo změnit hodinovou sazbu. Sazba zůstává v Klíčence na tomto Macu."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pomocí Touch ID můžete zobrazit nebo změnit hodinovou sazbu. Sazba zůstává v Klíčence na tomto Macu."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pomocí Face ID nebo Touch ID můžete zobrazit nebo změnit hodinovou sazbu. Sazba zůstává v Klíčence na tomto zařízení."
+                }
+              }
+            }
           }
         },
         "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pomocou Touch ID môžete zobraziť alebo zmeniť hodinovú sadzbu. Sadzba zostáva v Kľúčenke na tomto Macu."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pomocou Touch ID môžete zobraziť alebo zmeniť hodinovú sadzbu. Sadzba zostáva v Kľúčenke na tomto Macu."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pomocou Face ID alebo Touch ID môžete zobraziť alebo zmeniť hodinovú sadzbu. Sadzba zostáva v Kľúčenke na tomto zariadení."
+                }
+              }
+            }
           }
         }
       }
@@ -6930,72 +7219,180 @@
     },
     "earnings.touchIdUnavailable": {
       "extractionState": "manual",
-      "comment": "Touch ID is an Apple biometric feature; use its official localized product name. Shown when hardware is unavailable or Touch ID is not enrolled. Hardware may not support Touch ID, so setup is not guaranteed to resolve this. No password or Apple Watch fallback is offered.",
+      "comment": "Touch ID is an Apple biometric feature; use its official localized product name. Shown when hardware is unavailable or Touch ID is not enrolled. Hardware may not support Touch ID, so setup is not guaranteed to resolve this. No password or Apple Watch fallback is offered. The iPhone and iPad variation names Face ID or Touch ID and says device instead of Mac.",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Touch ID is required to view your hourly rate and earnings. Check Touch ID in System Settings."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Touch ID is required to view your hourly rate and earnings. Check Touch ID in System Settings."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face ID or Touch ID is required to view your hourly rate and earnings. Check Face ID or Touch ID in Settings."
+                }
+              }
+            }
           }
         },
         "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pro zobrazení hodinové sazby a výdělků je potřeba Touch ID. Zkontrolujte Touch ID v Nastavení systému."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pro zobrazení hodinové sazby a výdělků je potřeba Touch ID. Zkontrolujte Touch ID v Nastavení systému."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pro zobrazení hodinové sazby a výdělků je potřeba Face ID nebo Touch ID. Zkontrolujte je v Nastavení."
+                }
+              }
+            }
           }
         },
         "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Na zobrazenie hodinovej sadzby a zárobkov je potrebné Touch ID. Skontrolujte Touch ID v Systémových nastaveniach."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Na zobrazenie hodinovej sadzby a zárobkov je potrebné Touch ID. Skontrolujte Touch ID v Systémových nastaveniach."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Na zobrazenie hodinovej sadzby a zárobkov je potrebné Face ID alebo Touch ID. Skontrolujte ich v Nastaveniach."
+                }
+              }
+            }
           }
         }
       }
     },
     "earnings.touchIdFailed": {
       "extractionState": "manual",
-      "comment": "Biometric verification failed. The rate and preview stay hidden.",
+      "comment": "Biometric verification failed. The rate and preview stay hidden. The iPhone and iPad variation names Face ID or Touch ID and says device instead of Mac.",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn't verify with Touch ID. Try again to view your hourly rate or earnings."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Couldn't verify with Touch ID. Try again to view your hourly rate or earnings."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Couldn't verify your identity. Try again to view your hourly rate or earnings."
+                }
+              }
+            }
           }
         },
         "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ověření přes Touch ID se nepodařilo. Zkuste znovu zobrazit hodinovou sazbu nebo výdělky."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ověření přes Touch ID se nepodařilo. Zkuste znovu zobrazit hodinovou sazbu nebo výdělky."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ověření totožnosti se nepodařilo. Zkuste znovu zobrazit hodinovou sazbu nebo výdělky."
+                }
+              }
+            }
           }
         },
         "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overenie cez Touch ID sa nepodarilo. Skúste znova zobraziť hodinovú sadzbu alebo zárobky."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Overenie cez Touch ID sa nepodarilo. Skúste znova zobraziť hodinovú sadzbu alebo zárobky."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Overenie totožnosti sa nepodarilo. Skúste znova zobraziť hodinovú sadzbu alebo zárobky."
+                }
+              }
+            }
           }
         }
       }
     },
     "earnings.unlocking": {
       "extractionState": "manual",
-      "comment": "Accessibility label for delayed progress while Touch ID verification and a local Keychain read complete. Touch ID is an Apple product name.",
+      "comment": "Accessibility label for delayed progress while Touch ID verification and a local Keychain read complete. Touch ID is an Apple product name. The iPhone and iPad variation names Face ID or Touch ID and says device instead of Mac.",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verifying with Touch ID"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Verifying with Touch ID"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Verifying your identity"
+                }
+              }
+            }
           }
         },
         "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ověřování přes Touch ID"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ověřování přes Touch ID"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ověřování totožnosti"
+                }
+              }
+            }
           }
         },
         "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overovanie cez Touch ID"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Overovanie cez Touch ID"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Overovanie totožnosti"
+                }
+              }
+            }
           }
         }
       }
@@ -7050,24 +7447,60 @@
     },
     "earnings.touchIdLocked": {
       "extractionState": "manual",
-      "comment": "Touch ID has been locked after failed attempts. Unlocking macOS reenables biometric checks; Fluidtime still requires a separate successful Touch ID check and does not offer password fallback.",
+      "comment": "Touch ID has been locked after failed attempts. Unlocking macOS reenables biometric checks; Fluidtime still requires a separate successful Touch ID check and does not offer password fallback. The iPhone and iPad variation names Face ID or Touch ID and says device instead of Mac.",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Touch ID is locked. Unlock your Mac with your password, then try Touch ID again."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Touch ID is locked. Unlock your Mac with your password, then try Touch ID again."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Biometric verification is locked. Unlock your device with your passcode, then try again."
+                }
+              }
+            }
           }
         },
         "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Touch ID je zablokované. Odemkněte Mac heslem a zkuste Touch ID znovu."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Touch ID je zablokované. Odemkněte Mac heslem a zkuste Touch ID znovu."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Biometrické ověření je zablokované. Odemkněte zařízení kódem a zkuste to znovu."
+                }
+              }
+            }
           }
         },
         "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Touch ID je zablokované. Odomknite Mac heslom a skúste Touch ID znova."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Touch ID je zablokované. Odomknite Mac heslom a skúste Touch ID znova."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Biometrické overenie je zablokované. Odomknite zariadenie kódom a skúste to znova."
+                }
+              }
+            }
           }
         }
       }
@@ -7698,48 +8131,120 @@
     },
     "invoice.privacyHelp": {
       "extractionState": "manual",
-      "comment": "Explanation on the locked Invoice screen.",
+      "comment": "Explanation on the locked Invoice screen. The iPhone and iPad variation names Face ID or Touch ID and says device instead of Mac.",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Use Touch ID to view your invoice hours and saved additions."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Use Touch ID to view your invoice hours and saved additions."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Use Face ID or Touch ID to view your invoice hours and saved additions."
+                }
+              }
+            }
           }
         },
         "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hodiny k fakturaci a uložené položky zobrazíte pomocí Touch ID."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Hodiny k fakturaci a uložené položky zobrazíte pomocí Touch ID."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Hodiny k fakturaci a uložené položky zobrazíte pomocí Face ID nebo Touch ID."
+                }
+              }
+            }
           }
         },
         "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hodiny na fakturáciu a uložené položky zobrazíte pomocou Touch ID."
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Hodiny na fakturáciu a uložené položky zobrazíte pomocou Touch ID."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Hodiny na fakturáciu a uložené položky zobrazíte pomocou Face ID alebo Touch ID."
+                }
+              }
+            }
           }
         }
       }
     },
     "invoice.unlock": {
       "extractionState": "manual",
-      "comment": "Button that starts Touch ID authentication for Invoice.",
+      "comment": "Button that starts Touch ID authentication for Invoice. The iPhone and iPad variation names Face ID or Touch ID and says device instead of Mac.",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unlock with Touch ID"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Unlock with Touch ID"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Unlock with Face ID or Touch ID"
+                }
+              }
+            }
           }
         },
         "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Odemknout pomocí Touch ID"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Odemknout pomocí Touch ID"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Odemknout pomocí Face ID nebo Touch ID"
+                }
+              }
+            }
           }
         },
         "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Odomknúť pomocou Touch ID"
+          "variations": {
+            "device": {
+              "mac": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Odomknúť pomocou Touch ID"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Odomknúť pomocou Face ID alebo Touch ID"
+                }
+              }
+            }
           }
         }
       }
@@ -8364,6 +8869,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Akcie pre %@"
+          }
+        }
+      }
+    },
+    "calendar.previousDay": {
+      "extractionState": "manual",
+      "comment": "Navigate to the preceding day in the one-day calendar used in compact width on iPhone and iPad.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous day"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Předchozí den"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Predchádzajúci deň"
+          }
+        }
+      }
+    },
+    "calendar.nextDay": {
+      "extractionState": "manual",
+      "comment": "Navigate to the following day in the one-day calendar used in compact width on iPhone and iPad.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next day"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Další den"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ďalší deň"
           }
         }
       }
