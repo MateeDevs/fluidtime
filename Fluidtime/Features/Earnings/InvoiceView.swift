@@ -19,7 +19,7 @@ struct InvoiceView: View {
                 ContentUnavailableView {
                     VStack(spacing: 12) {
                         Button(action: unlock) {
-                            Image(systemName: "touchid").font(.system(size: 40))
+                            Image(systemName: BiometricSymbol.name).font(.system(size: 40))
                                 .padding(4).contentShape(Rectangle())
                         }
                         .buttonStyle(.plain).foregroundStyle(.tint)

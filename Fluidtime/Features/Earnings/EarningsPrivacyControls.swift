@@ -14,7 +14,7 @@ struct EarningsPrivacyControls: View {
             Button {
                 send(store.surface == surface ? .conceal(surface) : .reveal(surface))
             } label: {
-                Image(systemName: store.surface == surface ? "eye.slash" : "touchid")
+                Image(systemName: store.surface == surface ? "eye.slash" : BiometricSymbol.name)
             }
             .help(store.surface == surface ? .earningsConceal : .earningsReveal)
             .accessibilityLabel(store.surface == surface ? .earningsConceal : .earningsReveal)

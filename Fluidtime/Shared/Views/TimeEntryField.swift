@@ -9,6 +9,19 @@ struct TimeEntryField: View {
     @State private var draft: String?
 
     var body: some View {
+        #if os(iOS)
+            // Touch input uses the native time wheel instead of typed hours and minutes.
+            DatePicker(
+                String(localized: title), selection: $selection, in: range, displayedComponents: .hourAndMinute
+            )
+            .labelsHidden()
+            .accessibilityLabel(title)
+        #else
+            typedField
+        #endif
+    }
+
+    private var typedField: some View {
         TextField(String(localized: title), text: Binding(get: { draft ?? formatted }, set: update))
             .labelsHidden()
             .textFieldStyle(.roundedBorder)

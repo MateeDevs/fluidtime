@@ -67,7 +67,7 @@ struct EarningsOverviewSection: View {
     private var lockedContent: some View {
         HStack(alignment: .top, spacing: 12) {
             Button { send(.reveal(.preview)) } label: {
-                Image(systemName: "touchid").font(.title2).padding(6)
+                Image(systemName: BiometricSymbol.name).font(.title2).padding(6)
             }
             .buttonStyle(.plain).foregroundStyle(.tint)
             .help(.earningsReveal).accessibilityLabel(.earningsReveal)

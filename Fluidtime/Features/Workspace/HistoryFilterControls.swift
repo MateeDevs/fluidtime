@@ -13,7 +13,9 @@ struct HistoryFilterControls: View {
                 ForEach(HistoryFilter.Billability.allCases, id: \.self) { Text($0.title).tag($0) }
             }
         }
-        .padding(16)
-        .frame(width: 300)
+        #if os(macOS)
+            .padding(16)
+            .frame(width: 300)
+        #endif
     }
 }

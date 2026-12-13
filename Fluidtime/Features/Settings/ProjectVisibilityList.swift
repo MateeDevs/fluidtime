@@ -30,7 +30,9 @@ struct ProjectVisibilityList: View {
                 )) {
                     ProjectLabel(project: project)
                 }
-                .toggleStyle(.checkbox)
+                #if os(macOS)
+                    .toggleStyle(.checkbox)
+                #endif
                 .disabled(!store.canChangeAccount)
             }
             .listStyle(.inset)
@@ -45,7 +47,11 @@ struct ProjectVisibilityList: View {
             }
         }
         .padding(20)
-        .frame(width: 460, height: 440)
-        .onExitCommand { dismiss() }
+        #if os(macOS)
+            .frame(width: 460, height: 440)
+            .onExitCommand { dismiss() }
+        #else
+            .presentationDetents([.medium, .large])
+        #endif
     }
 }

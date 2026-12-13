@@ -41,12 +41,19 @@ struct ProjectSelectionPopover: View {
                 return .handled
             }
         }
-        .frame(width: 320, height: 340)
+        #if os(macOS)
+            .frame(width: 320, height: 340)
+        #else
+            .frame(minWidth: 320, minHeight: 340)
+            .presentationDetents([.medium, .large])
+        #endif
         .onAppear {
             highlighted = selected
             searchIsFocused = true
         }
-        .onExitCommand(perform: dismiss)
+        #if os(macOS)
+            .onExitCommand(perform: dismiss)
+        #endif
     }
 
     private func choice(_ id: String, @ViewBuilder label: () -> some View) -> some View {

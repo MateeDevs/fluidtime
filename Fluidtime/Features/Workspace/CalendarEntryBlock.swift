@@ -42,7 +42,7 @@ struct CalendarEntryBlock: View {
                     RoundedRectangle(cornerRadius: 3).strokeBorder(Color.accentColor)
                 }
             }
-            .overlay { CalendarClickTarget(details: details, select: { focused = true; select() }, open: open) }
+            .overlay { activationTarget(details: details) }
         }
         .help(details)
         .focusable()
@@ -52,6 +52,19 @@ struct CalendarEntryBlock: View {
         .accessibilityLabel(Text(verbatim: details))
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
         .accessibilityAction { select(); open() }
+    }
+
+    @ViewBuilder
+    private func activationTarget(details: String) -> some View {
+        #if os(macOS)
+            CalendarClickTarget(details: details, select: { focused = true; select() }, open: open)
+        #else
+            // A single tap opens the editor; touch has no double click or Force Touch.
+            Color.clear
+                .contentShape(.rect(cornerRadius: 3))
+                .onTapGesture { select(); open() }
+                .hoverEffect(.highlight)
+        #endif
     }
 
     private func clockTime(_ date: Date) -> some View {
@@ -70,49 +83,51 @@ struct CalendarEntryBlock: View {
     }
 }
 
-private struct CalendarClickTarget: NSViewRepresentable {
-    let details: String
-    let select: () -> Void
-    let open: () -> Void
+#if os(macOS)
+    private struct CalendarClickTarget: NSViewRepresentable {
+        let details: String
+        let select: () -> Void
+        let open: () -> Void
 
-    func makeNSView(context _: Context) -> ClickView {
-        let view = ClickView()
-        view.pressureConfiguration = NSPressureConfiguration(pressureBehavior: .primaryDeepClick)
-        return view
-    }
-
-    func updateNSView(_ view: ClickView, context _: Context) {
-        view.toolTip = details
-        view.select = select
-        view.open = open
-    }
-
-    final class ClickView: NSView {
-        var select: (() -> Void)?
-        var open: (() -> Void)?
-
-        override func acceptsFirstMouse(for _: NSEvent?) -> Bool {
-            true
+        func makeNSView(context _: Context) -> ClickView {
+            let view = ClickView()
+            view.pressureConfiguration = NSPressureConfiguration(pressureBehavior: .primaryDeepClick)
+            return view
         }
 
-        override func mouseDown(with _: NSEvent) {
-            select?()
+        func updateNSView(_ view: ClickView, context _: Context) {
+            view.toolTip = details
+            view.select = select
+            view.open = open
         }
 
-        override func mouseUp(with event: NSEvent) {
-            if event.clickCount == 2, bounds.contains(convert(event.locationInWindow, from: nil)) {
+        final class ClickView: NSView {
+            var select: (() -> Void)?
+            var open: (() -> Void)?
+
+            override func acceptsFirstMouse(for _: NSEvent?) -> Bool {
+                true
+            }
+
+            override func mouseDown(with _: NSEvent) {
+                select?()
+            }
+
+            override func mouseUp(with event: NSEvent) {
+                if event.clickCount == 2, bounds.contains(convert(event.locationInWindow, from: nil)) {
+                    open?()
+                }
+            }
+
+            override func quickLook(with _: NSEvent) {
                 open?()
             }
-        }
 
-        override func quickLook(with _: NSEvent) {
-            open?()
-        }
-
-        override func pressureChange(with event: NSEvent) {
-            if event.stage == 2 {
-                open?()
+            override func pressureChange(with event: NSEvent) {
+                if event.stage == 2 {
+                    open?()
+                }
             }
         }
     }
-}
+#endif
