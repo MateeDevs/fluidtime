@@ -31,7 +31,11 @@ extension Color {
     init(projectHex: String?) {
         let hex = (projectHex ?? "").trimmingCharacters(in: CharacterSet(charactersIn: "#"))
         guard hex.count == 6, let number = UInt64(hex, radix: 16) else {
-            self.init(nsColor: .secondaryLabelColor)
+            #if os(macOS)
+                self.init(nsColor: .secondaryLabelColor)
+            #else
+                self.init(uiColor: .secondaryLabel)
+            #endif
             return
         }
         self.init(.sRGB, red: Double((number >> 16) & 255) / 255,

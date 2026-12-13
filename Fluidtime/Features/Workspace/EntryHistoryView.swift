@@ -44,13 +44,24 @@ struct EntryHistoryView: View {
                     }
                 }
                 .listStyle(.plain)
-                .contentMargins(.horizontal, 0, for: .scrollContent)
+                #if os(macOS)
+                    .contentMargins(.horizontal, 0, for: .scrollContent)
+                #endif
             }
         }
         .task(id: input) { await send(.historyInputChanged(input)).finish() }
     }
 
+    @ViewBuilder
     private func historyRow(_ row: HistoryPresentation.Row) -> some View {
+        #if os(iOS)
+            MobileHistoryRow(row: row, app: app, workspace: store, hasActiveTimer: data.active != nil, isBusy: isBusy)
+        #else
+            inlineEditingRow(row)
+        #endif
+    }
+
+    private func inlineEditingRow(_ row: HistoryPresentation.Row) -> some View {
         let id = row.id
         let editor: StoreOf<EntryEditorFeature>? = app.scope(state: \.destination?.historyEditors?.editors[id: id],
                                                              action: \.destination.historyEditors.editors[id: id])

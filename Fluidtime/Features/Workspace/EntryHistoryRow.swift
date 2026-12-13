@@ -22,7 +22,7 @@ struct EntryHistoryRow: View {
                     Image(systemName: isExpanded ? "chevron.down" : "chevron.forward")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
-                    entryDetails
+                    EntryHistoryDetails(entry: entry, project: project)
                 }
                 .contentShape(Rectangle())
             }
@@ -53,15 +53,23 @@ struct EntryHistoryRow: View {
                 Divider()
                 Button(.entryDelete, role: .destructive, action: delete)
             } label: { Label(.historyEntryActions, systemImage: "ellipsis.circle").labelStyle(.iconOnly) }
-                .menuStyle(.borderlessButton)
+                #if os(macOS)
+                    .menuStyle(.borderlessButton)
+                #endif
                 .menuIndicator(.hidden)
                 .fixedSize()
                 .help(.historyEntryActions)
         }
         .buttonStyle(.borderless)
     }
+}
 
-    private var entryDetails: some View {
+/// The title, project, duration, and time range shared by history rows on every platform.
+struct EntryHistoryDetails: View {
+    let entry: TimeEntry
+    let project: Project?
+
+    var body: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 5) {
                 Text(entry.title).font(.headline).lineLimit(2)

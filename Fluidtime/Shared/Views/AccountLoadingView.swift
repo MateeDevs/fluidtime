@@ -6,9 +6,7 @@ struct AccountLoadingView: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            Image(nsImage: NSApplication.shared.applicationIconImage)
-                .resizable().scaledToFit().frame(width: 56, height: 56)
-                .accessibilityHidden(true)
+            appIcon.accessibilityHidden(true)
             Text(.fluidtime).font(.headline)
             HStack(spacing: 8) {
                 if showsProgress {
@@ -19,6 +17,16 @@ struct AccountLoadingView: View {
         }
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    @ViewBuilder
+    private var appIcon: some View {
+        #if os(macOS)
+            Image(nsImage: NSApplication.shared.applicationIconImage)
+                .resizable().scaledToFit().frame(width: 56, height: 56)
+        #else
+            Image(systemName: "timer").font(.largeTitle).foregroundStyle(.tint)
+        #endif
     }
 }
 

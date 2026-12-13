@@ -29,6 +29,17 @@ In **Time entries**, click a row to expand its editor. On **Timer**, type in Des
 
 To refresh manually, open the menu bar panel. Click the account footer in the main window to open **Settings → Account**, or use the adjacent link to open Solidtime.
 
+## iPhone and iPad
+
+The iPhone and iPad app uses the same Solidtime account settings, organization, and pinned tasks per device.
+
+- **iPhone** shows a tab bar with **Timer**, **Time entries**, **Calendar**, **Reports**, and **Settings**. In Reports, tap the title to switch between Overview, Analysis, Daily details, and Invoice.
+- **iPad** shows a sidebar in full screen and falls back to the iPhone tab bar in narrow Split View and Slide Over windows. The calendar shows a full week in wide windows and one day at a time in narrow ones; swipe sideways to change days.
+- Pull down on any page to refresh. Tap a time entry to edit it in a sheet, swipe right to start it again, swipe left to delete or pin it, or touch and hold for every action, including duplicate and split.
+- With a hardware keyboard, use **Command–Return** to start or stop the timer, **Command–R** to refresh, **Command–F** to search time entries, and **Command–0** through **Command–6** to switch pages.
+- Face ID or Touch ID reveals private earnings, with no passcode fallback. Fluidtime hides them again when you leave the app.
+- Menu bar display, global shortcuts, launch at login, automatic updates, and idle reminders are Mac features and aren't available on iPhone or iPad. Timer confirmations use haptics.
+
 ## Make it yours
 
 Native settings keep your account, tracking preferences, menu bar display, and startup options together.

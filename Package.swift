@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "FluidtimeCore",
     defaultLocalization: "en",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS(.v14), .iOS(.v18)],
     products: [.library(name: "FluidtimeCore", targets: ["FluidtimeCore"])],
     dependencies: [
         .package(url: "https://github.com/pointfreeco/swift-composable-architecture", exact: "1.26.2"),
@@ -17,11 +17,21 @@ let package = Package(
             name: "FluidtimeCore",
             dependencies: [
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
-                .product(name: "KeyboardShortcuts", package: "KeyboardShortcuts"),
-                .product(name: "MenuBarExtraAccess", package: "MenuBarExtraAccess"),
-                .product(name: "Sparkle", package: "Sparkle")
+                .product(
+                    name: "KeyboardShortcuts", package: "KeyboardShortcuts", condition: .when(platforms: [.macOS])
+                ),
+                .product(
+                    name: "MenuBarExtraAccess", package: "MenuBarExtraAccess", condition: .when(platforms: [.macOS])
+                ),
+                .product(
+                    name: "Sparkle", package: "Sparkle", condition: .when(platforms: [.macOS])
+                )
             ], path: "Fluidtime",
-            exclude: ["App/FluidtimeApp.swift", "App/FluidtimeAppDelegate.swift", "Resources/Assets.xcassets"],
+            exclude: [
+                "App/FluidtimeApp.swift", "App/FluidtimeAppDelegate.swift",
+                "App/FluidtimeMobileApp.swift", "App/FluidtimeMobileAppDelegate.swift",
+                "Resources/Assets.xcassets", "Resources/InfoPlist.xcstrings"
+            ],
             resources: [.process("Resources/Localizable.xcstrings")]
         ),
         .testTarget(

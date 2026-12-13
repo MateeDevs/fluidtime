@@ -3,6 +3,9 @@ import SwiftUI
 
 struct EntryCalendarView: View {
     @Environment(\.calendar) private var calendar
+    #if os(iOS)
+        @Environment(\.horizontalSizeClass) private var sizeClass
+    #endif
     @State private var displayedDate: Date?
     @State private var selection: String?
     @State private var anchorDay: Date?
@@ -19,17 +22,30 @@ struct EntryCalendarView: View {
     var editor: StoreOf<EntryEditorFeature>?
     let edit: (TimeEntry) -> Void
 
+    /// Compact width shows one day at a time; regular width shows the full week.
+    private var page: Calendar.Component {
+        #if os(iOS)
+            sizeClass == .compact ? .day : .weekOfYear
+        #else
+            .weekOfYear
+        #endif
+    }
+
     var body: some View {
         TimelineView(.everyMinute) { context in
             let date = (editor == nil ? nil : anchorDay) ?? displayedDate ?? context.date
-            if let week = calendar.dateInterval(of: .weekOfYear, for: date) {
-                let days = (0 ..< 7).compactMap { calendar.date(byAdding: .day, value: $0, to: week.start) }
+            if let span = calendar.dateInterval(of: page, for: date) {
+                let count = page == .day ? 1 : 7
+                let days = (0 ..< count).compactMap { calendar.date(byAdding: .day, value: $0, to: span.start) }
                 VStack(spacing: 0) {
-                    navigation(week: week, lastDay: days.last ?? week.start)
+                    navigation(week: span, lastDay: days.last ?? span.start)
                     dayHeaders(days, today: context.date)
                     Divider()
-                    grid(days: days, week: week, now: context.date)
+                    grid(days: days, week: span, now: context.date)
                 }
+                #if os(iOS)
+                    .simultaneousGesture(pageSwipe(from: span.start))
+                #endif
             }
         }
         .overlayPreferenceValue(CalendarEditorAnchor.self) { anchor in
@@ -53,8 +69,14 @@ struct EntryCalendarView: View {
 
     private func navigation(week: DateInterval, lastDay: Date) -> some View {
         HStack {
-            Text(week.start ..< lastDay, format: .interval.month(.abbreviated).day().year())
-                .font(.headline)
+            Group {
+                if page == .day {
+                    Text(week.start, format: .dateTime.weekday(.wide).month(.abbreviated).day().year())
+                } else {
+                    Text(week.start ..< lastDay, format: .interval.month(.abbreviated).day().year())
+                }
+            }
+            .font(.headline)
             Spacer()
             ControlGroup {
                 Button { zoom = boundedZoom(zoom / 1.25) } label: {
@@ -65,12 +87,14 @@ struct EntryCalendarView: View {
                 }.disabled(zoom == zoomRange.upperBound)
             }.fixedSize()
             ControlGroup {
-                Button { move(from: week.start, weeks: -1) } label: {
-                    Label(.calendarPreviousWeek, systemImage: "chevron.left").labelStyle(.iconOnly)
+                Button { move(from: week.start, pages: -1) } label: {
+                    Label(page == .day ? .calendarPreviousDay : .calendarPreviousWeek, systemImage: "chevron.left")
+                        .labelStyle(.iconOnly)
                 }
                 Button(.today) { displayedDate = nil; selection = nil }
-                Button { move(from: week.start, weeks: 1) } label: {
-                    Label(.calendarNextWeek, systemImage: "chevron.right").labelStyle(.iconOnly)
+                Button { move(from: week.start, pages: 1) } label: {
+                    Label(page == .day ? .calendarNextDay : .calendarNextWeek, systemImage: "chevron.right")
+                        .labelStyle(.iconOnly)
                 }
             }.fixedSize()
         }.padding(12)
@@ -80,10 +104,21 @@ struct EntryCalendarView: View {
         min(max(value, zoomRange.lowerBound), zoomRange.upperBound)
     }
 
-    private func move(from date: Date, weeks: Int) {
-        displayedDate = calendar.date(byAdding: .weekOfYear, value: weeks, to: date)
+    private func move(from date: Date, pages: Int) {
+        displayedDate = calendar.date(byAdding: page, value: pages, to: date)
         selection = nil
     }
+
+    #if os(iOS)
+        /// Swipes horizontally between days or weeks without interfering with vertical scrolling.
+        private func pageSwipe(from date: Date) -> some Gesture {
+            DragGesture(minimumDistance: 40).onEnded { value in
+                let width = value.translation.width
+                guard editor == nil, abs(width) > abs(value.translation.height) * 2 else { return }
+                move(from: date, pages: width < 0 ? 1 : -1)
+            }
+        }
+    #endif
 
     private func dayHeaders(_ days: [Date], today: Date) -> some View {
         HStack(spacing: 0) {

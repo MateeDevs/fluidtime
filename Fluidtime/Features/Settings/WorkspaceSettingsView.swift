@@ -9,18 +9,23 @@ struct WorkspaceSettingsView: View {
         Form {
             Section(.goalsTitle) {
                 TextField(String(localized: .goalsDailyHours), value: preference(\.dailyGoalHours), format: .number)
+                    .decimalKeyboard()
                 TextField(String(localized: .goalsWeeklyHours), value: preference(\.weeklyGoalHours), format: .number)
+                    .decimalKeyboard()
                 Text(.goalsHelp).font(.callout).foregroundStyle(.secondary)
             }
             LunchSettingsSection(window: preference(\.lunchWindow), calendar: store.user?.calendar ?? .current)
             Section(.reminderTitle) {
                 Toggle(.feedbackShowConfirmations, isOn: preference(\.timerFeedback))
-                Stepper(value: preference(\.idleReminderMinutes), in: 0 ... 120, step: 5) {
-                    LabeledContent(
-                        String(localized: .reminderIdleMinutes),
-                        value: store.preferences.workspace.idleReminderMinutes.formatted()
-                    )
-                }
+                #if os(macOS)
+                    // iOS doesn't report system-wide idle time.
+                    Stepper(value: preference(\.idleReminderMinutes), in: 0 ... 120, step: 5) {
+                        LabeledContent(
+                            String(localized: .reminderIdleMinutes),
+                            value: store.preferences.workspace.idleReminderMinutes.formatted()
+                        )
+                    }
+                #endif
                 Stepper(value: preference(\.longTimerReminderHours), in: 0 ... 24) {
                     LabeledContent(
                         String(localized: .reminderLongHours),

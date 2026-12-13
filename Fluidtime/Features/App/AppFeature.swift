@@ -183,7 +183,7 @@ struct AppFeature {
             case let .historyCopyFinished(id, entries, failure):
                 return finishHistoryCopy(id: id, entries: entries, failure: failure, state: &state)
             case let .view(.editTapped(entry, surface, change)):
-                let cancel = [.history, .calendar].contains(surface) ? interruptEntryRefresh(&state) : .none
+                let cancel = [.history, .calendar, .sheet].contains(surface) ? interruptEntryRefresh(&state) : .none
                 return .merge(cancel, editEntry(entry, surface: surface, change: change, state: &state))
             case let .destination(.presented(.editor(.saveResponse(.failure(failure)))))
                 where state.destination?.editor?.dismissOnFailure == true:

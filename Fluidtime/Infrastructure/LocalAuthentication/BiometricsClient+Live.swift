@@ -3,12 +3,21 @@ import Foundation
 import LocalAuthentication
 
 extension BiometricsClient: DependencyKey {
-    static let liveValue = Self(authenticate: { try await TouchIDSession().authenticate() })
+    static let liveValue = Self(authenticate: { try await BiometricSession().authenticate() })
 }
 
+/// Requires a fresh biometric match with no passcode, password, or Apple Watch fallback.
 @MainActor
-private final class TouchIDSession {
+private final class BiometricSession {
     private let context = LAContext()
+
+    private var supportsBiometry: Bool {
+        #if os(macOS)
+            context.biometryType == .touchID
+        #else
+            [.faceID, .touchID, .opticID].contains(context.biometryType)
+        #endif
+    }
 
     func authenticate() async throws -> Bool {
         context.localizedCancelTitle = String(localized: .cancel)
@@ -16,7 +25,7 @@ private final class TouchIDSession {
         context.touchIDAuthenticationAllowableReuseDuration = 0
         var error: NSError?
         guard context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error),
-              context.biometryType == .touchID
+              supportsBiometry
         else {
             if (error as? LAError)?.code == .biometryLockout {
                 throw AppError.message(String(localized: .earningsTouchIdLocked))

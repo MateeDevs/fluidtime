@@ -21,6 +21,13 @@ struct SplitEntryView: View {
                 Button(.entrySplit) { send(.confirm) }.keyboardShortcut(.defaultAction)
                     .disabled(!store.range.contains(store.point))
             }
-        }.padding(20).frame(width: 400)
+        }
+        .padding(20)
+        #if os(macOS)
+            .frame(width: 400)
+        #else
+            .presentationDetents([.medium, .large])
+            .presentationSizing(.form)
+        #endif
     }
 }

@@ -8,6 +8,15 @@ struct EntryDateTimeFields: View {
     @State private var showsCalendar = false
 
     var body: some View {
+        #if os(iOS)
+            // The compact native picker presents date and time controls sized for touch.
+            DatePicker(selection: $timestamp, in: range ?? .distantPast ... .now) { Text(title) }
+        #else
+            typedFields
+        #endif
+    }
+
+    private var typedFields: some View {
         LabeledContent {
             HStack(spacing: 8) {
                 TimeEntryField(title: .editorTimeFor(String(localized: title)), selection: $timestamp,

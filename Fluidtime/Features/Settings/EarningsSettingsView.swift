@@ -40,6 +40,7 @@ private struct EarningsRateSettingsView: View {
                 TextField(String(localized: .earningsHourlyRate), value: Binding(
                     get: { settings.hourlyRate }, set: { send(.rateChanged($0)) }
                 ), format: .number)
+                    .decimalKeyboard()
                     .disabled(store.operation != nil)
                 Picker(.earningsCurrency, selection: Binding(
                     get: { settings.currency }, set: { send(.currencyChanged($0)) }

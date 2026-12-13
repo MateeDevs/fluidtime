@@ -13,6 +13,7 @@ struct AccountSettingsView: View {
                     prompt: Text(.httpsAppSolidtimeIo)
                 )
                 .autocorrectionDisabled()
+                .urlKeyboard()
                 .disabled(!store.canChangeAccount)
                 SecureField(.apiKey, text: $store.apiKey, prompt: Text(.enterYourApiKey))
                     .autocorrectionDisabled()
@@ -33,6 +34,10 @@ struct AccountSettingsView: View {
                     Spacer()
                     if store.isConfigured {
                         Button(.disconnect, role: .destructive) { send(.disconnectTapped) }
+                            #if os(iOS)
+                                // A distinct style keeps each button's touch area separate within the form row.
+                                .buttonStyle(.bordered)
+                            #endif
                             .disabled(!store.canChangeAccount)
                     }
                 }

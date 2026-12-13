@@ -3,7 +3,8 @@ import Foundation
 
 @Reducer
 struct EntryEditorFeature {
-    enum Surface: Equatable { case history, calendar, timerWindow, timerPanel }
+    /// `sheet` is the iPhone and iPad editor presented over history and calendar.
+    enum Surface: Equatable { case history, calendar, timerWindow, timerPanel, sheet }
 
     enum InitialChange: Equatable {
         case project(String)
