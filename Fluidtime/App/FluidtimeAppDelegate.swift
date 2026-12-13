@@ -8,6 +8,7 @@ final class FluidtimeAppDelegate: NSObject, NSApplicationDelegate {
     let store: StoreOf<AppFeature>
 
     @Dependency(\.updates) private var updates
+    private let spotlightIndexer: RecentEntrySpotlightIndexer
     private var didStart = false
     private var isLoginItem = false
 
@@ -24,12 +25,15 @@ final class FluidtimeAppDelegate: NSObject, NSApplicationDelegate {
         #else
             store = Store(initialState: AppFeature.State()) { AppFeature() }
         #endif
+        spotlightIndexer = RecentEntrySpotlightIndexer(store: store)
         super.init()
+        TimerIntentController.shared = TimerIntentController(store: store)
     }
 
     func applicationDidFinishLaunching(_: Notification) {
         isLoginItem = ApplicationLaunch.isLoginItem(NSAppleEventManager.shared().currentAppleEvent)
         AppWindows.shared.configure(store: store)
+        spotlightIndexer.start()
         for name in [NSWorkspace.sessionDidResignActiveNotification, NSWorkspace.willSleepNotification] {
             NSWorkspace.shared.notificationCenter.addObserver(
                 self, selector: #selector(lockEarnings), name: name, object: nil

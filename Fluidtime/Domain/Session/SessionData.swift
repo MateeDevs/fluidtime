@@ -25,11 +25,16 @@ struct SessionData: Equatable, Sendable {
     }
 
     var recentEntries: [TimeEntry] {
+        distinctCompletedEntries(limit: 5)
+    }
+
+    /// The newest completed entry for each distinct description and project pair, newest first.
+    func distinctCompletedEntries(limit: Int) -> [TimeEntry] {
         var seen = Set<String>()
         return entries.sorted { $0.start > $1.start }.filter {
             $0.end != nil
                 && seen.insert(($0.description ?? "") + "\u{0}" + ($0.projectId ?? "")).inserted
-        }.prefix(5).map(\.self)
+        }.prefix(limit).map(\.self)
     }
 
     mutating func clearEntries() {

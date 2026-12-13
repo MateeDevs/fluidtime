@@ -17,6 +17,11 @@ extension AppFeature {
             return toggleTimer(&state)
         case .openPrimaryInterface:
             return .run { [system] _ in await system.openMainWindow() }
+        case let .startFromIntent(description, projectId):
+            guard state.canChangeAccount else { return .none }
+            state.description = description
+            state.projectId = projectId ?? ""
+            return startTimer(&state, stoppingActiveEntry: true)
         case let .menuBarPresentationChanged(isPresented):
             return handleMenuBarPresentation(isPresented, state: &state)
         case .settingsWindowOpenChanged, .mainWindowOpenChanged:

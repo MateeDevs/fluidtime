@@ -74,5 +74,6 @@ extension AppFeature.Action {
         case mainWindowOpenChanged(Bool)
         case toggleTimer
         case openPrimaryInterface
+        case startFromIntent(description: String, projectId: String?)
     }
 }
