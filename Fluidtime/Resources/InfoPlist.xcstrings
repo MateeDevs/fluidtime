@@ -1,0 +1,30 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSFaceIDUsageDescription": {
+      "comment": "Shown by iOS the first time Fluidtime asks for Face ID. Face ID only reveals the private hourly rate, earnings preview, and invoice; there is no passcode fallback.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluidtime uses Face ID to show your private hourly rate and earnings."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluidtime používá Face ID k zobrazení vaší soukromé hodinové sazby a výdělků."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluidtime používa Face ID na zobrazenie vašej súkromnej hodinovej sadzby a zárobkov."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
