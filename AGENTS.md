@@ -92,7 +92,7 @@ Tests/              Feature, domain, infrastructure, service, and UI tests
 - Sparkle reads the feed URL and public Ed25519 key from `Configuration/Info.plist`. Never put GitHub credentials or private update signing keys in the app or repository.
 - The update signing key is in the release Mac's Keychain. `scripts/create-update-feed.sh` uses the official Sparkle tools, verifies the public key, and generates a signed feed locally; it does not upload it.
 - Use the [Fluidtime release skill](.agents/skills/fluidtime-release/SKILL.md) when the user requests a production release. Invoking it for publication authorizes pushing the release commit and tag, publishing the assets and standardized notes as Latest, and verifying the public downloads. The feed and archive must be downloadable without GitHub credentials. Do not change repository visibility as a workaround without authorization.
-- Increase the build number for every update and use Developer ID signing for distribution. Fluidtime ships unnotarized by design. Link release notes to the [first-launch approval instructions](docs/installation.md).
+- Increase the build number for every update. If Developer ID Application signing is unavailable, use `Apple Distribution: Matee Devs s.r.o. (WNB34WBN42)`. This identity has standing authorization for all Fluidtime production releases. Fluidtime ships unnotarized by design. Link release notes to the [first-launch approval instructions](docs/installation.md).
 
 ## Localization and writing
 

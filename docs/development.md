@@ -24,7 +24,11 @@ xcodebuild -project Fluidtime.xcodeproj -scheme 'Fluidtime Alpha' \
   -derivedDataPath /tmp/fluidtime-build CODE_SIGNING_ALLOWED=NO build
 ```
 
-To package a built Release app as a DMG with an Applications shortcut and a SHA-256 checksum:
+## Production releases
+
+Use a Developer ID Application export when available. If the release Mac lacks that identity, `Apple Distribution: Matee Devs s.r.o. (WNB34WBN42)` is authorized for every Fluidtime production release. The [release workflow](../.agents/skills/fluidtime-release/SKILL.md) covers archive signing, publication and verification of the public Sparkle feed.
+
+Package the signed Release app as a DMG with an Applications shortcut and a SHA-256 checksum.
 
 ```sh
 bash scripts/create-dmg.sh /path/to/Release/Fluidtime.app /private/tmp/fluidtime-release
