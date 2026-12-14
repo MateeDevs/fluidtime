@@ -9,7 +9,7 @@ Fluidtime is a native SwiftUI client for Solidtime. Target macOS 14 or later, Xc
 - Do not alter real time entries, login-item registration, or user keyboard shortcuts as part of verification without explicit authorization. Test write behavior with injected mocks or the in-memory `URLProtocol` transport.
 - Preview rendering must stay offscreen and must not activate the app, change focus, or open windows on the user's display. Both preview helpers default to bitmap rendering in hidden hosts. Use `FLUIDTIME_VISIBLE_PREVIEWS=1` only when the user explicitly requests visible desktop checks; ordinary preview authorization does not permit it.
 - Preserve existing tracked and untracked changes, including Xcode user data. Avoid modifying generated build artifacts or dependency checkouts.
-- The initial release is v1.0.0 and is currently unreleased. Local commits are allowed; do not push, publish releases, upload update feeds, or replace the installed app without new authorization.
+- Local commits are allowed; do not push, publish releases, upload update feeds, or replace the installed app without new authorization.
 
 ## Code organization
 
@@ -91,8 +91,8 @@ Tests/              Feature, domain, infrastructure, service, and UI tests
 
 - Sparkle reads the feed URL and public Ed25519 key from `Configuration/Info.plist`. Never put GitHub credentials or private update signing keys in the app or repository.
 - The update signing key is in the release Mac's Keychain. `scripts/create-update-feed.sh` uses the official Sparkle tools, verifies the public key, and generates a signed feed locally; it does not upload it.
-- The repository is currently private. The configured unauthenticated GitHub release feed will not work for users until accessible feed/archive hosting is arranged. Do not change repository visibility or publish assets as a workaround without authorization.
-- Increase the build number for every update. Use Developer ID signing and notarization for distribution; Sparkle archive signatures do not replace those requirements.
+- Use the [Fluidtime release skill](.agents/skills/fluidtime-release/SKILL.md) when the user requests a production release. Invoking it for publication authorizes pushing the release commit and tag, publishing the assets and standardized notes as Latest, and verifying the public downloads. The feed and archive must be downloadable without GitHub credentials. Do not change repository visibility as a workaround without authorization.
+- Increase the build number for every update and use Developer ID signing for distribution. Fluidtime ships unnotarized by design. Link release notes to the [first-launch approval instructions](docs/installation.md).
 
 ## Localization and writing
 
