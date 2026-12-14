@@ -18,6 +18,7 @@ struct SessionDataTests {
         }
 
         #expect(data.recentEntries.map(\.id) == ["0", "2", "4", "5", "6"])
+        #expect(data.distinctCompletedEntries(limit: 50).map(\.id) == ["0", "2", "4", "5", "6", "7", "8", "9"])
     }
 
     @Test(arguments: ["org", "other-org"])

@@ -8367,6 +8367,366 @@
           }
         }
       }
+    },
+    "Recent entry": {
+      "extractionState": "manual",
+      "comment": "Shortcuts and Spotlight name for a recently tracked description and project that can be started again.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent entry"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nedávný záznam"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nedávny záznam"
+          }
+        }
+      }
+    },
+    "Continue timer": {
+      "extractionState": "manual",
+      "comment": "Shortcuts action and Spotlight title that starts a new timer from a recent entry.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue timer"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokračovat v časovači"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokračovať v časovači"
+          }
+        }
+      }
+    },
+    "Starts a new timer in Fluidtime. A running timer stops first.": {
+      "extractionState": "manual",
+      "comment": "Shortcuts action description for Start timer.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starts a new timer in Fluidtime. A running timer stops first."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spustí nový časovač ve Fluidtime. Běžící časovač se nejdřív zastaví."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spustí nový časovač vo Fluidtime. Bežiaci časovač sa najprv zastaví."
+          }
+        }
+      }
+    },
+    "Starts a new timer with the description and project of a recent entry. A running timer stops first.": {
+      "extractionState": "manual",
+      "comment": "Shortcuts action description for Continue timer.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starts a new timer with the description and project of a recent entry. A running timer stops first."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spustí nový časovač s popisem a projektem nedávného záznamu. Běžící časovač se nejdřív zastaví."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spustí nový časovač s popisom a projektom nedávneho záznamu. Bežiaci časovač sa najprv zastaví."
+          }
+        }
+      }
+    },
+    "Stops the running timer in Fluidtime.": {
+      "extractionState": "manual",
+      "comment": "Shortcuts action description for Stop timer.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stops the running timer in Fluidtime."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastaví běžící časovač ve Fluidtime."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastaví bežiaci časovač vo Fluidtime."
+          }
+        }
+      }
+    },
+    "Start ${taskDescription} in ${project}": {
+      "extractionState": "manual",
+      "comment": "Shortcuts editor sentence for Start timer. Keep ${taskDescription} and ${project} unchanged; they become editable fields.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start ${taskDescription} in ${project}"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spustit ${taskDescription} v projektu ${project}"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spustiť ${taskDescription} v projekte ${project}"
+          }
+        }
+      }
+    },
+    "Continue ${entry}": {
+      "extractionState": "manual",
+      "comment": "Shortcuts editor sentence for Continue timer. Keep ${entry} unchanged; it becomes a recent entry picker.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue ${entry}"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokračovat: ${entry}"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokračovať: ${entry}"
+          }
+        }
+      }
+    },
+    "intents.dialog.started": {
+      "extractionState": "manual",
+      "comment": "Spoken or shown by Siri and Shortcuts after a timer starts. The argument is the entry description.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Started “%@”"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spuštěno: „%@“"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spustené: „%@“"
+          }
+        }
+      }
+    },
+    "intents.dialog.stopped": {
+      "extractionState": "manual",
+      "comment": "Spoken or shown by Siri and Shortcuts after a timer stops. The argument is the entry description.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped “%@”"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastaveno: „%@“"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastavené: „%@“"
+          }
+        }
+      }
+    },
+    "intents.error.notConnected": {
+      "extractionState": "manual",
+      "comment": "Shortcuts error when no Solidtime account is connected. Fluidtime opens its main window at the same time.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect Fluidtime to your Solidtime account, then try again."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Připojte Fluidtime ke svému účtu Solidtime a zkuste to znovu."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pripojte Fluidtime k svojmu účtu Solidtime a skúste to znova."
+          }
+        }
+      }
+    },
+    "intents.error.unavailable": {
+      "extractionState": "manual",
+      "comment": "Shortcuts error when Fluidtime could not finish loading or confirm the timer change.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluidtime isn't ready yet. Try again in a moment."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluidtime ještě není připravený. Zkuste to za chvíli znovu."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluidtime ešte nie je pripravený. Skúste to o chvíľu znova."
+          }
+        }
+      }
+    },
+    "intents.error.busy": {
+      "extractionState": "manual",
+      "comment": "Shortcuts error when another change is in progress or an entry editor is open.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluidtime is busy with another change. Finish it, then try again."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluidtime právě provádí jinou změnu. Dokončete ji a zkuste to znovu."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluidtime práve vykonáva inú zmenu. Dokončite ju a skúste to znova."
+          }
+        }
+      }
+    },
+    "intents.error.noRunningTimer": {
+      "extractionState": "manual",
+      "comment": "Shortcuts error when Stop timer runs while no timer is running.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No timer is running."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neběží žádný časovač."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nebeží žiadny časovač."
+          }
+        }
+      }
+    },
+    "intents.error.entryUnavailable": {
+      "extractionState": "manual",
+      "comment": "Shortcuts error when a chosen recent entry is no longer in the loaded history.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This entry is no longer available. Choose another recent entry."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento záznam už není k dispozici. Vyberte jiný nedávný záznam."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento záznam už nie je k dispozícii. Vyberte iný nedávny záznam."
+          }
+        }
+      }
+    },
+    "intents.error.failed": {
+      "extractionState": "manual",
+      "comment": "Shortcuts error when Solidtime rejects a timer change. The argument is the underlying error message.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluidtime couldn't update the timer. %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluidtime nemohl změnit časovač. %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluidtime nemohol zmeniť časovač. %@"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
