@@ -93,6 +93,11 @@ final class ReviewPreviewCapture {
         )
         if usesBitmap {
             let view = try #require(window.contentView)
+            if case .main = preview.screen, preview.state.workspace.tab == .timer, preview.state.active != nil {
+                let editing = preview.state.destination?.editor?.surface == .timerWindow
+                let fields = descendants(view).compactMap { $0 as? NSTextField }
+                #expect(fields.contains(where: { $0.isEditable }) == editing)
+            }
             let bitmap = try #require(view.bitmapImageRepForCachingDisplay(in: view.bounds))
             window.effectiveAppearance.performAsCurrentDrawingAppearance {
                 view.cacheDisplay(in: view.bounds, to: bitmap)

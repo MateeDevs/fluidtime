@@ -6,6 +6,7 @@ struct RunningEntryFields: View {
     let store: StoreOf<AppFeature>
     let entry: TimeEntry
     let surface: EntryEditorFeature.Surface
+    @Environment(\.calendar) private var calendar
     @FocusState private var isTitleFocused: Bool
     @State private var timeStatus = TimeInputStatus.valid
     @State private var fieldRevision = 0
@@ -18,25 +19,10 @@ struct RunningEntryFields: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            EntryEditFields(
-                projects: store.selectableProjects,
-                currentProject: store.availableProjects.first { $0.id == projectSelection.wrappedValue },
-                projectID: projectSelection, billable: billability, start: startTime,
-                compactPanel: surface == .timerPanel
-            ) {
-                if surface == .timerPanel {
-                    panelDescription
-                } else {
-                    TimerDescriptionField(text: descriptionText, projectID: projectSelection.wrappedValue,
-                                          history: store.data.entries,
-                                          projects: store.selectableProjects, selectProject: selectSuggestedProject)
-                }
-            }
-
-            .id(fieldRevision)
-            .onChange(of: editor != nil) { _, editing in
-                // Clear uncommitted text, including invalid times, when a draft closes.
-                if !editing { fieldRevision += 1 }
+            if surface == .timerWindow, editor == nil {
+                editButton
+            } else {
+                fields
             }
             if let editor {
                 EntryEditorActions(store: editor, timeStatus: timeStatus)
@@ -44,6 +30,28 @@ struct RunningEntryFields: View {
         }
         .onPreferenceChange(TimeInputStatus.self) { timeStatus = $0 }
         .disabled(store.isBusy || (editor == nil && store.destination != nil))
+    }
+
+    private var fields: some View {
+        EntryEditFields(
+            projects: store.selectableProjects,
+            currentProject: store.availableProjects.first { $0.id == projectSelection.wrappedValue },
+            projectID: projectSelection, billable: billability, start: startTime,
+            compactPanel: surface == .timerPanel
+        ) {
+            if surface == .timerPanel {
+                panelDescription
+            } else {
+                TimerDescriptionField(text: descriptionText, projectID: projectSelection.wrappedValue,
+                                      history: store.data.entries,
+                                      projects: store.selectableProjects, selectProject: selectSuggestedProject)
+            }
+        }
+        .id(fieldRevision)
+        .onChange(of: editor != nil) { _, editing in
+            // Clear uncommitted text, including invalid times, when a draft closes.
+            if !editing { fieldRevision += 1 }
+        }
     }
 
     @ViewBuilder
@@ -55,22 +63,46 @@ struct RunningEntryFields: View {
                 .defaultFocus($isTitleFocused, editor.focusesDescription)
                 .accessibilityLabel(.description)
         } else {
-            Button {
-                send(.editTapped(entry, surface: surface))
-            } label: {
+            editButton
+        }
+    }
+
+    private var editButton: some View {
+        Button {
+            send(.editTapped(entry, surface: surface))
+        } label: {
+            VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
-                    Text(entry.title).lineLimit(2)
+                    Text(verbatim: entry.title).lineLimit(2)
                     Image(systemName: "pencil").accessibilityHidden(true)
                 }
                 .font(.headline)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(Rectangle())
+                if surface == .timerWindow {
+                    HStack(spacing: 12) {
+                        ProjectLabel(project: store.availableProjects.first { $0.id == entry.projectId },
+                                     fallback: entry.projectId == nil ? .noProject : .unavailableProject)
+                            .lineLimit(1)
+                        Text(entry.billable ? .historyBillable : .historyNonBillable)
+                        Spacer(minLength: 0)
+                        HStack(spacing: 4) {
+                            Text(.editorStart)
+                            if !calendar.isDateInToday(entry.start) {
+                                Text(entry.start, style: .date)
+                            }
+                            Text(entry.start, style: .time)
+                        }.fixedSize()
+                    }
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                }
             }
-            .buttonStyle(.plain)
-            .keyboardShortcut("e")
-            .help(.editEntry)
-            .accessibilityHint(.editEntry)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .keyboardShortcut("e")
+        .help(.editEntry)
+        .accessibilityHint(.editEntry)
     }
 
     private func selectSuggestedProject(_ id: String) {
@@ -81,9 +113,6 @@ struct RunningEntryFields: View {
 
     private var descriptionText: Binding<String> {
         Binding(get: { editor?.draft.description ?? entry.description ?? "" }, set: { value in
-            if editor == nil {
-                send(.editTapped(entry, surface: surface))
-            }
             editor?.send(.view(.binding(.set(\.draft.description, value))))
         })
     }
