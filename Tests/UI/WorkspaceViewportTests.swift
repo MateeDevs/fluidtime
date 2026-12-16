@@ -45,14 +45,18 @@ struct WorkspaceViewportTests {
             try #require(window.standardWindowButton($0))
         }
         let frames = buttons.map { $0.convert($0.bounds, to: nil) }
+        let split = try #require(descendants(hosting.view).compactMap { $0 as? NSSplitView }.first)
+        let sidebar = try #require(split.arrangedSubviews.first)
+        let width = sidebar.bounds.width
         for tab in WorkspaceFeature.Tab.allCases {
             store.send(.workspace(.view(.binding(.set(\.tab, tab)))))
-            for _ in 0 ..< 20 {
+            for frame in 0 ..< 20 {
                 try await Task.sleep(for: .milliseconds(16))
                 hosting.view.layoutSubtreeIfNeeded()
-                let split = try #require(descendants(hosting.view).compactMap { $0 as? NSSplitView }.first)
-                let sidebar = try #require(split.arrangedSubviews.first)
-                #expect(abs(sidebar.bounds.width - WorkspaceSidebarWidth.width) <= 1)
+                #expect(
+                    abs(sidebar.bounds.width - width) <= 1,
+                    "tab \(tab), frame \(frame), width \(sidebar.bounds.width), expected \(width)"
+                )
                 #expect(buttons.map { $0.convert($0.bounds, to: nil) } == frames)
             }
         }
@@ -74,18 +78,12 @@ struct WorkspaceViewportTests {
         #expect(split.arrangedSubviews.count == 2)
         let sidebar = try #require(split.arrangedSubviews.first)
         #expect(!sidebar.isHidden)
-        let controller = try #require(split.delegate as? NSSplitViewController)
-        let item = try #require(controller.splitViewItems.first(where: { $0.behavior == .sidebar }))
-        #expect(!item.canCollapse)
-        #expect(!item.canCollapseFromWindowResize)
-        #expect(item.minimumThickness == WorkspaceSidebarWidth.width)
-        #expect(item.maximumThickness == WorkspaceSidebarWidth.width)
-        let width = sidebar.bounds.width
-        #expect(abs(width - WorkspaceSidebarWidth.width) <= 1)
-        for position in [split.minPossiblePositionOfDivider(at: 0), split.maxPossiblePositionOfDivider(at: 0)] {
+        #expect((179 ... 321).contains(sidebar.bounds.width))
+        for position: CGFloat in [190, 300, 240] {
             split.setPosition(position, ofDividerAt: 0)
+            capture.settle()
             root.layoutSubtreeIfNeeded()
-            #expect(abs(sidebar.bounds.width - width) <= 1)
+            #expect(abs(sidebar.bounds.width - position) <= 1)
             #expect(!split.isSubviewCollapsed(sidebar))
         }
         let scroll = try #require(daily.enclosingScrollView)

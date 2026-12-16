@@ -4,12 +4,29 @@ import Foundation
 import Testing
 
 extension AppFeatureTests {
-    @Test func `menu bar seconds preference persists through dependency`() async {
+    @Test func `restoration preserves a newer theme selection`() async {
+        var initial = AppFeature.State()
+        initial.lifecycle = .restoring(id)
+        initial.theme = .light
+        let store = TestStore(initialState: initial) {
+            AppFeature()
+        } withDependencies: {
+            $0.preferences.setTheme = { #expect($0 == .dark) }
+        }
+        await store.send(.view(.binding(.set(\.theme, .dark)))) { $0.theme = .dark }
+        await store.send(.restored(id, .init(theme: .light), .success(nil))) {
+            $0.lifecycle = .running(self.id)
+        }
+    }
+
+    @Test func `menu bar appearance preferences persist through dependency`() async {
         let store = TestStore(initialState: state) {
             AppFeature()
         } withDependencies: {
+            $0.preferences.setMenuBarShowsClock = { #expect(!$0) }
             $0.preferences.setMenuBarShowsSeconds = { #expect(!$0) }
         }
+        await store.send(.view(.binding(.set(\.menuBarShowsClock, false)))) { $0.menuBarShowsClock = false }
         await store.send(.view(.binding(.set(\.menuBarShowsSeconds, false)))) { $0.menuBarShowsSeconds = false }
         await store.finish()
     }

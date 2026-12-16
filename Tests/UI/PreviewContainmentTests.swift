@@ -10,7 +10,7 @@ struct PreviewContainmentTests {
         let active = NSWorkspace.shared.frontmostApplication?.processIdentifier
         var state = AppFeature.State()
         state.destination = .disconnect(AppFeature.disconnectConfirmation())
-        let preview = ReviewPreviewCase("excluded-confirmation", .settings(0), state: state)
+        let preview = ReviewPreviewCase("excluded-confirmation", .settings(.account), state: state)
         try ReviewPreviewCapture().captureOffscreen(preview)
         #expect(Set(NSApplication.shared.windows.map(ObjectIdentifier.init)) == before)
         #expect(NSWorkspace.shared.frontmostApplication?.processIdentifier == active)

@@ -13,7 +13,7 @@ struct TimerDescriptionSuggestionTests {
             entry(7, " Review "), entry(8, "Review hidden", project: "hidden"),
             entry(9, "Review running", completed: false), entry(10, "Unrelated")
         ]
-        let matches = Suggestion.matches("  rEvIeW\n", history: history, projects: [project])
+        let matches = Suggestion.matches("  rEvIeW\n", projectID: "", history: history, projects: [project])
         #expect(matches == [
             Suggestion(description: " Review ", projectID: nil),
             Suggestion(description: "Review", projectID: project.id),
@@ -21,7 +21,17 @@ struct TimerDescriptionSuggestionTests {
             Suggestion(description: "Review plan", projectID: nil),
             Suggestion(description: "Review notes", projectID: nil)
         ])
-        #expect(Suggestion.matches(" \n", history: history, projects: [project]).isEmpty)
+        #expect(Suggestion.matches(" \n", projectID: "", history: history, projects: [project]).isEmpty)
+    }
+
+    @Test func `exact matches skip the selected pair before limiting suggestions`() {
+        let project = Project(id: "work", name: "Work", color: "", isArchived: false, isBillable: true)
+        let history = (1 ... 5).map { entry($0, "Review \($0)") } +
+            [entry(6, "Review"), entry(7, " Review ", project: project.id)]
+        let results = Suggestion.matches("Review", projectID: project.id, history: history, projects: [project])
+        #expect(results.count == 5)
+        #expect(results.first == Suggestion(description: "Review", projectID: nil))
+        #expect(Suggestion.matches(" Review ", projectID: "", history: [entry(1, "Review")], projects: []).isEmpty)
     }
 
     @Test func `return confirms the highlighted description and project or the first available pair`() {

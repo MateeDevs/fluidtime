@@ -54,6 +54,16 @@ struct MenuBarPresentationTests {
         #expect(result.text == (display == .elapsed ? "0:15" : "1:15"))
     }
 
+    @Test(arguments: [MenuBarDisplay.elapsed, .today, .week])
+    func `hiding the clock keeps the active dot and falls back to the clock without data`(_ display: MenuBarDisplay) {
+        let preferences = AppPreferences(menuBarDisplay: display, menuBarShowsClock: false)
+        let result = MenuBarPresentation(data: data, preferences: preferences, now: now)
+        #expect(result.text != nil)
+        #expect(!result.showsClock)
+        #expect(result.showsActiveIndicator)
+        #expect(MenuBarPresentation(data: .init(), preferences: preferences, now: now).showsClock)
+    }
+
     @Test func `active indicator follows the running entry`() {
         let preferences = AppPreferences(menuBarDisplay: .indicator)
         let running = MenuBarPresentation(data: data, preferences: preferences, now: now)

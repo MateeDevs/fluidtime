@@ -5,6 +5,24 @@ import Testing
 
 @MainActor
 struct WorkspaceHistoryTests {
+    @Test func `history subtotal clips to the chosen period and merges running overlap`() throws {
+        let calendar = try AnalyticsFixtures.calendar()
+        let now = try AnalyticsFixtures.date("2026-10-23T12:00:00Z")
+        let day = calendar.startOfDay(for: now)
+        let entries = try [
+            AnalyticsFixtures.entry("a", start: "2026-10-22T23:00:00Z", end: "2026-10-23T09:00:00Z"),
+            AnalyticsFixtures.entry("b", start: "2026-10-22T23:30:00Z", end: nil),
+            AnalyticsFixtures.entry("c", start: "2026-10-22T23:00:00Z", end: nil, billable: false)
+        ]
+        let filter = HistoryFilter(billability: .billable, period: .custom, start: day, end: day)
+        let input = HistoryPresentation.Input(scope: "account", entries: entries, projects: [], presets: [],
+                                              filter: filter, calendar: calendar, day: day)
+        let section = try #require(HistoryPresentation.make(input, at: now).sections.first)
+        #expect(section.rows.count == 2)
+        #expect(section.trackedTime(at: now) == 43200)
+        #expect(section.trackedTime(at: now.addingTimeInterval(1)) == 43201)
+    }
+
     @Test func `history preparation applies once and rejects late results`() async throws {
         let calendar = try AnalyticsFixtures.calendar("UTC")
         let now = try AnalyticsFixtures.date("2026-10-23T12:00:00Z")

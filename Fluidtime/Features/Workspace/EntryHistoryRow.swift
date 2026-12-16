@@ -1,102 +1,105 @@
 import SwiftUI
 
 struct EntryHistoryRow: View {
-    let entry: TimeEntry
+    static let actionWidth: CGFloat = 68
+    @State private var hovered = false
+    @FocusState private var startFocused: Bool
     let project: Project?
-    let isPinned: Bool
-    let hasActiveTimer: Bool
-    let isExpanded: Bool
-    let canEdit: Bool
-    let disablesActions: Bool
-    let edit: () -> Void
-    let start: () -> Void
-    let pin: () -> Void
-    let duplicate: () -> Void
-    let split: () -> Void
-    let delete: () -> Void
+    let actions: EntryActionMenu
+
+    private var entry: TimeEntry { actions.entry }
 
     var body: some View {
-        HStack(spacing: 12) {
-            Button(action: edit) {
-                HStack(spacing: 8) {
-                    Image(systemName: isExpanded ? "chevron.down" : "chevron.forward")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                    entryDetails
-                }
-                .contentShape(Rectangle())
+        HStack(spacing: 0) {
+            Button(action: actions.edit) {
+                entryDetails
+                    .padding(.vertical, 12)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .disabled(!canEdit)
-            .help(isExpanded ? .editorCollapse : .editEntry)
-            .accessibilityHint(isExpanded ? .editorCollapse : .editEntry)
-            rowActions.disabled(disablesActions)
+            .disabled(!actions.canEdit)
+            .help(.editEntry)
+            .accessibilityValue(entry.billable ? .historyBillable : .historyNonBillable)
+            .accessibilityHint(.editEntry)
+            rowActions
+                .frame(width: Self.actionWidth, alignment: .trailing)
+                .disabled(actions.disablesActions)
         }
-        .padding(.vertical, 12)
+        .padding(.horizontal, 12)
+        .contentShape(Rectangle())
+        .contextMenu { actions }
+        .onHover { hovered = $0 }
+        .background {
+            RoundedRectangle(cornerRadius: 7)
+                .fill(Color.primary.opacity(hovered ? 0.045 : 0))
+        }
+    }
+
+    private var startLabel: LocalizedStringResource {
+        actions.hasActiveTimer ? .stopTheCurrentTimerAndStartANewTimerFor(entry.title) : .startANewTimerFor(entry.title)
     }
 
     private var rowActions: some View {
-        HStack(spacing: 12) {
-            Button(action: start) { Image(systemName: "play.fill") }
-                .help(hasActiveTimer ? .stopTheCurrentTimerAndStartANewTimerFor(entry.title) :
-                    .startANewTimerFor(entry.title))
-                .accessibilityLabel(hasActiveTimer ? .stopTheCurrentTimerAndStartANewTimerFor(entry.title) :
-                    .startANewTimerFor(entry.title))
-            Menu {
-                Button(action: pin) {
-                    Label(isPinned ? .presetsUnpin : .presetsPin, systemImage: isPinned ? "pin.slash" : "pin")
-                }
-                Button(.entryDuplicate, systemImage: "plus.square.on.square", action: duplicate)
-                    .disabled(entry.end == nil)
-                Button(.entrySplit, systemImage: "scissors", action: split)
-                    .disabled(SplitEntryFeature.State(entry: entry) == nil)
-                Divider()
-                Button(.entryDelete, role: .destructive, action: delete)
-            } label: { Label(.historyEntryActions, systemImage: "ellipsis.circle").labelStyle(.iconOnly) }
-                .menuStyle(.borderlessButton)
-                .menuIndicator(.hidden)
-                .fixedSize()
-                .help(.historyEntryActions)
+        HStack(spacing: 6) {
+            Button(action: actions.start) {
+                Image(systemName: "play.fill")
+                    .foregroundStyle(hovered || startFocused ? Color.accentColor : .clear)
+                    .frame(width: 26, height: 26)
+                    .contentShape(Rectangle())
+            }
+            .focused($startFocused)
+            .allowsHitTesting(hovered || startFocused)
+            .help(startLabel)
+            .accessibilityLabel(startLabel)
+            actions.moreButton
         }
         .buttonStyle(.borderless)
     }
 
     private var entryDetails: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 5) {
-                Text(entry.title).font(.headline).lineLimit(2)
-                HStack(spacing: 10) {
-                    ProjectLabel(project: project,
-                                 fallback: entry.projectId == nil ? .noProject : .unavailableProject)
-                    if entry.billable {
-                        Label(.historyBillable, systemImage: "banknote")
-                    }
-                }
-                .font(.caption).foregroundStyle(.secondary)
+                Text(entry.title).font(.body.weight(.medium)).lineLimit(2)
+                projectName.font(.callout)
             }
             Spacer(minLength: 0)
             VStack(alignment: .trailing, spacing: 5) {
-                if let end = entry.end {
-                    Text(TrackedTime.clock(entry.elapsed(at: end)))
-                } else {
-                    TimelineView(.periodic(from: .now, by: 1)) { context in
-                        Label(TrackedTime.clock(entry.elapsed(at: context.date)), systemImage: "timer")
-                            .foregroundStyle(.tint)
-                    }
-                }
-                HStack(spacing: 4) {
-                    Text(entry.start, style: .time)
-                    Text(verbatim: "–")
-                    if let end = entry.end {
-                        Text(end, style: .time)
-                    } else {
-                        Text(.historyRunning)
-                    }
-                }
-                .font(.caption).foregroundStyle(.secondary)
+                duration
+                timeRange.font(.callout)
             }
-            .font(.headline).monospacedDigit()
-            .fixedSize(horizontal: true, vertical: false)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var projectName: some View {
+        ProjectLabel(project: project, fallback: entry.projectId == nil ? .noProject : .unavailableProject)
+            .foregroundStyle(.secondary).lineLimit(1)
+    }
+
+    private var timeRange: some View {
+        HStack(spacing: 4) {
+            Text(entry.start, style: .time)
+            Text(verbatim: "–")
+            if let end = entry.end {
+                Text(end, style: .time)
+            } else {
+                Text(.historyRunning).foregroundStyle(.tint)
+            }
+        }
+        .monospacedDigit().foregroundStyle(.secondary).fixedSize()
+    }
+
+    private var duration: some View {
+        Group {
+            if let end = entry.end {
+                Text(TrackedTime.clock(entry.elapsed(at: end)))
+            } else {
+                TimelineView(.periodic(from: .now, by: 1)) { context in
+                    Text(TrackedTime.clock(entry.elapsed(at: context.date)))
+                        .foregroundStyle(.tint)
+                }
+            }
+        }
+        .font(.headline.monospacedDigit()).fixedSize()
     }
 }

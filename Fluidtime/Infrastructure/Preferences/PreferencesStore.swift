@@ -7,6 +7,8 @@ final class PreferencesStore: @unchecked Sendable {
     private enum Key {
         static let instance = "instanceAddress"
         static let membership = "membershipId"
+        static let theme = "appTheme"
+        static let menuBarShowsClock = "menuBarShowsClock"
         static let menuBarShowsSeconds = "menuBarShowsSeconds"
         static let menuBarUsesProjectColor = "menuBarUsesProjectColor"
         static let menuBarDisplay = "menuBarDisplay"
@@ -22,7 +24,9 @@ final class PreferencesStore: @unchecked Sendable {
         AppPreferences(
             instance: defaults.string(forKey: Key.instance) ?? "https://app.solidtime.io",
             membershipId: defaults.string(forKey: Key.membership) ?? "",
+            theme: defaults.string(forKey: Key.theme).flatMap(AppTheme.init(rawValue:)) ?? .auto,
             menuBarDisplay: MenuBarDisplay(rawValue: defaults.string(forKey: Key.menuBarDisplay) ?? "") ?? .elapsed,
+            menuBarShowsClock: defaults.object(forKey: Key.menuBarShowsClock) as? Bool ?? true,
             menuBarShowsSeconds: defaults.object(forKey: Key.menuBarShowsSeconds) as? Bool ?? true,
             menuBarUsesProjectColor: defaults.bool(forKey: Key.menuBarUsesProjectColor),
             workspace: defaults.data(forKey: Key.workspace).flatMap {
@@ -42,8 +46,16 @@ final class PreferencesStore: @unchecked Sendable {
         defaults.set(id, forKey: Key.membership)
     }
 
+    func setTheme(_ theme: AppTheme) {
+        defaults.set(theme.rawValue, forKey: Key.theme)
+    }
+
     func setMenuBarUsesProjectColor(_ usesProjectColor: Bool) {
         defaults.set(usesProjectColor, forKey: Key.menuBarUsesProjectColor)
+    }
+
+    func setMenuBarShowsClock(_ showsClock: Bool) {
+        defaults.set(showsClock, forKey: Key.menuBarShowsClock)
     }
 
     func setMenuBarShowsSeconds(_ showsSeconds: Bool) {

@@ -10,6 +10,13 @@ struct ProjectWorkChart: View {
         let name: String
         let color: Color
         let seconds: TimeInterval
+
+        init(id: String, project: Project?, seconds: TimeInterval) {
+            self.id = id
+            name = project?.name ?? String(localized: id.isEmpty ? .noProject : .unavailableProject)
+            color = Color(projectHex: project?.color)
+            self.seconds = seconds
+        }
     }
 
     @ScaledMetric(relativeTo: .caption) private var labelWidth: CGFloat = 110
@@ -34,7 +41,10 @@ struct ProjectWorkChart: View {
                 overflowResolution: .init(x: .fit(to: .chart), y: .fit(to: .chart))
             ) {
                 if hoveredProjectID == row.id {
-                    ChartDurationTooltip(duration: row.seconds) { Text(verbatim: row.name) }
+                    ChartDurationTooltip {
+                        Text(verbatim: row.name).lineLimit(2)
+                        Text(TrackedTime.clock(row.seconds)).font(.headline.monospacedDigit())
+                    }
                 }
             }
             .zIndex(hoveredProjectID == row.id ? 1 : 0)

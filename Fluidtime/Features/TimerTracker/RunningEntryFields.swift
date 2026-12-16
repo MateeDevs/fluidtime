@@ -6,9 +6,9 @@ struct RunningEntryFields: View {
     let store: StoreOf<AppFeature>
     let entry: TimeEntry
     let surface: EntryEditorFeature.Surface
-    var isTimerPage = false
     @FocusState private var isTitleFocused: Bool
-    @State private var editsTitle = false
+    @State private var timeStatus = TimeInputStatus.valid
+    @State private var fieldRevision = 0
 
     private var editor: StoreOf<EntryEditorFeature>? {
         guard store.destination?.editor?.surface == surface,
@@ -17,85 +17,56 @@ struct RunningEntryFields: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            if isTimerPage {
-                TimerDescriptionField(text: pageDescription, history: store.data.entries,
-                                      projects: store.selectableProjects, selectProject: selectSuggestedProject)
-                Grid(alignment: .leading, horizontalSpacing: 8, verticalSpacing: 8) {
-                    GridRow {
-                        Text(.project)
-                        projectPicker
-                    }
-                    GridRow {
-                        Text(.editorStart)
-                        startFields
-                    }
-                    GridRow {
-                        Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
-                        billableToggle
-                    }
+        VStack(alignment: .leading, spacing: 12) {
+            EntryEditFields(
+                projects: store.selectableProjects,
+                currentProject: store.availableProjects.first { $0.id == projectSelection.wrappedValue },
+                projectID: projectSelection, billable: billability, start: startTime,
+                compactPanel: surface == .timerPanel
+            ) {
+                if surface == .timerPanel {
+                    panelDescription
+                } else {
+                    TimerDescriptionField(text: descriptionText, projectID: projectSelection.wrappedValue,
+                                          history: store.data.entries,
+                                          projects: store.selectableProjects, selectProject: selectSuggestedProject)
                 }
-            } else {
-                titleField
-                HStack(spacing: 8) {
-                    projectPicker
-                    startFields
-                        .labelStyle(.iconOnly)
-                        .fixedSize()
-                }
-                billableToggle
+            }
+
+            .id(fieldRevision)
+            .onChange(of: editor != nil) { _, editing in
+                // Clear uncommitted text, including invalid times, when a draft closes.
+                if !editing { fieldRevision += 1 }
             }
             if let editor {
-                EntryEditorActions(store: editor)
+                EntryEditorActions(store: editor, timeStatus: timeStatus)
             }
         }
-        .disabled(store.isBusy || (editor == nil && store.destination != nil) || editor?.isSaving == true)
-        .onChange(of: editor != nil) { _, isEditing in
-            if !isEditing {
-                editsTitle = false
-            }
-        }
-    }
-
-    private var projectPicker: some View {
-        ProjectPicker(projects: store.selectableProjects, selected: projectSelection,
-                      currentProject: store.availableProjects.first { $0.id == projectSelection.wrappedValue },
-                      showsLabel: false)
-    }
-
-    private var startFields: some View {
-        EntryDateTimeFields(title: .editorStart, timestamp: startTime)
-            .labelsHidden()
-    }
-
-    private var billableToggle: some View {
-        Toggle(.historyBillable, isOn: billability)
-            .help(.editorBillableHelp)
+        .onPreferenceChange(TimeInputStatus.self) { timeStatus = $0 }
+        .disabled(store.isBusy || (editor == nil && store.destination != nil))
     }
 
     @ViewBuilder
-    private var titleField: some View {
-        if let editor, editsTitle || editor.focusesDescription {
-            TextField(String(localized: .description), text: Binding(get: { editor.draft.description }, set: {
-                editor.send(.view(.binding(.set(\.draft.description, $0))))
-            }))
-            .textFieldStyle(.roundedBorder)
-            .focused($isTitleFocused)
-            .defaultFocus($isTitleFocused, true)
+    private var panelDescription: some View {
+        if let editor {
+            TextField(String(localized: .description), text: descriptionText)
+                .textFieldStyle(.roundedBorder)
+                .focused($isTitleFocused)
+                .defaultFocus($isTitleFocused, editor.focusesDescription)
+                .accessibilityLabel(.description)
         } else {
             Button {
-                if editor == nil {
-                    send(.editTapped(entry, surface: surface))
-                }
-                editsTitle = true
+                send(.editTapped(entry, surface: surface))
             } label: {
                 HStack(spacing: 6) {
                     Text(entry.title).lineLimit(2)
                     Image(systemName: "pencil").accessibilityHidden(true)
                 }
                 .font(.headline)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
             }
-            .buttonStyle(.borderless)
+            .buttonStyle(.plain)
             .keyboardShortcut("e")
             .help(.editEntry)
             .accessibilityHint(.editEntry)
@@ -108,7 +79,7 @@ struct RunningEntryFields: View {
         }
     }
 
-    private var pageDescription: Binding<String> {
+    private var descriptionText: Binding<String> {
         Binding(get: { editor?.draft.description ?? entry.description ?? "" }, set: { value in
             if editor == nil {
                 send(.editTapped(entry, surface: surface))

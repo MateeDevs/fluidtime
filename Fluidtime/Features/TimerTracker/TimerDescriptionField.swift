@@ -2,17 +2,18 @@ import SwiftUI
 
 struct TimerDescriptionField: View {
     @Binding var text: String
+    let projectID: String
     let history: [TimeEntry]
     let projects: [Project]
     let selectProject: (String) -> Void
 
     @FocusState private var focused: Bool
-    @State private var searching = false
+    @State var searching = false
     @State private var highlighted: TimerDescriptionSuggestion?
 
     var body: some View {
-        let options = searching && focused
-            ? TimerDescriptionSuggestion.matches(text, history: history, projects: projects) : []
+        let options = searching
+            ? TimerDescriptionSuggestion.matches(text, projectID: projectID, history: history, projects: projects) : []
         VStack(alignment: .leading, spacing: 4) {
             Text(.description).font(.caption).foregroundStyle(.secondary)
             TextField(String(localized: .whatAreYouWorkingOn), text: Binding(get: { text }, set: {
@@ -26,20 +27,9 @@ struct TimerDescriptionField: View {
             .onKeyPress(keys: [.upArrow, .downArrow, .escape, .return]) { press in
                 handle(press.key, options: options)
             }
-            ForEach(options) { suggestion in
-                Button { choose(suggestion) } label: {
-                    HStack {
-                        Text(verbatim: suggestion.description)
-                        Spacer()
-                        ProjectLabel(project: projects.first { $0.id == suggestion.projectID }, fallback: .noProject)
-                            .foregroundStyle(.secondary)
-                    }
-                    .lineLimit(1).padding(5).contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .background(highlighted == suggestion ? Color.accentColor.opacity(0.18) : .clear,
-                            in: RoundedRectangle(cornerRadius: 4))
-                .accessibilityAddTraits(highlighted == suggestion ? .isSelected : [])
+            if !options.isEmpty {
+                TimerSuggestionDropdown(options: options, projects: projects, highlighted: $highlighted, choose: choose)
+                    .padding(.top, 2)
             }
         }
         .onChange(of: focused) { _, value in
@@ -70,5 +60,46 @@ struct TimerDescriptionField: View {
         selectProject(suggestion.projectID ?? "")
         searching = false
         focused = true
+    }
+}
+
+struct TimerSuggestionDropdown: View {
+    let options: [TimerDescriptionSuggestion]
+    let projects: [Project]
+    @Binding var highlighted: TimerDescriptionSuggestion?
+    let choose: (TimerDescriptionSuggestion) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(.timerSuggestions)
+                .font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                .padding(.horizontal, 8).padding(.vertical, 4)
+            let selected = TimerDescriptionSuggestion.confirmed(in: options, highlighted: highlighted)
+            ForEach(options) { suggestion in
+                Button { choose(suggestion) } label: {
+                    HStack(spacing: 12) {
+                        Text(verbatim: suggestion.description)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        ProjectLabel(project: projects.first { $0.id == suggestion.projectID })
+                            .font(.callout).foregroundStyle(.secondary)
+                            .frame(minWidth: 100, maxWidth: 150, alignment: .leading)
+                    }
+                    .lineLimit(1).padding(.horizontal, 8).padding(.vertical, 6)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .help(suggestion.description)
+                .focusable(false)
+                .onHover { inside in
+                    if inside { highlighted = suggestion }
+                }
+                .background(selected == suggestion ? Color.accentColor.opacity(0.18) : .clear,
+                            in: RoundedRectangle(cornerRadius: 5))
+                .accessibilityAddTraits(selected == suggestion ? .isSelected : [])
+            }
+        }
+        .padding(5)
+        .fixedSize(horizontal: false, vertical: true)
+        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 9))
     }
 }

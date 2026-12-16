@@ -1,8 +1,10 @@
 import Foundation
 
 struct WorkspacePreferences: Codable, Equatable, Sendable {
+    var calendarWeekdaysOnly = false
     var dailyGoalHours = 8.0
     var weeklyGoalHours = 40.0
+    var monthlyGoalHours: Double?
     var earningsEnabled = false
     var timerFeedback = true
     var idleReminderMinutes = 0
@@ -24,15 +26,18 @@ struct TimerPreset: Identifiable, Codable, Equatable, Sendable {
 
 extension WorkspacePreferences {
     private enum CodingKeys: String, CodingKey {
-        case dailyGoalHours, weeklyGoalHours, timerFeedback, earningsEnabled
+        case calendarWeekdaysOnly
+        case dailyGoalHours, weeklyGoalHours, monthlyGoalHours, timerFeedback, earningsEnabled
         case idleReminderMinutes, longTimerReminderHours, presets, lunchWindow
     }
 
     init(from decoder: any Decoder) throws {
         self.init()
         let values = try decoder.container(keyedBy: CodingKeys.self)
+        calendarWeekdaysOnly = try values.decodeIfPresent(Bool.self, forKey: .calendarWeekdaysOnly) ?? false
         dailyGoalHours = try values.decodeIfPresent(Double.self, forKey: .dailyGoalHours) ?? dailyGoalHours
         weeklyGoalHours = try values.decodeIfPresent(Double.self, forKey: .weeklyGoalHours) ?? weeklyGoalHours
+        monthlyGoalHours = try values.decodeIfPresent(Double.self, forKey: .monthlyGoalHours)
         earningsEnabled = try values.decodeIfPresent(Bool.self, forKey: .earningsEnabled) ?? false
         timerFeedback = try values.decodeIfPresent(Bool.self, forKey: .timerFeedback) ?? timerFeedback
         idleReminderMinutes = try values.decodeIfPresent(Int.self, forKey: .idleReminderMinutes) ?? idleReminderMinutes

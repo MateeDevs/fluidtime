@@ -16,7 +16,7 @@ struct CalendarInteractionTests {
         let store = Store(initialState: state) { AppFeature() } withDependencies: {
             $0.system.setDockIconVisible = { _ in }
         }
-        let view = EntryCalendarView(data: state.data, canEdit: true) {
+        let view = EntryCalendarView(app: store, lunchWindow: LunchWindow(), canEdit: true) {
             store.send(.view(.editTapped($0, surface: .calendar)))
         }
         .overlayPreferenceValue(CalendarEditorAnchor.self) { anchor in

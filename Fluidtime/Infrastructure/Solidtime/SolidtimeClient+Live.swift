@@ -25,8 +25,8 @@ extension SolidtimeClient: DependencyKey {
                                                     until: end.addingTimeInterval(1))
                 return entries.contains(entry)
             },
-            copyCompleted: {
-                try await SolidtimeAPI(connection: $0, session: session).copyCompleted(
+            createCompleted: {
+                try await SolidtimeAPI(connection: $0, session: session).createCompleted(
                     membership: $1,
                     entry: $2,
                     interval: $3

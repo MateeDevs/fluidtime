@@ -7,7 +7,11 @@ extension ReviewPreviewCapture {
     func captureOffscreen(_ preview: ReviewPreviewCase) throws {
         // Do not mount actual sheets or confirmations in a bitmap host. Their native
         // presentation can create independent windows beyond the host containment.
-        guard preview.state.destination == nil else {
+        switch (preview.screen, preview.state.destination) {
+        case (_, nil), (.main, .historyEditors), (.settings(.tracking), .historyEditors): break
+        case let (.main, .editor(editor)) where editor.surface == .timerWindow: break
+        case let (.menu, .editor(editor)) where editor.surface == .timerPanel: break
+        default:
             print("Skipped modal preview: \(preview.name). Modal interaction needs an isolated desktop.")
             return
         }

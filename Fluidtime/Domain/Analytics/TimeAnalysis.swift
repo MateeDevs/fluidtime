@@ -62,13 +62,33 @@ struct TimeAnalysis: Equatable, Sendable {
         return Averages(
             day: eligible.reduce(0) { $0 + $1.work } / count,
             lunchTime: eligible.reduce(0) { $0 + $1.lunch } / count,
+            firstStart: averageClockTime(eligible, at: \.firstStart),
+            lastEnd: averageClockTime(eligible, at: \.lastEnd),
             week: work / Double(max(1, weeks)), month: work / Double(max(1, months)), dayCount: eligible.count
         )
     }
 
+    private func averageClockTime(_ days: [WorkDay], at boundary: KeyPath<WorkDay, Date?>) -> TimeInterval? {
+        var total = 0
+        var count = 0
+        for day in days {
+            guard let date = day[keyPath: boundary] else { continue }
+            // A segment clipped to the next midnight ends at 24:00, even on a DST transition.
+            if calendar.isDate(date, inSameDayAs: day.date) {
+                let time = calendar.dateComponents([.hour, .minute, .second], from: date)
+                guard let hour = time.hour, let minute = time.minute, let second = time.second else { continue }
+                total += hour * 3600 + minute * 60 + second
+            } else {
+                total += 86400
+            }
+            count += 1
+        }
+        return count == 0 ? nil : Double(total) / Double(count)
+    }
+
     var projectTotals: [String: TimeInterval] {
         days.reduce(into: [:]) { totals, day in
-            for (id, seconds) in day.projects {
+            for (id, seconds) in day.projectTotals {
                 totals[id, default: 0] += seconds
             }
         }
@@ -89,7 +109,7 @@ struct TimeAnalysis: Equatable, Sendable {
         var assigned: [DateInterval] = []
         for segment in work {
             let available = TimeIntervals.subtracting(assigned, from: [segment.interval])
-            day.projects[segment.entry.projectId ?? "", default: 0] += TimeIntervals.duration(available)
+            day.projectIntervals[segment.entry.projectId ?? "", default: []].append(contentsOf: available)
             assigned = TimeIntervals.merged(assigned + available)
         }
         return day
@@ -98,6 +118,8 @@ struct TimeAnalysis: Equatable, Sendable {
     struct Averages: Equatable, Sendable {
         let day: TimeInterval
         let lunchTime: TimeInterval
+        let firstStart: TimeInterval?
+        let lastEnd: TimeInterval?
         let week: TimeInterval
         let month: TimeInterval
         let dayCount: Int

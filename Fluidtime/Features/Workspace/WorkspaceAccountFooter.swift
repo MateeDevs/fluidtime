@@ -15,11 +15,13 @@ struct WorkspaceAccountFooter: View {
                     openSettings()
                 } label: {
                     HStack {
-                        Image(systemName: "person.crop.circle").accessibilityHidden(true)
+                        SidebarIcon.account
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(store.user?.name ?? String(localized: .account)).font(.headline)
+                            let name = store.user?.name ?? String(localized: .account)
+                            Text(verbatim: name).font(.body.weight(.medium)).help(name)
                             if let organization = store.data.membership?.organization.name {
                                 Text(verbatim: organization).font(.caption).foregroundStyle(.secondary)
+                                    .help(organization)
                             }
                         }
                         .lineLimit(1)
@@ -27,6 +29,7 @@ struct WorkspaceAccountFooter: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
                 .accessibilityHint(Text(.settings))
                 .help(.settings)
                 Button { send(.openInstanceTapped) } label: {

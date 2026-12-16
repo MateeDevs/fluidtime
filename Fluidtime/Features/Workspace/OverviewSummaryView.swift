@@ -11,61 +11,118 @@ struct OverviewSummaryView: View {
     let now: Date
 
     var body: some View {
+        let today = analysis(.day, at: now)
+        let week = analysis(.weekOfYear, at: now)
+        let month = analysis(.month, at: now).work
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                Text(.analyticsSelectedPeriod).font(.headline)
-                metrics(analysis)
+            VStack(alignment: .leading, spacing: 28) {
+                selectedPeriod
                 if preferences.earningsEnabled {
                     EarningsOverviewSection(store: earnings, workspace: store, analysis: analysis,
-                                            today: analysis(.day, at: now),
-                                            isSynced: data.lastSynced != nil)
+                                            today: today, isSynced: data.lastSynced != nil)
                 }
-                Text(.analyticsCurrentTotals).font(.headline)
-                currentTotals(at: now)
-                goals(at: now)
-
-            }.padding(16)
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(.analyticsCurrentTotals).font(.headline).accessibilityAddTraits(.isHeader)
+                    MetricGrid {
+                        metric(.analyticsTodayWork, today.work)
+                        metric(.analyticsWeekWork, week.work)
+                        metric(.analyticsMonthWork, month)
+                        metric(.analyticsTodayAtWork, today.timeAtWork)
+                    }
+                }
+                goals(today: today.work, week: week.work, month: month)
+                if analysis.days.count > 1 {
+                    Text(.analyticsDailyWork).font(.headline).accessibilityAddTraits(.isHeader)
+                    DailyWorkChart(days: analysis.days, calendar: analysis.calendar, projects: data.projects)
+                        .frame(height: 160)
+                }
+            }
+            .padding(20)
         }
     }
 
-    private func metrics(_ analysis: TimeAnalysis) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            MetricGrid {
-                metric(.analyticsWorkTime, "timer", analysis.work, explanation: .analyticsWorkHelp)
-                metric(.analyticsLunchTime, "fork.knife", analysis.lunch, explanation: .analyticsLunchHelp)
-                metric(.analyticsTimeAtWork, "building.2", analysis.timeAtWork, explanation: .analyticsAttendanceHelp)
-                metric(.analyticsUntrackedGaps, "pause.circle", analysis.gaps, explanation: .analyticsGapsHelp)
+    private var selectedPeriod: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 24) {
+                trackedWork
+                breakdown
+            }
+            VStack(alignment: .leading, spacing: 12) {
+                trackedWork
+                breakdown
             }
         }
     }
 
-    private func currentTotals(at now: Date) -> some View {
-        MetricGrid {
-            metric(.analyticsTodayWork, "sun.max", analysis(.day, at: now).work)
-            metric(.analyticsWeekWork, "calendar", analysis(.weekOfYear, at: now).work)
-            metric(.analyticsMonthWork, "calendar.badge.clock", analysis(.month, at: now).work)
-            metric(.analyticsTodayAtWork, "building.2", analysis(.day, at: now).timeAtWork)
+    private var trackedWork: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(store.analysisPeriod.title).font(.headline).accessibilityAddTraits(.isHeader)
+            InfoLabel(title: .analyticsWorkTime, explanation: .analyticsWorkHelp).foregroundStyle(.secondary)
+            Text(TrackedTime.clock(analysis.work))
+                .font(.largeTitle.weight(.semibold).monospacedDigit())
+                .foregroundStyle(.tint)
+                .fixedSize()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var breakdown: some View {
+        Grid(alignment: .leading, horizontalSpacing: 20, verticalSpacing: 10) {
+            duration(.analyticsTimeAtWork, analysis.timeAtWork, .analyticsAttendanceHelp)
+            duration(.analyticsLunchTime, analysis.lunch, .analyticsLunchHelp)
+            duration(.analyticsUntrackedGaps, analysis.gaps, .analyticsGapsHelp)
         }
     }
 
-    private func goals(at now: Date) -> some View {
-        GroupBox {
-            VStack(spacing: 14) {
-                if preferences.dailyGoalHours > 0 {
-                    goal(.goalsDaily, value: analysis(.day, at: now).work, hours: preferences.dailyGoalHours)
-                }
-                if preferences.weeklyGoalHours > 0 {
-                    goal(.goalsWeekly, value: analysis(.weekOfYear, at: now).work, hours: preferences.weeklyGoalHours)
-                }
-                if preferences.dailyGoalHours == 0, preferences.weeklyGoalHours == 0 {
-                    Text(.goalsDisabled).foregroundStyle(.secondary)
-                }
-            }.padding(6)
-        } label: { Text(.goalsTitle) }
+    private func duration(
+        _ title: LocalizedStringResource, _ value: TimeInterval, _ help: LocalizedStringResource
+    ) -> some View {
+        GridRow {
+            InfoLabel(title: title, explanation: help).foregroundStyle(.secondary)
+            Text(TrackedTime.clock(value)).monospacedDigit().fixedSize().gridColumnAlignment(.trailing)
+        }
     }
 
-    private func goal(_ title: LocalizedStringResource, value: TimeInterval, hours: Double) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
+    @ViewBuilder
+    private func goals(today: TimeInterval, week: TimeInterval, month: TimeInterval) -> some View {
+        let target = MonthlyTarget(preferences: preferences, tracked: month, now: now, calendar: store.calendar)
+        if preferences.dailyGoalHours > 0 || preferences.weeklyGoalHours > 0 || target.hours > 0 {
+            VStack(alignment: .leading, spacing: 14) {
+                Text(.goalsTitle).font(.headline).accessibilityAddTraits(.isHeader)
+                if preferences.dailyGoalHours > 0 {
+                    goal(.goalsDaily, value: today, hours: preferences.dailyGoalHours)
+                }
+                if preferences.weeklyGoalHours > 0 {
+                    goal(.goalsWeekly, value: week, hours: preferences.weeklyGoalHours)
+                }
+                if target.hours > 0 {
+                    goal(.goalsMonthly, value: month, hours: target.hours, weekdays: target.weekdaysLeft)
+                    monthlyPace(target)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func monthlyPace(_ target: MonthlyTarget) -> some View {
+        if target.remaining == 0 {
+            Text(.goalsMonthlyReached).foregroundStyle(.secondary)
+        } else if let pace = target.perWeekday {
+            HStack {
+                InfoLabel(title: .goalsPerWeekday, explanation: .goalsPaceHelp)
+                Spacer()
+                Text(TrackedTime.clock(pace, showsSeconds: false)).monospacedDigit().bold()
+            }
+        } else {
+            Text(.goalsNoWeekdays).foregroundStyle(.secondary)
+        }
+    }
+
+    private func goal(
+        _ title: LocalizedStringResource, value: TimeInterval, hours: Double, weekdays: Int? = nil
+    ) -> some View {
+        let minutesLeft = ceil(max(0, hours * 3600 - value) / 60)
+        return VStack(alignment: .leading, spacing: 5) {
             HStack {
                 Text(title)
                 Spacer()
@@ -78,18 +135,19 @@ struct OverviewSummaryView: View {
             ProgressView(value: min(value, hours * 3600), total: hours * 3600)
             HStack {
                 Text(.goalsRemaining).font(.caption).foregroundStyle(.secondary)
-                Text(TrackedTime.clock(max(0, hours * 3600 - value), showsSeconds: false))
+                Text(TrackedTime.clock(minutesLeft * 60, showsSeconds: false))
                     .font(.caption.monospacedDigit())
+                if let weekdays, weekdays > 0, minutesLeft > 0 {
+                    Spacer()
+                    Text(.goalsWeekdaysLeft).font(.caption).foregroundStyle(.secondary)
+                    Text(weekdays, format: .number).font(.caption.monospacedDigit())
+                }
             }
         }
     }
 
-    private func metric(
-        _ title: LocalizedStringResource, _ symbol: String,
-        _ seconds: TimeInterval,
-        explanation: LocalizedStringResource? = nil
-    ) -> some View {
-        MetricView(title: title, symbol: symbol, value: TrackedTime.clock(seconds), explanation: explanation)
+    private func metric(_ title: LocalizedStringResource, _ seconds: TimeInterval) -> some View {
+        MetricView(title: title, value: TrackedTime.clock(seconds))
     }
 
     private func analysis(_ component: Calendar.Component, at now: Date) -> TimeAnalysis {

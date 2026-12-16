@@ -4,15 +4,22 @@ import ComposableArchitecture
 import SwiftUI
 
 struct ReviewPreviewCase {
-    enum Screen { case menu, main, settings(Int), settingsContent(Int), projectVisibility, generalSettingsContent,
-                       menuBarSettingsContent, editor, label,
+    enum Screen { case menu, main, settings(AppFeature.SettingsTab), settingsContent(AppFeature.SettingsTab),
+                       projectVisibility, editor, suggestions, label, projectBars, finishHover,
+                       timeline(CGFloat),
                        feedback(TimerFeedback)
+
+        var settingsSize: NSSize {
+            if case .settings = self { return NSSize(width: 780, height: 580) }
+            return NSSize(width: 600, height: 460)
+        }
     }
 
     let name: String
     let screen: Screen
     var state: AppFeature.State
     var size: NSSize
+    var settingsSearch = ""
     var dark = false
     var scroll: CGFloat = 0
     var increasedContrast = false
@@ -26,11 +33,11 @@ struct ReviewPreviewCase {
         switch screen {
         case .menu: size = NSSize(width: 420, height: state.isConnected ? 620 : (state.error == nil ? 290 : 420))
         case .main: size = NSSize(width: 1160, height: 760)
-        case .settings, .settingsContent, .projectVisibility, .generalSettingsContent,
-             .menuBarSettingsContent: size = NSSize(
-                width: 600,
-                height: 460
-            )
+        case .settings, .settingsContent, .projectVisibility:
+            size = screen.settingsSize
+        case .projectBars, .finishHover: size = NSSize(width: 580, height: 210)
+        case .timeline: size = NSSize(width: 520, height: 110)
+        case .suggestions: size = NSSize(width: 440, height: 290)
         case .editor: size = NSSize(width: 460, height: 440)
         case .label: size = NSSize(width: 200, height: 32)
         case .feedback: size = NSSize(width: 240, height: 56)
@@ -38,32 +45,31 @@ struct ReviewPreviewCase {
     }
 
     @MainActor
-    private func settingsContent(_ index: Int, store: StoreOf<AppFeature>) -> AnyView {
-        switch index {
-        case 0: AnyView(AccountSettingsView(store: store))
-        case 1: AnyView(TrackingSettingsView(store: store))
-        case 2: AnyView(MenuBarSettingsView(store: store))
-        case 3: AnyView(GeneralSettingsView(store: store.scope(state: \.generalSettings, action: \.generalSettings)))
-        case 4: AnyView(WorkspaceSettingsView(store: store))
-        default: AnyView(EarningsSettingsView(store: store))
-        }
+    private var suggestionPreview: AnyView {
+        AnyView(TimerDescriptionField(text: .constant("a"), projectID: "", history: state.data.entries,
+                                      projects: state.data.projects, selectProject: { _ in }, searching: true)
+                .padding(16))
     }
 
     @MainActor
     var view: AnyView {
-        let store = Store(initialState: state) { ReviewPreviewReducer() }
+        var seed = state
+        switch screen {
+        case let .settings(page), let .settingsContent(page): seed.settingsTab = page
+        default: break
+        }
+        let store = Store(initialState: seed) { ReviewPreviewReducer() }
         let content = switch screen {
         case .menu: AnyView(MenuBarView(store: store))
         case .main: AnyView(MainWindowView(store: store))
-        case let .settings(index): AnyView(ReviewSettingsTabs(store: store, selection: index))
-        case let .settingsContent(index): settingsContent(index, store: store)
+        case .settings: AnyView(SettingsView(store: store, search: settingsSearch))
+        case .settingsContent: AnyView(SettingsPage(store: store))
         case .projectVisibility: AnyView(ProjectVisibilityList(store: store))
-        case .generalSettingsContent:
-            AnyView(GeneralSettingsView(
-                store: store.scope(state: \.generalSettings, action: \.generalSettings)
-            ))
-        case .menuBarSettingsContent:
-            AnyView(MenuBarSettingsView(store: store))
+        case .projectBars: projectBarsPreview
+        case .finishHover: finishHoverPreview
+        case let .timeline(fraction): timelinePreview(fraction)
+        case .suggestions:
+            suggestionPreview
         case .label: AnyView(MenuBarLabelView(store: store))
         case .editor:
             AnyView(EntryEditorView(store: Store(initialState: editor!) {

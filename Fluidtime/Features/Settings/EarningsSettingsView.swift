@@ -8,15 +8,17 @@ struct EarningsSettingsView: View {
     var body: some View {
         Form {
             Section {
-                Toggle(.earningsEnabled, isOn: Binding(
+                Toggle(isOn: Binding(
                     get: { store.preferences.workspace.earningsEnabled },
                     set: { enabled in
                         var preferences = store.preferences.workspace
                         preferences.earningsEnabled = enabled
                         send(.workspacePreferencesChanged(preferences))
                     }
-                ))
-                Text(.earningsEnabledHelp).font(.callout).foregroundStyle(.secondary)
+                )) {
+                    Text(.earningsEnabled)
+                    Text(.earningsEnabledHelp)
+                }
             }
             if store.preferences.workspace.earningsEnabled {
                 EarningsRateSettingsView(store: store.scope(state: \.earnings, action: \.earnings))
@@ -33,9 +35,7 @@ private struct EarningsRateSettingsView: View {
 
     var body: some View {
         Section {
-            HStack {
-                EarningsPrivacyControls(store: store, surface: .settings)
-            }
+            EarningsPrivacyControls(store: store, surface: .settings)
             if store.surface == .settings, let settings = store.settings {
                 TextField(String(localized: .earningsHourlyRate), value: Binding(
                     get: { settings.hourlyRate }, set: { send(.rateChanged($0)) }
@@ -49,21 +49,24 @@ private struct EarningsRateSettingsView: View {
                     }
                 }.disabled(store.operation != nil)
                 Text(.earningsFixedRateHelp).font(.callout).foregroundStyle(.secondary)
-                Button(.earningsSaveRate) { send(.save) }
-                    .disabled(!store.hasChanges || store.operation != nil)
-                if store.hasChanges {
-                    Text(.earningsUnsaved).font(.callout).foregroundStyle(.secondary)
+                HStack {
+                    if !store.showsProgress {
+                        Text(store.hasChanges ? .earningsUnsaved : .settingsRateUnchanged)
+                            .font(.callout).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Button(.earningsSaveRate) { send(.save) }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(!store.hasChanges || store.operation != nil)
                 }
             } else {
-                Text(.earningsSettingsPrivacyHelp).font(.callout).foregroundStyle(.secondary)
-            }
-            if store.accountScope.isEmpty {
-                Text(.earningsConnectFirst).font(.callout).foregroundStyle(.secondary)
+                Text(store.accountScope.isEmpty ? .earningsConnectFirst : .earningsSettingsPrivacyHelp)
+                    .font(.callout).foregroundStyle(.secondary)
             }
             if let error = store.error {
                 Label(error, systemImage: "exclamationmark.triangle").font(.callout).foregroundStyle(.secondary)
             }
-        } header: { Text(.workspaceEarnings) }
-            .onDisappear { send(.conceal(.settings)) }
+        }
+        .onDisappear { send(.conceal(.settings)) }
     }
 }

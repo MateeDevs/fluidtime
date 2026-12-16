@@ -10,7 +10,7 @@ struct SolidtimeClient: Sendable {
     var entries: @Sendable (Connection, Membership, Date?) async throws -> [TimeEntry]
     var create: @Sendable (Connection, Membership, String, Project?, Date) async throws -> TimeEntry
     var matchesCompleted: @Sendable (Connection, Membership, TimeEntry) async throws -> Bool
-    var copyCompleted: @Sendable (Connection, Membership, TimeEntry, DateInterval) async throws -> TimeEntry
+    var createCompleted: @Sendable (Connection, Membership, TimeEntry, DateInterval) async throws -> TimeEntry
     var delete: @Sendable (Connection, TimeEntry) async throws -> Void
     var update: @Sendable (Connection, EntryUpdate) async throws -> TimeEntry
 }

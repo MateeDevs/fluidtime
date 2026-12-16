@@ -6,7 +6,9 @@ struct PreferencesClient: Sendable {
     var load: @Sendable () -> AppPreferences = { .init() }
     var setInstance: @Sendable (String) -> Void
     var setMembership: @Sendable (String) -> Void
+    var setTheme: @Sendable (AppTheme) -> Void
     var setMenuBarUsesProjectColor: @Sendable (Bool) -> Void
+    var setMenuBarShowsClock: @Sendable (Bool) -> Void
     var setMenuBarShowsSeconds: @Sendable (Bool) -> Void
     var setMenuBarDisplay: @Sendable (MenuBarDisplay) -> Void
     var setWorkspace: @Sendable (WorkspacePreferences) -> Void

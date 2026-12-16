@@ -2,6 +2,18 @@ import ComposableArchitecture
 import Foundation
 
 extension AppFeature {
+    func prepareCalendarEntry(_ interval: DateInterval, state: inout State) {
+        guard state.canChangeAccount, interval.duration > 0, let connection = state.connection,
+              let membership = state.data.membership, let user = state.user else { return }
+        let entry = TimeEntry(id: uuid().uuidString, start: interval.start, end: interval.end,
+                              description: nil, projectId: nil, taskId: nil, organizationId: membership.organization.id,
+                              userId: user.id, billable: false, tags: [])
+        state.destination = .editor(EntryEditorFeature.State(
+            draft: EntryDraft(entry: entry), entry: entry, connection: connection, membership: membership,
+            projects: state.availableProjects, hiddenProjectIDs: state.hiddenProjectIDs, surface: .calendar, isNew: true
+        ))
+    }
+
     func editEntry(
         _ entry: TimeEntry, surface: EntryEditorFeature.Surface,
         change: EntryEditorFeature.InitialChange?, state: inout State

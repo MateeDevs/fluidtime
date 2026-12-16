@@ -10,19 +10,14 @@ struct ProjectVisibilityList: View {
     var body: some View {
         let projects = store.availableProjects
         let hidden = store.hiddenProjectIDs
+        let allVisible = !projects.contains { hidden.contains($0.id) }
+        let noneVisible = !projects.contains { !hidden.contains($0.id) }
         let matches = projects.filter { search.isEmpty || $0.name.localizedStandardContains(search) }
         VStack(alignment: .leading, spacing: 12) {
             Text(.projectsVisibilityTitle).font(.headline)
             TextField(String(localized: .projectsSearch), text: $search)
                 .textFieldStyle(.roundedBorder)
                 .accessibilityLabel(.projectsSearch)
-            HStack {
-                Button(.projectsSelectAll) { send(.allProjectsVisibilityChanged(isVisible: true)) }
-                    .disabled(!projects.contains { hidden.contains($0.id) })
-                Button(.projectsDeselectAll) { send(.allProjectsVisibilityChanged(isVisible: false)) }
-                    .disabled(!projects.contains { !hidden.contains($0.id) })
-            }
-            .disabled(!store.canChangeAccount)
             List(matches) { project in
                 Toggle(isOn: Binding(
                     get: { !hidden.contains(project.id) },
@@ -32,6 +27,7 @@ struct ProjectVisibilityList: View {
                 }
                 .toggleStyle(.checkbox)
                 .disabled(!store.canChangeAccount)
+                .padding(.vertical, 3)
             }
             .listStyle(.inset)
             .overlay {
@@ -39,13 +35,29 @@ struct ProjectVisibilityList: View {
                     Text(.projectsNoMatches).foregroundStyle(.secondary)
                 }
             }
+            Group {
+                if let reason = store.accountSettingsLockReason {
+                    Text(reason)
+                } else if !projects.isEmpty, allVisible || noneVisible {
+                    Text(allVisible ? .settingsAllVisible : .settingsNoneVisible)
+                }
+            }
+            .font(.callout)
+            .foregroundStyle(.secondary)
             HStack {
+                Group {
+                    Button(.projectsSelectAll) { send(.allProjectsVisibilityChanged(isVisible: true)) }
+                        .disabled(allVisible)
+                    Button(.projectsDeselectAll) { send(.allProjectsVisibilityChanged(isVisible: false)) }
+                        .disabled(noneVisible)
+                }
+                .disabled(!store.canChangeAccount)
                 Spacer()
                 Button(.projectsDone) { dismiss() }.keyboardShortcut(.defaultAction)
             }
         }
         .padding(20)
-        .frame(width: 460, height: 440)
+        .frame(width: 560, height: 440)
         .onExitCommand { dismiss() }
     }
 }

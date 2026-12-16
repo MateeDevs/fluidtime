@@ -22,7 +22,6 @@ struct ProjectColorDot: View {
 
     var body: some View {
         Circle().fill(Color(projectHex: hex)).frame(width: 8, height: 8)
-            .padding(3).background(Color(projectHex: hex).opacity(0.18), in: Circle())
             .accessibilityHidden(true)
     }
 }

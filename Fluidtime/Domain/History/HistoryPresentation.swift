@@ -6,7 +6,12 @@ struct HistoryPresentation: Equatable, Sendable {
 
     struct Section: Identifiable, Equatable, Sendable {
         let id: Date
+        let period: DateInterval
         var rows: [Row]
+
+        func trackedTime(at now: Date) -> TimeInterval {
+            TrackedTime.total(rows.map(\.entry), in: period, now: now)
+        }
     }
 
     struct Row: Identifiable, Equatable, Sendable {
@@ -45,6 +50,8 @@ struct HistoryPresentation: Equatable, Sendable {
             Pin(description: $0.description, projectID: $0.projectId)
         })
         let entries = input.filter.entries(input.entries, calendar: input.calendar, now: now)
+        let period = input.filter.period.interval(calendar: input.calendar, now: now,
+                                                  start: input.filter.start, end: input.filter.end)
         var sections: [Section] = []
         for entry in entries {
             try Task.checkCancellation()
@@ -53,7 +60,7 @@ struct HistoryPresentation: Equatable, Sendable {
                           isPinned: pins.contains(Pin(description: entry.description ?? "",
                                                       projectID: entry.projectId ?? "")))
             if sections.last?.id != day {
-                sections.append(Section(id: day, rows: []))
+                sections.append(Section(id: day, period: period, rows: []))
             }
             sections[sections.count - 1].rows.append(row)
         }

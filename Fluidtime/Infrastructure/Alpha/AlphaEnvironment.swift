@@ -66,7 +66,7 @@
                 matchesCompleted: { connection, membership, entry in
                     try await session.history(connection, membership: membership, since: entry.start).contains(entry)
                 },
-                copyCompleted: { try await session.copyCompleted($0, membership: $1, entry: $2, interval: $3) },
+                createCompleted: { try await session.createCompleted($0, membership: $1, entry: $2, interval: $3) },
                 delete: { try await session.delete($0, entry: $1) },
                 update: { try await session.update($0, update: $1) }
             )
@@ -77,9 +77,11 @@
                 load: { savedPreferences.value },
                 setInstance: { value in savedPreferences.withValue { $0.instance = value } },
                 setMembership: { value in savedPreferences.withValue { $0.membershipId = value } },
+                setTheme: { value in savedPreferences.withValue { $0.theme = value } },
                 setMenuBarUsesProjectColor: { value in
                     savedPreferences.withValue { $0.menuBarUsesProjectColor = value }
                 },
+                setMenuBarShowsClock: { value in savedPreferences.withValue { $0.menuBarShowsClock = value } },
                 setMenuBarShowsSeconds: { value in savedPreferences.withValue { $0.menuBarShowsSeconds = value } },
                 setMenuBarDisplay: { value in savedPreferences.withValue { $0.menuBarDisplay = value } },
                 setWorkspace: { value in savedPreferences.withValue { $0.workspace = value } },

@@ -13,6 +13,19 @@ enum CalendarDayLayout {
         }
     }
 
+    static func visibleDays(in week: DateInterval, calendar: Calendar, weekdaysOnly: Bool) -> [Date] {
+        let days = (0 ..< 7).compactMap { calendar.date(byAdding: .day, value: $0, to: week.start) }
+        return weekdaysOnly ? days.filter { (2 ... 6).contains(calendar.component(.weekday, from: $0)) } : days
+    }
+
+    static func selection(day: DateInterval, from origin: TimeInterval, to endpoint: TimeInterval) -> DateInterval? {
+        let step: TimeInterval = 5 * 60
+        let lower = max(0, (min(origin, endpoint) / step).rounded() * step)
+        let upper = min(day.duration, (max(origin, endpoint) / step).rounded() * step)
+        guard upper > lower else { return nil }
+        return DateInterval(start: day.start.addingTimeInterval(lower), duration: upper - lower)
+    }
+
     static func blocks(entries: [TimeEntry], day: DateInterval, now: Date) -> [Block] {
         var blocks = entries.compactMap { entry -> Block? in
             let start = max(day.start, entry.start)

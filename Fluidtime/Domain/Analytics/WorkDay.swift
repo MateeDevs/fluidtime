@@ -11,7 +11,11 @@ struct WorkDay: Identifiable, Equatable, Sendable {
     var lunchInterval: DateInterval?
     var firstStart: Date?
     var lastEnd: Date?
-    var projects: [String: TimeInterval] = [:]
+    var projectIntervals: [String: [DateInterval]] = [:]
+
+    var projectTotals: [String: TimeInterval] {
+        projectIntervals.mapValues(TimeIntervals.duration).filter { $0.value > 0 }
+    }
 
     var work: TimeInterval {
         TimeIntervals.duration(workIntervals)

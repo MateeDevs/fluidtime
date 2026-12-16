@@ -24,6 +24,7 @@ struct EntryEditorFeature {
         let projects: [Project]
         var hiddenProjectIDs: Set<String> = []
         var surface: Surface = .history
+        var isNew = false
         var focusesDescription = true
         var dismissOnFailure = false
 
@@ -34,6 +35,14 @@ struct EntryEditorFeature {
         var isSaving = false
         var showsProgress = false
         var error: String?
+
+        var newEntry: TimeEntry? {
+            guard isNew else { return nil }
+            return TimeEntry(id: id, start: draft.start, end: draft.end, description: draft.description,
+                             projectId: draft.projectId.isEmpty ? nil : draft.projectId, taskId: nil,
+                             organizationId: membership.organization.id, userId: entry.userId,
+                             billable: billable, tags: [])
+        }
 
         var billable: Bool {
             if let override = draft.billableOverride {
@@ -61,7 +70,7 @@ struct EntryEditorFeature {
         BindingReducer(action: \.view)
         Reduce { state, action in
             switch action {
-            case .view(.binding): return .none
+            case .view(.binding), .view(.deleteConfirmed): return .none
             case let .view(.projectChanged(id)):
                 state.draft.projectId = id
                 state.draft.billableOverride = nil
@@ -72,7 +81,7 @@ struct EntryEditorFeature {
             case .view(.saveTapped):
                 guard !state.isSaving else { return .none }
                 do {
-                    guard state.draft.start <= now,
+                    guard !state.isNew || state.draft.end != nil, state.draft.start <= now,
                           state.draft.end.map({ $0 > state.draft.start && $0 <= now }) ?? true
                     else {
                         throw AppError.message(String(localized: .editorInvalidDates))
@@ -94,6 +103,8 @@ struct EntryEditorFeature {
                     state.isSaving = true
                     state.error = nil
                     let connection = state.connection
+                    let creation = state.newEntry
+                    let membership = state.membership
                     let update = EntryUpdate(
                         entry: state.entry, memberId: state.membership.id, change: .edit(state.draft, project)
                     )
@@ -102,12 +113,19 @@ struct EntryEditorFeature {
                             do {
                                 let active = try await client.activeEntry(connection)
                                 try Task.checkCancellation()
-                                guard update.entry.end == nil ? active?.id == update.entry.id : active?.id != update
-                                    .entry.id
-                                else {
-                                    throw AppError.message(String(localized: .editorTimerChanged))
+                                let entry: TimeEntry
+                                if let creation {
+                                    guard let end = creation.end else {
+                                        throw AppError.message(String(localized: .editorInvalidDates))
+                                    }
+                                    let interval = DateInterval(start: creation.start, end: end)
+                                    entry = try await client.createCompleted(connection, membership, creation, interval)
+                                } else {
+                                    let original = update.entry
+                                    guard original.end == nil ? active?.id == original.id : active?.id != original.id
+                                    else { throw AppError.message(String(localized: .editorTimerChanged)) }
+                                    entry = try await client.update(connection, update)
                                 }
-                                let entry = try await client.update(connection, update)
                                 try Task.checkCancellation()
                                 await send(.saveResponse(.success(entry)))
                             } catch {
@@ -153,6 +171,7 @@ extension EntryEditorFeature.Action {
     enum View: BindableAction, Equatable {
         case binding(BindingAction<EntryEditorFeature.State>)
         case saveTapped
+        case deleteConfirmed
         case cancelTapped
         case projectChanged(String)
         case billableChanged(Bool)

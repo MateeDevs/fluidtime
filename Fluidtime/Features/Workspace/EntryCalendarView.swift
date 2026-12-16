@@ -14,7 +14,8 @@ struct EntryCalendarView: View {
         56 * boundedZoom(zoom * magnification)
     }
 
-    let data: SessionData
+    let app: StoreOf<AppFeature>
+    let lunchWindow: LunchWindow
     let canEdit: Bool
     var editor: StoreOf<EntryEditorFeature>?
     let edit: (TimeEntry) -> Void
@@ -23,9 +24,9 @@ struct EntryCalendarView: View {
         TimelineView(.everyMinute) { context in
             let date = (editor == nil ? nil : anchorDay) ?? displayedDate ?? context.date
             if let week = calendar.dateInterval(of: .weekOfYear, for: date) {
-                let days = (0 ..< 7).compactMap { calendar.date(byAdding: .day, value: $0, to: week.start) }
+                let days = visibleDays(in: week)
                 VStack(spacing: 0) {
-                    navigation(week: week, lastDay: days.last ?? week.start)
+                    navigation(week: week, days: days, today: context.date)
                     dayHeaders(days, today: context.date)
                     Divider()
                     grid(days: days, week: week, now: context.date)
@@ -51,9 +52,23 @@ struct EntryCalendarView: View {
         }
     }
 
-    private func navigation(week: DateInterval, lastDay: Date) -> some View {
-        HStack {
-            Text(week.start ..< lastDay, format: .interval.month(.abbreviated).day().year())
+    private func visibleDays(in week: DateInterval) -> [Date] {
+        let days = CalendarDayLayout.visibleDays(in: week, calendar: calendar,
+                                                 weekdaysOnly: app.preferences.workspace.calendarWeekdaysOnly)
+        // Keep the popover anchored if weekends are hidden while editing a weekend entry.
+        if editor != nil, let anchorDay, !days.contains(anchorDay) {
+            return CalendarDayLayout.visibleDays(in: week, calendar: calendar, weekdaysOnly: false)
+        }
+        return days
+    }
+
+    private func navigation(week: DateInterval, days: [Date], today: Date) -> some View {
+        let first = days.first ?? week.start
+        let last = days.last ?? first
+        let currentYear = [first, last].allSatisfy { calendar.isDate($0, equalTo: today, toGranularity: .year) }
+        let format = Date.IntervalFormatStyle(timeZone: calendar.timeZone).month(.abbreviated).day()
+        return HStack {
+            Text(first ..< last, format: currentYear ? format : format.year())
                 .font(.headline)
             Spacer()
             ControlGroup {
@@ -89,11 +104,15 @@ struct EntryCalendarView: View {
         HStack(spacing: 0) {
             Color.clear.frame(width: 64, height: 0)
             ForEach(days, id: \.self) { date in
+                let isToday = calendar.isDate(date, inSameDayAs: today)
                 VStack(spacing: 2) {
                     Text(date, format: .dateTime.weekday(.abbreviated)).font(.caption)
                     Text(date, format: .dateTime.day()).font(.headline)
+                        .frame(width: 26, height: 26)
+                        .foregroundStyle(isToday ? Color(nsColor: .selectedMenuItemTextColor) : .primary)
+                        .background(isToday ? Color.accentColor : .clear, in: .circle)
                 }
-                .foregroundStyle(calendar.isDate(date, inSameDayAs: today) ? Color.accentColor : .primary)
+                .foregroundStyle(isToday ? Color.accentColor : .secondary)
                 .frame(maxWidth: .infinity)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text(date, format: .dateTime.weekday().month().day()))
@@ -101,38 +120,60 @@ struct EntryCalendarView: View {
         }.padding(.bottom, 6)
     }
 
+    private func hourLabels(_ hours: Int, reference: Date) -> some View {
+        VStack(alignment: .trailing, spacing: 0) {
+            ForEach(0 ..< hours, id: \.self) { hour in
+                Text(reference.addingTimeInterval(Double(hour) * 3600), style: .time)
+                    .font(.caption2).foregroundStyle(.secondary)
+                    .frame(height: hourHeight, alignment: .topTrailing)
+                    .id(hour)
+            }
+        }.frame(width: 64)
+    }
+
     private func grid(days: [Date], week: DateInterval, now: Date) -> some View {
         let intervals = days.compactMap { calendar.dateInterval(of: .day, for: $0) }
         let reference = intervals.first { $0.duration == 86400 }?.start ?? week.start
+        let data = app.data
         let entries = data.entries.filter { $0.start < week.end && ($0.end ?? now) > week.start }
+        let analysis = TimeAnalysis(entries: entries, calendar: calendar, interval: week, now: now,
+                                    lunchWindow: lunchWindow)
         let hours = Int(ceil((intervals.map(\.duration).max() ?? 86400) / 3600))
         return ScrollViewReader { reader in
             ScrollView {
                 HStack(alignment: .top, spacing: 0) {
-                    VStack(alignment: .trailing, spacing: 0) {
-                        ForEach(0 ..< hours, id: \.self) { hour in
-                            Text(reference.addingTimeInterval(Double(hour) * 3600), style: .time)
-                                .font(.caption2).foregroundStyle(.secondary)
-                                .frame(height: hourHeight, alignment: .topTrailing)
-                                .id(hour)
-                        }
-                    }.frame(width: 64)
+                    hourLabels(hours, reference: reference)
                     ForEach(intervals, id: \.start) { day in
-                        CalendarDayColumn(day: day, hourHeight: hourHeight, entries: entries.filter {
-                            $0.start < day.end && ($0.end ?? now) >= day.start
-                        }, projects: data.projects, selection: $selection, canEdit: canEdit,
-                        anchorsEditor: anchorDay == day.start) { entry in
+                        CalendarDayColumn(
+                            app: app, day: day, now: now, hourHeight: hourHeight,
+                            lunch: analysis.days.first { $0.date == day.start }?.lunchInterval,
+                            entries: entries.filter {
+                                $0.start < day.end && ($0.end ?? now) >= day.start
+                            }, projects: data.projects, selection: $selection, canEdit: canEdit,
+                            anchorDay: $anchorDay
+                        ) { entry in
                             anchorDay = day.start
                             edit(entry)
+                        }
+                        .overlay(alignment: .topLeading) {
+                            if day.start <= now, now < day.end {
+                                Rectangle().fill(.red).frame(height: 1)
+                                    .overlay(alignment: .leading) { Circle().fill(.red).frame(width: 6, height: 6) }
+                                    .offset(y: now.timeIntervalSince(day.start) / 3600 * hourHeight)
+                                    .allowsHitTesting(false)
+                                    .accessibilityHidden(true)
+                            }
                         }
                     }
                 }
             }
+            .calendarFinishPopup()
             .simultaneousGesture(MagnifyGesture()
                 .updating($magnification) { value, state, _ in state = value.magnification }
                 .onEnded { zoom = boundedZoom(zoom * $0.magnification) })
             .onAppear {
-                let first = entries.map { calendar.component(.hour, from: max(week.start, $0.start)) }.min()
+                let first = analysis.days.filter { days.contains($0.date) }
+                    .compactMap(\.firstStart).map { calendar.component(.hour, from: $0) }.min()
                 reader.scrollTo(min(first ?? 8, 8), anchor: .top)
             }
         }

@@ -5,34 +5,26 @@ struct AnalyticsCharts: View {
     let projects: [Project]
 
     var body: some View {
-        VStack(spacing: 20) {
-            GroupBox {
-                DailyWorkChart(days: analysis.days, calendar: analysis.calendar)
-                    .frame(height: 210).padding(8)
-            } label: { Text(.analyticsDailyWork) }
+        VStack(alignment: .leading, spacing: 20) {
+            Text(.analyticsDailyWork).font(.headline).accessibilityAddTraits(.isHeader)
+            DailyWorkChart(days: analysis.days, calendar: analysis.calendar, projects: projects)
+                .frame(height: 210)
 
-            GroupBox {
-                let rows = projectRows
-                if rows.isEmpty {
-                    Text(.analyticsNoWork).foregroundStyle(.secondary).padding()
-                } else {
-                    ProjectWorkChart(rows: rows)
-                        .frame(height: CGFloat(max(180, rows.count * 32))).padding(8)
-                }
-            } label: { Text(.analyticsByProject) }
+            Text(.analyticsByProject).font(.headline).accessibilityAddTraits(.isHeader)
+            let rows = projectRows
+            if rows.isEmpty {
+                Text(.analyticsNoWork).foregroundStyle(.secondary)
+            } else {
+                ProjectWorkChart(rows: rows)
+                    .frame(height: CGFloat(max(180, rows.count * 32)))
+            }
         }
     }
 
     private var projectRows: [ProjectWorkChart.Row] {
         let projectsByID = Dictionary(projects.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         return analysis.projectTotals.filter { $0.value > 0 }.sorted { $0.value > $1.value }.map { id, seconds in
-            let project = projectsByID[id]
-            return ProjectWorkChart.Row(
-                id: id,
-                name: project?.name ?? String(localized: id.isEmpty ? .noProject : .unavailableProject),
-                color: Color(projectHex: project?.color),
-                seconds: seconds
-            )
+            ProjectWorkChart.Row(id: id, project: projectsByID[id], seconds: seconds)
         }
     }
 }

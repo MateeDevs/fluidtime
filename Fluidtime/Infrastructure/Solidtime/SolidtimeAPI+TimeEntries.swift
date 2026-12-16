@@ -51,7 +51,7 @@ extension SolidtimeAPI {
         return response.data
     }
 
-    func copyCompleted(membership: Membership, entry: TimeEntry, interval: DateInterval) async throws -> TimeEntry {
+    func createCompleted(membership: Membership, entry: TimeEntry, interval: DateInterval) async throws -> TimeEntry {
         let body: [String: Any] = [
             "member_id": membership.id, "description": entry.description as Any? ?? NSNull(),
             "project_id": entry.projectId as Any? ?? NSNull(), "task_id": entry.taskId as Any? ?? NSNull(),

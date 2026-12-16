@@ -42,10 +42,8 @@ struct ProjectSelectionPopover: View {
             }
         }
         .frame(width: 320, height: 340)
-        .onAppear {
-            highlighted = selected
-            searchIsFocused = true
-        }
+        .defaultFocus($searchIsFocused, true, priority: .userInitiated)
+        .onAppear { highlighted = selected }
         .onExitCommand(perform: dismiss)
     }
 

@@ -7,7 +7,6 @@ struct ReadyTrackerView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            TrackerStatus(isRunning: false)
             descriptionField
             HStack(spacing: 12) {
                 ProjectPicker(projects: store.selectableProjects, selected: $store.projectId,

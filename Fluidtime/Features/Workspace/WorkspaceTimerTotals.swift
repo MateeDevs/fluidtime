@@ -35,7 +35,7 @@ struct WorkspaceTimerTotals: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(.caption).foregroundStyle(.secondary)
             Text(store.lastSynced == nil ? String(localized: .durationUnavailable) : TrackedTime.clock(value))
-                .font(.headline.monospacedDigit())
+                .font(.system(.title3, design: .rounded).weight(.medium).monospacedDigit())
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)

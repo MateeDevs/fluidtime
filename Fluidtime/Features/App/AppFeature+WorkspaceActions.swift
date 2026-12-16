@@ -17,6 +17,7 @@ extension AppFeature {
             var value = value
             value.dailyGoalHours = value.dailyGoalHours.isFinite ? max(0, min(value.dailyGoalHours, 24)) : 0
             value.weeklyGoalHours = value.weeklyGoalHours.isFinite ? max(0, min(value.weeklyGoalHours, 168)) : 0
+            value.monthlyGoalHours = value.monthlyGoalHours.map { $0.isFinite ? min(max(0, $0), 744) : 0 }
             value.idleReminderMinutes = max(0, value.idleReminderMinutes)
             value.longTimerReminderHours = max(0, value.longTimerReminderHours)
             value.lunchWindow = value.lunchWindow.normalized

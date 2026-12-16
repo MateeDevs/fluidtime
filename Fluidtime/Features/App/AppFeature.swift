@@ -19,12 +19,18 @@ struct AppFeature {
         BindingReducer(action: \.view)
         Reduce { state, action in
             switch action {
+            case .view(.binding(\.theme)):
+                preferences.setTheme(state.theme)
+                return .none
             case .view(.binding(\.menuBarDisplay)):
                 let display = state.menuBarDisplay
                 return .run { _ in preferences.setMenuBarDisplay(display) }
             case .view(.binding(\.menuBarUsesProjectColor)):
                 let usesProjectColor = state.menuBarUsesProjectColor
                 return .run { _ in preferences.setMenuBarUsesProjectColor(usesProjectColor) }
+            case .view(.binding(\.menuBarShowsClock)):
+                let showsClock = state.menuBarShowsClock
+                return .run { _ in preferences.setMenuBarShowsClock(showsClock) }
             case .view(.binding(\.menuBarShowsSeconds)):
                 let showsSeconds = state.menuBarShowsSeconds
                 return .run { _ in preferences.setMenuBarShowsSeconds(showsSeconds) }
@@ -37,18 +43,7 @@ struct AppFeature {
             case .view(.settingsOpened):
                 return handleInterface(.menuBarPresentationChanged(false), state: &state)
             case let .restored(id, saved, result):
-                guard state.lifecycle == .restoring(id) else { return .none }
-                state.lifecycle = .running(id)
-                state.preferences = saved
-                state.instanceAddress = saved.instance
-                switch result {
-                case let .success(connection):
-                    state.connection = connection
-                    return refresh(&state, full: true)
-                case let .failure(error):
-                    state.error = error.message
-                    return .none
-                }
+                return finishRestoration(id, saved: saved, result: result, state: &state)
             case .view(.refreshTapped):
                 return refresh(&state, full: true)
             case let .refreshRequested(full):
@@ -182,6 +177,14 @@ struct AppFeature {
                 return copyHistoryEntry(split.entry, split: split.point, state: &state)
             case let .historyCopyFinished(id, entries, failure):
                 return finishHistoryCopy(id: id, entries: entries, failure: failure, state: &state)
+            case let .view(.calendarRangeSelected(interval)):
+                let cancel = interruptEntryRefresh(&state)
+                prepareCalendarEntry(interval, state: &state)
+                return cancel
+            case .destination(.presented(.editor(.view(.deleteConfirmed)))):
+                guard let editor = state.destination?.editor, editor.surface == .calendar,
+                      !editor.isNew, !state.isBusy else { return .none }
+                return deleteEntry(editor.entry, state: &state)
             case let .view(.editTapped(entry, surface, change)):
                 let cancel = [.history, .calendar].contains(surface) ? interruptEntryRefresh(&state) : .none
                 return .merge(cancel, editEntry(entry, surface: surface, change: change, state: &state))
@@ -191,12 +194,18 @@ struct AppFeature {
                 state.error = failure.message
                 return .none
             case let .destination(.presented(.editor(.delegate(.saved(entry))))):
-                applyEditedEntry(entry, to: &state)
+                if state.destination?.editor?.isNew == true {
+                    state.data.apply(entry, at: now)
+                    state.data.lastFullSync = nil
+                } else {
+                    applyEditedEntry(entry, to: &state)
+                }
                 state.destination = nil
                 return .none
             case let .destination(.presented(.historyEditors(.editors(.element(id, action))))):
                 return handleHistoryEditor(id, action: action, state: &state)
             case let .destination(.presented(.deleteEntry(.confirm(entry)))):
+                guard state.destination?.deleteEntry != nil else { return .none }
                 return deleteEntry(entry, state: &state)
             case let .deleteResponse(id, entryID, result):
                 return handleEntryDeletion(id: id, entryID: entryID, result: result, state: &state)
@@ -222,7 +231,7 @@ struct AppFeature {
                 guard let connection = try? Connection(instance: address, token: "open") else { return .none }
                 return .run { _ in await system.openURL(connection.instance) }
             case .view(.quitTapped):
-                return .concatenate(shutdown(&state), .run { [system] _ in await system.quit() })
+                return .run { [system] _ in await system.quit() }
             }
         }
         .ifLet(\.$destination, action: \.destination)

@@ -91,6 +91,15 @@ private struct CalendarClickTarget: NSViewRepresentable {
         var select: (() -> Void)?
         var open: (() -> Void)?
 
+        /// Leave secondary clicks to the enclosing SwiftUI context menu.
+        override func hitTest(_ point: NSPoint) -> NSView? {
+            if let event = NSApp.currentEvent {
+                if event.type == .rightMouseDown { return nil }
+                if event.type == .leftMouseDown, event.modifierFlags.contains(.control) { return nil }
+            }
+            return super.hitTest(point)
+        }
+
         override func acceptsFirstMouse(for _: NSEvent?) -> Bool {
             true
         }

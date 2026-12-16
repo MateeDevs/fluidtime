@@ -625,6 +625,30 @@
         }
       }
     },
+    "menuBar.showClock": {
+      "extractionState": "manual",
+      "comment": "Show the clock symbol and active dot alongside a menu bar duration.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show clock icon"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazovat ikonu hodin"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobraziť ikonu hodín"
+          }
+        }
+      }
+    },
     "menuBar.projectColor": {
       "comment": "Menu bar setting. When enabled, the active timer dot uses its project color. The standard dot is used when the color is unavailable.",
       "extractionState": "manual",
@@ -776,19 +800,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enable earnings"
+            "value": "Show estimated earnings in Overview"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zapnout výdělky"
+            "value": "Zobrazovat odhad výdělku v přehledu"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zapnúť zárobky"
+            "value": "Zobrazovať odhad zárobku v prehľade"
           }
         }
       }
@@ -800,19 +824,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show a private earnings estimate in Overview. Touch ID is required to view earnings or edit your hourly rate."
+            "value": "Invoices also use your saved rate. Touch ID protects your rate and earnings."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zobrazí soukromý odhad výdělku v přehledu. Pro zobrazení výdělku nebo úpravu hodinové sazby je potřeba Touch ID."
+            "value": "Uložená sazba se použije i pro faktury. Sazbu a výdělek chrání Touch ID."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zobrazí súkromný odhad zárobku v prehľade. Na zobrazenie zárobku alebo úpravu hodinovej sadzby je potrebné Touch ID."
+            "value": "Uložená sadzba sa použije aj na faktúrach. Sadzbu a zárobok chráni Touch ID."
           }
         }
       }
@@ -890,25 +914,25 @@
       }
     },
     "projects.visibilityHelp": {
-      "comment": "Explains local project picker preferences; this never archives projects or filters history.",
+      "comment": "Explains what stays visible when projects are hidden in the entry picker.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose which projects appear when you start or edit a time entry"
+            "value": "Hidden projects still appear in reports and past entries."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vyberte projekty, které se zobrazí při zahájení nebo úpravě časového záznamu"
+            "value": "Skryté projekty se dál zobrazují v přehledech a dřívějších záznamech."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vyberte projekty, ktoré sa zobrazia pri začatí alebo úprave časového záznamu"
+            "value": "Skryté projekty sa naďalej zobrazujú v prehľadoch a starších záznamoch."
           }
         }
       }
@@ -1125,49 +1149,50 @@
         }
       }
     },
-    "Connect your Solidtime account to track time from the menu bar": {
+    "account.setupHelp": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Connect your Solidtime account to track time from the menu bar"
+            "value": "Enter your Solidtime address and API key in Account settings."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Připojte účet Solidtime a sledujte čas z řádku nabídek"
+            "value": "V nastavení účtu zadejte adresu Solidtime a klíč API."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pripojte účet Solidtime a sledujte čas z lišty"
+            "value": "V nastaveniach účtu zadajte adresu Solidtime a kľúč API."
           }
         }
-      }
+      },
+      "comment": "Setup instructions in the main window and menu before connecting."
     },
     "Connect your account in the Account tab to choose an organization": {
       "extractionState": "manual",
-      "comment": "Empty state in Tracking settings when disconnected.",
+      "comment": "Opens Account settings to connect before selecting an organization.",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Connect your account in the Account tab to choose an organization"
+            "value": "Connect to Solidtime…"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nejprve připojte účet na panelu Účet a pak vyberte organizaci"
+            "value": "Připojit k Solidtime…"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Najprv pripojte účet na paneli Účet a potom vyberte organizáciu"
+            "value": "Pripojiť k Solidtime…"
           }
         }
       }
@@ -1194,7 +1219,7 @@
           }
         }
       },
-      "comment": "Connection status in Account settings. The placeholder is the user's display name; preserve user-provided text verbatim."
+      "comment": "VoiceOver description of the connected account in the Settings sidebar. The placeholder is the account name."
     },
     "Couldn't load all time entries. Refresh to try again.": {
       "extractionState": "manual",
@@ -1339,30 +1364,6 @@
         }
       },
       "comment": "The replacement API key could not be saved locally. Connecting again retries credential storage."
-    },
-    "Create an API key in your Solidtime account settings. Your key is stored securely in Keychain.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Create an API key in your Solidtime account settings. Fluidtime stores it in Keychain on this Mac."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vytvořte klíč API v nastavení účtu Solidtime. Fluidtime ho uloží do Klíčenky na tomto Macu."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vytvorte kľúč API v nastaveniach účtu Solidtime. Fluidtime ho uloží do Kľúčenky na tomto Macu."
-          }
-        }
-      },
-      "comment": "Account settings help. API means application programming interface. Solidtime is the service name. Keychain is the macOS credential store; use the platform's localized term for it."
     },
     "Description": {
       "extractionState": "manual",
@@ -1622,29 +1623,6 @@
         }
       }
     },
-    "Fluidtime keeps running when you close this window": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fluidtime keeps running when you close this window"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fluidtime zůstane spuštěný i po zavření tohoto okna"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fluidtime zostane spustený aj po zatvorení tohto okna"
-          }
-        }
-      }
-    },
     "Fluidtime, no timer running": {
       "extractionState": "manual",
       "localizations": {
@@ -1842,19 +1820,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keyboard shortcut"
+            "value": "Global shortcuts"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klávesové zkratky"
+            "value": "Globální zkratky"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klávesové skratky"
+            "value": "Globálne skratky"
           }
         }
       }
@@ -1973,30 +1951,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zobraziť alebo skryť menu"
-          }
-        }
-      }
-    },
-    "Show or hide the menu even when another app is active": {
-      "extractionState": "manual",
-      "comment": "Help for the global shortcut. The menu is Fluidtime's menu bar panel; the shortcut can be used while another app has focus.",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show or hide the menu even when another app is active"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zobrazí nebo skryje nabídku, i když je aktivní jiná aplikace"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zobrazí alebo skryje menu, aj keď je aktívna iná apka"
           }
         }
       }
@@ -2668,19 +2622,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Totals include your running timer in the selected organization"
+            "value": "Includes the running timer for this organization."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Součty zahrnují běžící časovač ve vybrané organizaci"
+            "value": "Zahrnuje i běžící časovač v této organizaci."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Súčty zahŕňajú bežiaci časovač vo vybranej organizácii"
+            "value": "Zahŕňa aj spustený časovač v tejto organizácii."
           }
         }
       }
@@ -2728,29 +2682,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Časové pásmo a začiatok týždňa môžete zmeniť v nastaveniach účtu Solidtime"
-          }
-        }
-      }
-    },
-    "Track time from your menu bar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Track time from your menu bar"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sledujte čas z řádku nabídek"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sledujte čas z lišty"
           }
         }
       }
@@ -3256,30 +3187,6 @@
         }
       }
     },
-    "Startup": {
-      "extractionState": "manual",
-      "comment": "Section in General settings for launching the app at login.",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Startup"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spouštění"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spúšťanie"
-          }
-        }
-      }
-    },
     "Launch at login": {
       "extractionState": "manual",
       "comment": "Toggle controlling whether macOS opens Fluidtime when the user logs in.",
@@ -3300,30 +3207,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spúšťať pri prihlásení"
-          }
-        }
-      }
-    },
-    "Open Fluidtime automatically when you log in to your Mac": {
-      "extractionState": "manual",
-      "comment": "Explains the launch at login toggle.",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Fluidtime automatically when you log in to your Mac"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automaticky otevřít Fluidtime po přihlášení k Macu"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automaticky otvoriť Fluidtime po prihlásení do Macu"
           }
         }
       }
@@ -3383,19 +3266,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Launch at login isn't available"
+            "value": "macOS couldn’t determine whether Fluidtime can launch at login."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spouštění při přihlášení není k dispozici"
+            "value": "macOS nedokázal zjistit, zda se Fluidtime může spouštět při přihlášení."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spúšťanie pri prihlásení nie je k dispozícii"
+            "value": "macOS nedokázal zistiť, či sa Fluidtime môže spúšťať pri prihlásení."
           }
         }
       }
@@ -3492,30 +3375,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Časovač"
-          }
-        }
-      }
-    },
-    "workspace.timerReady": {
-      "extractionState": "manual",
-      "comment": "Sidebar timer status when no timer is running.",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ready to start"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Připraveno ke spuštění"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pripravené na spustenie"
           }
         }
       }
@@ -3640,9 +3499,33 @@
         }
       }
     },
+    "settings.app": {
+      "extractionState": "manual",
+      "comment": "Settings sidebar heading for General, Menu bar and Shortcuts.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikace"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikácia"
+          }
+        }
+      }
+    },
     "settings.workspace": {
       "extractionState": "manual",
-      "comment": "Settings tab for presentation, work goals, and optional timer reminders.",
+      "comment": "Workspace heading in the main and settings sidebars.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -4074,24 +3957,24 @@
     },
     "analytics.averageOver": {
       "extractionState": "manual",
-      "comment": "Picker defining which days count toward daily work and estimated lunch averages.",
+      "comment": "Picker for the days included in daily averages.",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Days included in daily averages"
+            "value": "Daily averages include"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dny zahrnuté do denních průměrů"
+            "value": "Denní průměry zahrnují"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dni zahrnuté do denných priemerov"
+            "value": "Denné priemery zahŕňajú"
           }
         }
       }
@@ -4103,19 +3986,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Average per day"
+            "value": "Per day"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Denní průměr"
+            "value": "Za den"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Denný priemer"
+            "value": "Za deň"
           }
         }
       }
@@ -4127,19 +4010,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Average per week"
+            "value": "Per week"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Týdenní průměr"
+            "value": "Za týden"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Týždenný priemer"
+            "value": "Za týždeň"
           }
         }
       }
@@ -4151,19 +4034,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Average per month"
+            "value": "Per month"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Měsíční průměr"
+            "value": "Za měsíc"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mesačný priemer"
+            "value": "Za mesiac"
           }
         }
       }
@@ -4188,6 +4071,78 @@
           "stringUnit": {
             "state": "translated",
             "value": "Priemery"
+          }
+        }
+      }
+    },
+    "analytics.averageStart": {
+      "extractionState": "manual",
+      "comment": "Average local time of the first start on each eligible workday.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average start"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Průměrný začátek"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priemerný začiatok"
+          }
+        }
+      }
+    },
+    "analytics.averageEnd": {
+      "extractionState": "manual",
+      "comment": "Average local time of the last end on each eligible workday.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average end"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Průměrný konec"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priemerný koniec"
+          }
+        }
+      }
+    },
+    "analytics.averageTimesHelp": {
+      "extractionState": "manual",
+      "comment": "Each selected day with work contributes one pair of local clock times, including today so far.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start and end times use days with work in your Solidtime time zone. A running timer counts up to now."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Časy začátku a konce vycházejí ze dnů s prací v časovém pásmu Solidtime. Běžící časovač se počítá do teď."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Časy začiatku a konca vychádzajú z dní s prácou v časovom pásme Solidtime. Spustený časovač sa počíta do aktuálneho času."
           }
         }
       }
@@ -4247,19 +4202,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change from previous period"
+            "value": "Change"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Změna oproti předchozímu období"
+            "value": "Změna"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zmena oproti predchádzajúcemu obdobiu"
+            "value": "Zmena"
           }
         }
       }
@@ -4576,6 +4531,30 @@
         }
       }
     },
+    "timer.suggestions": {
+      "extractionState": "manual",
+      "comment": "Heading for timer description autocomplete results from completed entries.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestions"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Návrhy"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Návrhy"
+          }
+        }
+      }
+    },
     "goals.title": {
       "extractionState": "manual",
       "comment": "Optional daily and weekly tracked work targets.",
@@ -4720,6 +4699,198 @@
         }
       }
     },
+    "goals.monthly": {
+      "extractionState": "manual",
+      "comment": "Monthly work target in Workspace settings or Overview. Weekdays exclude weekends.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly target"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Měsíční cíl"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesačný cieľ"
+          }
+        }
+      }
+    },
+    "goals.monthlyHours": {
+      "extractionState": "manual",
+      "comment": "Monthly work target in Workspace settings or Overview. Weekdays exclude weekends.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly target in hours"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Měsíční cíl v hodinách"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesačný cieľ v hodinách"
+          }
+        }
+      }
+    },
+    "goals.automatic": {
+      "extractionState": "manual",
+      "comment": "Monthly work target in Workspace settings or Overview. Weekdays exclude weekends.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automaticky"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automaticky"
+          }
+        }
+      }
+    },
+    "goals.weekdaysLeft": {
+      "extractionState": "manual",
+      "comment": "Count of weekdays left in the current month, including today on weekdays.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdays left"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zbývající pracovní dny"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zostávajúce pracovné dni"
+          }
+        }
+      }
+    },
+    "goals.perWeekday": {
+      "extractionState": "manual",
+      "comment": "Monthly work target in Workspace settings or Overview. Weekdays exclude weekends.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needed per remaining weekday"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na každý zbývající pracovní den"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na každý zostávajúci pracovný deň"
+          }
+        }
+      }
+    },
+    "goals.paceHelp": {
+      "extractionState": "manual",
+      "comment": "Monthly work target in Workspace settings or Overview. Weekdays exclude weekends.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time left to reach this month’s target divided by the remaining weekdays, including today if it’s a weekday. Weekend work counts toward the target. Rounded up to the next minute."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zbývající čas do měsíčního cíle dělený počtem zbývajících pracovních dnů včetně dneška, pokud je pracovní den. Započítává se i práce o víkendu. Zaokrouhleno nahoru na minuty."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zostávajúci čas do mesačného cieľa vydelený počtom zostávajúcich pracovných dní vrátane dneška, ak je pracovný deň. Započítava sa aj práca cez víkend. Zaokrúhlené nahor na minúty."
+          }
+        }
+      }
+    },
+    "goals.monthlyReached": {
+      "extractionState": "manual",
+      "comment": "Monthly work target in Workspace settings or Overview. Weekdays exclude weekends.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly target reached"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Měsíční cíl splněn"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesačný cieľ splnený"
+          }
+        }
+      }
+    },
+    "goals.noWeekdays": {
+      "extractionState": "manual",
+      "comment": "Monthly work target in Workspace settings or Overview. Weekdays exclude weekends.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No weekdays left this month"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento měsíc už nezbývá žádný pracovní den"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento mesiac už nezostáva žiadny pracovný deň"
+          }
+        }
+      }
+    },
     "goals.help": {
       "extractionState": "manual",
       "comment": "Targets count tracked work only. Gaps including inferred lunch never count.",
@@ -4727,43 +4898,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Targets count work time only. Set a target to 0 to turn it off."
+            "value": "Targets count work time only. Set a target to 0 to turn it off. A blank monthly target uses 4 weekly targets, or 20 daily targets if the weekly target is off."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cíle zahrnují jen odpracovaný čas. Nastavením na 0 cíl vypnete."
+            "value": "Cíle zahrnují jen odpracovaný čas. Nastavením na 0 cíl vypnete. Prázdný měsíční cíl odpovídá čtyřnásobku týdenního cíle. Pokud je týdenní cíl vypnutý, použije se dvacetinásobek denního cíle."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ciele zahŕňajú iba odpracovaný čas. Nastavením na 0 cieľ vypnete."
-          }
-        }
-      }
-    },
-    "goals.disabled": {
-      "extractionState": "manual",
-      "comment": "Empty state when both targets are disabled.",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Set work targets in Workspace settings"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pracovní cíle nastavíte v nastavení pracovního prostředí"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pracovné ciele nastavíte v nastaveniach pracovného prostredia"
+            "value": "Ciele zahŕňajú iba odpracovaný čas. Nastavením na 0 cieľ vypnete. Prázdny mesačný cieľ zodpovedá štvornásobku týždenného cieľa. Ak je týždenný cieľ vypnutý, použije sa dvadsaťnásobok denného cieľa."
           }
         }
       }
@@ -4864,9 +5011,129 @@
         }
       }
     },
+    "history.resetFilters": {
+      "extractionState": "manual",
+      "comment": "Resets search, dates, project and billability to their initial values.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset filters"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obnovit filtry"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obnoviť filtre"
+          }
+        }
+      }
+    },
+    "history.groupHelp": {
+      "extractionState": "manual",
+      "comment": "Subtotal for the listed entries grouped by start date, including only work inside the selected period.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Work in this period from entries that started on this date. Overlapping time counts once."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Práce ve vybraném období ze záznamů, které začaly tento den. Překryvy se počítají jen jednou."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Práca vo vybranom období zo záznamov, ktoré začali v tento deň. Prekryvy sa počítajú len raz."
+          }
+        }
+      }
+    },
+    "editor.timeHelp": {
+      "extractionState": "manual",
+      "comment": "Time field formats and keyboard controls. Examples use the 24-hour clock.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type 9:30 or 930. Use ↑ or ↓ for one minute, or hold Shift for five."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadejte 9:30 nebo 930. Šipkami ↑ a ↓ měníte čas o minutu, se Shiftem o pět."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadajte 9:30 alebo 930. Šípkami ↑ a ↓ meníte čas o minútu, so Shiftom o päť."
+          }
+        }
+      }
+    },
+    "editor.timeInvalid": {
+      "extractionState": "manual",
+      "comment": "A typed time is invalid or outside the allowed range.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a valid time within the allowed range."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadejte platný čas v povoleném rozsahu."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadajte platný čas v povolenom rozsahu."
+          }
+        }
+      }
+    },
+    "history.clearSearch": {
+      "extractionState": "manual",
+      "comment": "Clears the search field in Settings or Time entries.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear search"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vymazat hledání"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vymazať vyhľadávanie"
+          }
+        }
+      }
+    },
     "history.filters": {
       "extractionState": "manual",
-      "comment": "Toolbar button for project and billability filters.",
+      "comment": "Accessibility group for project and billability filters.",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -5226,24 +5493,24 @@
     },
     "reminder.help": {
       "extractionState": "manual",
-      "comment": "Clarifies opt-in reminders and absence of automatic time edits.",
+      "comment": "Reminders never edit entries or stop timers.",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set a reminder to 0 to turn it off. Reminders ask you to review your timer and never change entries automatically."
+            "value": "Reminders never stop the timer or change your entries."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nastavením na 0 připomínku vypnete. Připomínky vás vyzvou ke kontrole časovače a nikdy automaticky nemění záznamy."
+            "value": "Připomínky nezastaví časovač ani nezmění záznamy."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nastavením na 0 pripomienku vypnete. Pripomienky vás vyzvú na kontrolu časovača a nikdy automaticky nemenia záznamy."
+            "value": "Pripomienky nezastavia časovač ani nezmenia záznamy."
           }
         }
       }
@@ -5303,19 +5570,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your timer has reached the reminder time set in Workspace settings. Review your timer in Fluidtime."
+            "value": "Your timer has reached the reminder time you set. Check the timer in Fluidtime."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Časovač dosáhl doby pro připomenutí nastavené v pracovním prostředí. Zkontrolujte ho ve Fluidtime."
+            "value": "Časovač dosáhl nastavené doby pro připomenutí. Zkontrolujte ho ve Fluidtime."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Časovač dosiahol čas na pripomenutie nastavený v pracovnom prostredí. Skontrolujte ho vo Fluidtime."
+            "value": "Časovač dosiahol nastavený čas na pripomenutie. Skontrolujte ho vo Fluidtime."
           }
         }
       }
@@ -5495,43 +5762,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start a timer using your latest completed entry, or stop the running timer"
+            "value": "Starts with your last completed entry."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spustí časovač podle posledního dokončeného záznamu nebo zastaví běžící časovač"
+            "value": "Spustí časovač podle posledního dokončeného záznamu."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spustí časovač podľa posledného dokončeného záznamu alebo zastaví bežiaci časovač"
-          }
-        }
-      }
-    },
-    "earnings.hidden": {
-      "extractionState": "manual",
-      "comment": "Privacy state; the hourly rate and earnings are absent from visible and accessibility content.",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Earnings are hidden"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Výdělky jsou skryté"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zárobky sú skryté"
+            "value": "Spustí časovač podľa posledného dokončeného záznamu."
           }
         }
       }
@@ -5543,43 +5786,43 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use Touch ID to view an earnings preview based on the hourly rate saved in Earnings settings"
+            "value": "Use Touch ID to see an estimate based on your saved hourly rate."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pomocí Touch ID zobrazíte odhad výdělku podle hodinové sazby uložené v nastavení výdělků"
+            "value": "Pomocí Touch ID zobrazíte odhad podle uložené hodinové sazby."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pomocou Touch ID zobrazíte odhad zárobku podľa hodinovej sadzby uloženej v nastaveniach zárobkov"
+            "value": "Pomocou Touch ID zobrazíte odhad podľa uloženej hodinovej sadzby."
           }
         }
       }
     },
     "earnings.reveal": {
       "extractionState": "manual",
-      "comment": "Accessible label and help for the Touch ID button that reveals the private field or preview after biometric verification.",
+      "comment": "Button in Earnings settings for viewing and editing the hourly rate.",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show rate or earnings with Touch ID"
+            "value": "Show hourly rate with Touch ID"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zobrazit sazbu nebo výdělky přes Touch ID"
+            "value": "Zobrazit hodinovou sazbu pomocí Touch ID"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zobraziť sadzbu alebo zárobky cez Touch ID"
+            "value": "Zobraziť hodinovú sadzbu pomocou Touch ID"
           }
         }
       }
@@ -6160,26 +6403,122 @@
         }
       }
     },
-    "editor.collapse": {
+    "history.discardTitle": {
       "extractionState": "manual",
-      "comment": "Accessibility label for collapsing an expanded entry and discarding unsaved changes.",
+      "comment": "Confirmation before leaving edited time entries for another action.",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cancel edit and collapse"
+            "value": "Discard unsaved edits?"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zrušit úpravy a sbalit"
+            "value": "Zahodit neuložené změny?"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zrušiť úpravy a zbaliť"
+            "value": "Zahodiť neuložené zmeny?"
+          }
+        }
+      }
+    },
+    "history.discardMessage": {
+      "extractionState": "manual",
+      "comment": "Confirmation before leaving edited time entries for another action.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All open entries will revert to their saved values."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Všechny otevřené záznamy se vrátí k uloženým hodnotám."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Všetky otvorené záznamy sa vrátia k uloženým hodnotám."
+          }
+        }
+      }
+    },
+    "history.discardContinue": {
+      "extractionState": "manual",
+      "comment": "Confirmation before leaving edited time entries for another action.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard and continue"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zahodit a pokračovat"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zahodiť a pokračovať"
+          }
+        }
+      }
+    },
+    "history.switchTimer": {
+      "extractionState": "manual",
+      "comment": "Context menu action that stops the active timer and starts a new timer based on the clicked entry.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop current timer and start this one"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastavit aktuální časovač a spustit tento"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastaviť aktuálny časovač a spustiť tento"
+          }
+        }
+      }
+    },
+    "editor.durationPreview": {
+      "extractionState": "manual",
+      "comment": "The elapsed clock reflects the unsaved start time. Account totals still use the saved time.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duration preview"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Náhled délky"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Náhľad trvania"
           }
         }
       }
@@ -6252,6 +6591,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Označenie na fakturáciu sa týka účtovania klientovi a neurčuje vašu odmenu"
+          }
+        }
+      }
+    },
+    "editor.newEntry": {
+      "extractionState": "manual",
+      "comment": "Calendar editor for a new, unsaved time entry.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New time entry"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nový časový záznam"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nový časový záznam"
+          }
+        }
+      }
+    },
+    "editor.save": {
+      "extractionState": "manual",
+      "comment": "Calendar editor for a new, unsaved time entry.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložit"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložiť"
           }
         }
       }
@@ -6400,30 +6787,6 @@
         }
       }
     },
-    "updates.help": {
-      "extractionState": "manual",
-      "comment": "Describes the source and signature verification without implying a current update exists.",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Updates come from Fluidtime’s GitHub Releases page and are verified before installation"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktualizace pocházejí ze stránky vydání Fluidtime na GitHubu a před instalací se ověřují"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktualizácie pochádzajú zo stránky vydaní Fluidtime na GitHube a pred inštaláciou sa overujú"
-          }
-        }
-      }
-    },
     "updates.unavailable": {
       "extractionState": "manual",
       "comment": "Displayed while in-app updates are intentionally disabled. The settings controls are hidden.",
@@ -6431,19 +6794,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "In-app updates aren't available yet. Download and install new versions from GitHub."
+            "value": "In-app updates are unavailable. Download updates from GitHub."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aktualizace v aplikaci zatím nejsou k dispozici. Nové verze si stáhněte a nainstalujte z GitHubu."
+            "value": "Aktualizace v aplikaci nejsou dostupné. Stáhněte si je z GitHubu."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aktualizácie v apke zatiaľ nie sú k dispozícii. Nové verzie si stiahnite a nainštalujte z GitHubu."
+            "value": "Aktualizácie v apke nie sú dostupné. Stiahnite si ich z GitHubu."
           }
         }
       }
@@ -6671,19 +7034,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Average daily lunch"
+            "value": "Daily lunch"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Průměrná denní doba oběda"
+            "value": "Oběd za den"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Priemerný denný čas obeda"
+            "value": "Obed za deň"
           }
         }
       }
@@ -6695,19 +7058,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lunch is estimated from the longest gap between entries each day. The gap's midpoint must fall within your lunch window, and work must resume afterward. Change the window in Workspace settings."
+            "value": "Lunch is estimated from the longest gap between entries each day. The gap's midpoint must fall within your lunch window, and work must resume afterward. Change the lunch window in Settings → Work schedule."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oběd se odhaduje z nejdelší mezery mezi záznamy v daném dni. Střed mezery musí spadat do nastavené doby oběda a práce poté musí pokračovat. Dobu oběda změníte v nastavení pracovního prostředí."
+            "value": "Oběd se odhaduje z nejdelší mezery mezi záznamy v daném dni. Střed mezery musí spadat do nastavené doby oběda a práce poté musí pokračovat. Dobu oběda změníte v Nastavení → Pracovní doba."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Obed sa odhaduje z najdlhšej medzery medzi záznamami v danom dni. Stred medzery musí spadať do nastaveného času obeda a práca potom musí pokračovať. Čas obeda zmeníte v nastaveniach pracovného prostredia."
+            "value": "Obed sa odhaduje z najdlhšej medzery medzi záznamami v danom dni. Stred medzery musí spadať do nastaveného času obeda a práca potom musí pokračovať. Čas obeda zmeníte v Nastaveniach → Pracovný čas."
           }
         }
       }
@@ -6791,19 +7154,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The lunch estimate uses your Solidtime time zone and the full length of the longest gap whose midpoint falls within these hours. Changing this window doesn't change your work totals or earnings preview."
+            "value": "The longest gap with a midpoint in this window counts as lunch. Times use your Solidtime time zone. Lunch never reduces work totals or earnings."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odhad oběda používá časové pásmo ze Solidtime a celou délku nejdelší mezery, jejíž střed spadá do těchto hodin. Změna tohoto rozmezí neovlivní odpracovaný čas ani odhad výdělku."
+            "value": "Za oběd se považuje nejdelší přestávka se středem v tomto rozmezí. Platí časové pásmo ze Solidtime. Oběd nesnižuje odpracovaný čas ani výdělek."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odhad obeda používa časové pásmo zo Solidtime a celú dĺžku najdlhšej medzery, ktorej stred spadá do týchto hodín. Zmena tohto rozmedzia neovplyvní odpracovaný čas ani odhad zárobku."
+            "value": "Za obed sa považuje najdlhšia prestávka so stredom v tomto rozmedzí. Platí časové pásmo zo Solidtime. Obed neznižuje odpracovaný čas ani zárobok."
           }
         }
       }
@@ -6839,19 +7202,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use Touch ID to view or change your hourly rate. Your rate stays in Keychain on this Mac."
+            "value": "Your hourly rate stays in Keychain on this Mac."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pomocí Touch ID můžete zobrazit nebo změnit hodinovou sazbu. Sazba zůstává v Klíčence na tomto Macu."
+            "value": "Hodinová sazba zůstává v Klíčence na tomto Macu."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pomocou Touch ID môžete zobraziť alebo zmeniť hodinovú sadzbu. Sadzba zostáva v Kľúčenke na tomto Macu."
+            "value": "Hodinová sadzba zostáva v Kľúčenke na tomto Macu."
           }
         }
       }
@@ -6863,19 +7226,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This rate applies to every period in the preview. Save your changes to keep them. Hiding the rate discards unsaved changes."
+            "value": "This rate applies to all periods. Hiding it discards unsaved changes."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tato sazba platí pro všechna období v náhledu. Změny zachováte uložením. Skrytím sazby zahodíte neuložené změny."
+            "value": "Sazba platí pro všechna období. Skrytím zahodíte neuložené změny."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Táto sadzba platí pre všetky obdobia v náhľade. Zmeny zachováte uložením. Skrytím sadzby zahodíte neuložené zmeny."
+            "value": "Sadzba platí pre všetky obdobia. Skrytím zahodíte neuložené zmeny."
           }
         }
       }
@@ -7703,19 +8066,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use Touch ID to view your invoice hours and saved additions."
+            "value": "Unlock to view your hours and saved additions."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hodiny k fakturaci a uložené položky zobrazíte pomocí Touch ID."
+            "value": "Odemknutím zobrazíte hodiny a uložené položky."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hodiny na fakturáciu a uložené položky zobrazíte pomocou Touch ID."
+            "value": "Odomknutím zobrazíte hodiny a uložené položky."
           }
         }
       }
@@ -8724,6 +9087,558 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fluidtime nemohol zmeniť časovač. %@"
+          }
+        }
+      }
+    },
+    "theme.appearance": {
+      "extractionState": "manual",
+      "comment": "General settings appearance selector. Auto follows the macOS appearance.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vzhled"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vzhľad"
+          }
+        }
+      }
+    },
+    "theme.auto": {
+      "extractionState": "manual",
+      "comment": "General settings appearance selector. Auto follows the macOS appearance.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automaticky"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automaticky"
+          }
+        }
+      }
+    },
+    "theme.light": {
+      "extractionState": "manual",
+      "comment": "General settings appearance selector. Auto follows the macOS appearance.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Světlý"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svetlý"
+          }
+        }
+      }
+    },
+    "theme.dark": {
+      "extractionState": "manual",
+      "comment": "General settings appearance selector. Auto follows the macOS appearance.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tmavý"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tmavý"
+          }
+        }
+      }
+    },
+    "calendar.daysPerWeek": {
+      "extractionState": "manual",
+      "comment": "Calendar setting for showing five weekdays or all seven days.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days per week"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Počet dní v týdnu"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Počet dní v týždni"
+          }
+        }
+      }
+    },
+    "settings.schedule": {
+      "extractionState": "manual",
+      "comment": "Settings page for targets, calendar and lunch.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Work schedule"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pracovní doba"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pracovný čas"
+          }
+        }
+      }
+    },
+    "settings.shortcuts": {
+      "extractionState": "manual",
+      "comment": "Settings page for global keyboard shortcuts.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shortcuts"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkratky"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skratky"
+          }
+        }
+      }
+    },
+    "settings.reminders": {
+      "extractionState": "manual",
+      "comment": "Settings page for timer alerts and confirmations.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminders"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Připomínky"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pripomienky"
+          }
+        }
+      }
+    },
+    "settings.noMatches": {
+      "extractionState": "manual",
+      "comment": "Shown below the settings search field when no setting matches.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching settings"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Žádná odpovídající nastavení"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Žiadne zodpovedajúce nastavenia"
+          }
+        }
+      }
+    },
+    "settings.disconnected": {
+      "extractionState": "manual",
+      "comment": "Account status in the settings sidebar.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not connected"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepřipojeno"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepripojené"
+          }
+        }
+      }
+    },
+    "reminder.off": {
+      "extractionState": "manual",
+      "comment": "A reminder is disabled when its interval is zero.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vypnuto"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vypnuté"
+          }
+        }
+      }
+    },
+    "settings.requireChecks": {
+      "extractionState": "manual",
+      "comment": "Why automatic installation is disabled.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on automatic update checks first."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nejdřív zapněte automatické hledání aktualizací."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najprv zapnite automatické vyhľadávanie aktualizácií."
+          }
+        }
+      }
+    },
+    "settings.updaterBusy": {
+      "extractionState": "manual",
+      "comment": "The updater cannot accept a manual check yet.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The updater isn’t ready. Try again shortly."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualizace ještě nelze vyhledat. Zkuste to za chvíli."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualizácie ešte nemožno vyhľadať. Skúste to o chvíľu."
+          }
+        }
+      }
+    },
+    "settings.loginPending": {
+      "extractionState": "manual",
+      "comment": "Waiting for macOS to report the login item status.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for login settings from macOS."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čeká se na nastavení přihlášení z macOS."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čaká sa na nastavenia prihlásenia z macOS."
+          }
+        }
+      }
+    },
+    "settings.replaceKey": {
+      "extractionState": "manual",
+      "comment": "The saved API key is deliberately not filled in.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your saved key is hidden. Enter a key to update the connection."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložený klíč je skrytý. Pro změnu připojení zadejte klíč API."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložený kľúč je skrytý. Ak chcete zmeniť pripojenie, zadajte kľúč API."
+          }
+        }
+      }
+    },
+    "settings.finishEditing": {
+      "extractionState": "manual",
+      "comment": "Account and tracking settings are locked while editing time entries.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save or cancel your time entry edits first."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nejdřív uložte nebo zrušte úpravy časových záznamů."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najprv uložte alebo zrušte úpravy časových záznamov."
+          }
+        }
+      }
+    },
+    "settings.finishConfirmation": {
+      "extractionState": "manual",
+      "comment": "Account changes are blocked by a pending confirmation.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm or cancel the pending action to change these settings."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro změnu nastavení potvrďte nebo zrušte čekající akci."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ak chcete zmeniť nastavenia, potvrďte alebo zrušte čakajúcu akciu."
+          }
+        }
+      }
+    },
+    "settings.waitForSolidtime": {
+      "extractionState": "manual",
+      "comment": "Account settings are locked during a Solidtime operation.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for Solidtime to respond."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čeká se na odpověď ze Solidtime."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čaká sa na odpoveď zo Solidtime."
+          }
+        }
+      }
+    },
+    "settings.allVisible": {
+      "extractionState": "manual",
+      "comment": "Why Select all is disabled in the project picker.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All projects are selected."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Všechny projekty jsou vybrané."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Všetky projekty sú vybrané."
+          }
+        }
+      }
+    },
+    "settings.noneVisible": {
+      "extractionState": "manual",
+      "comment": "Why Deselect all is disabled in the project picker.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No projects are selected."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Není vybraný žádný projekt."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie je vybraný žiadny projekt."
+          }
+        }
+      }
+    },
+    "settings.rateUnchanged": {
+      "extractionState": "manual",
+      "comment": "Why Save is disabled before editing earnings preferences.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No changes to save."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Žádné změny k uložení."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Žiadne zmeny na uloženie."
+          }
+        }
+      }
+    },
+    "settings.connectKey": {
+      "extractionState": "manual",
+      "comment": "Why Connect is disabled without an API key.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To connect, enter an API key from your Solidtime account settings."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro připojení zadejte klíč API z nastavení účtu Solidtime."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na pripojenie zadajte kľúč API z nastavení účtu Solidtime."
+          }
+        }
+      }
+    },
+    "settings.keyStorage": {
+      "extractionState": "manual",
+      "comment": "Where Fluidtime saves the key once connected.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluidtime saves your key in Keychain on this Mac."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluidtime uloží klíč do Klíčenky na tomto Macu."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluidtime uloží kľúč do Kľúčenky na tomto Macu."
           }
         }
       }

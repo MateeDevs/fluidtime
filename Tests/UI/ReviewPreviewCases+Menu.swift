@@ -1,6 +1,6 @@
-import AppKit
 import ComposableArchitecture
 @testable import FluidtimeCore
+import Foundation
 
 extension ReviewPreviewFixtures {
     func menuCases() -> [ReviewPreviewCase] {
@@ -59,21 +59,28 @@ extension ReviewPreviewFixtures {
     }
 
     func labelCases() -> [ReviewPreviewCase] {
-        [MenuBarDisplay.elapsed, .today, .week, .indicator, .clock].flatMap { display in
-            [true, false].flatMap { running in
-                [true, false].map { seconds in
-                    preview(
-                        "label-\(display.rawValue)-\(running ? "running" : "idle")-\(seconds ? "seconds" : "minutes")",
-                        .label
-                    ) {
-                        $0.preferences.menuBarDisplay = display
-                        $0.preferences.menuBarShowsSeconds = seconds
-                        if !running {
-                            $0.data.active = nil; $0.data.entries.removeFirst()
+        let timeOnly = preview("label-time-only", .label) { $0.preferences.menuBarShowsClock = false }
+        let fallback = preview("label-clock-fallback", .label) {
+            $0.preferences.menuBarShowsClock = false
+            $0.data.active = nil
+        }
+        return [timeOnly, fallback] + MenuBarDisplay.allCases
+            .flatMap { display in
+                [true, false].flatMap { running in
+                    [true, false].map { seconds in
+                        let status = running ? "running" : "idle"
+                        return preview(
+                            "label-\(display.rawValue)-\(status)-\(seconds ? "seconds" : "minutes")",
+                            .label
+                        ) {
+                            $0.preferences.menuBarDisplay = display
+                            $0.preferences.menuBarShowsSeconds = seconds
+                            if !running {
+                                $0.data.active = nil; $0.data.entries.removeFirst()
+                            }
                         }
                     }
                 }
             }
-        }
     }
 }

@@ -1,26 +1,43 @@
 import ComposableArchitecture
 import SwiftUI
 
-@ViewAction(for: GeneralSettingsFeature.self)
+@ViewAction(for: AppFeature.self)
 struct GeneralSettingsView: View {
+    @Bindable var store: StoreOf<AppFeature>
+
+    var body: some View {
+        GeneralSettingsForm(store: store.scope(state: \.generalSettings, action: \.generalSettings),
+                            theme: $store.theme)
+    }
+}
+
+@ViewAction(for: GeneralSettingsFeature.self)
+private struct GeneralSettingsForm: View {
     let store: StoreOf<GeneralSettingsFeature>
+    @Binding var theme: AppTheme
 
     var body: some View {
         Form {
-            Section(.startup) {
-                HStack {
-                    Toggle(.launchAtLogin, isOn: Binding(
-                        get: { store.launchAtLogin },
-                        set: { send(.launchAtLoginChanged($0)) }
-                    ))
-                    .disabled(store.status == nil || store.status == .unavailable || store.isUpdating)
-                    if store.showsProgress {
-                        ProgressView().controlSize(.small).accessibilityLabel(.updatingLaunchAtLogin)
+            UpdatesSettingsSection(store: store.scope(state: \.updates, action: \.updates))
+            Section {
+                ThemePicker(selection: $theme)
+            } header: {
+                Text(.themeAppearance)
+            }
+            Section {
+                Toggle(.launchAtLogin, isOn: Binding(
+                    get: { store.launchAtLogin },
+                    set: { send(.launchAtLoginChanged($0)) }
+                ))
+                .disabled(store.status == nil || store.status == .unavailable || store.isUpdating)
+                if store.showsProgress {
+                    HStack {
+                        ProgressView().controlSize(.small).accessibilityHidden(true)
+                        Text(.updatingLaunchAtLogin).font(.callout).foregroundStyle(.secondary)
                     }
-                }
-                Text(.openFluidtimeAutomaticallyWhenYouLogInToYourMac)
-                    .font(.callout).foregroundStyle(.secondary)
-                if store.status == .requiresApproval {
+                } else if store.status == nil {
+                    Text(.settingsLoginPending).font(.callout).foregroundStyle(.secondary)
+                } else if store.status == .requiresApproval {
                     Text(.loginItemApprovalHelp).font(.callout).foregroundStyle(.secondary)
                     Button(.openLoginItemsSettings) { send(.openLoginItemsSettingsTapped) }
                 } else if store.status == .unavailable {
@@ -32,11 +49,6 @@ struct GeneralSettingsView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            Section {
-                Text(.fluidtimeKeepsRunningWhenYouCloseThisWindow)
-                    .font(.callout).foregroundStyle(.secondary)
-            }
-            UpdatesSettingsSection(store: store.scope(state: \.updates, action: \.updates))
         }
         .formStyle(.grouped)
         .task { await send(.appeared).finish() }

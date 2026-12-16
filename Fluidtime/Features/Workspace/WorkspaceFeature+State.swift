@@ -6,6 +6,7 @@ extension WorkspaceFeature {
     @ObservableState
     struct State: Equatable {
         var tab: Tab? = .timer
+        var columnVisibility = NavigationSplitViewVisibility.all
         var searchFocusRequest = 0
         var history = HistoryFilter()
         var historyPresentation: HistoryPresentation?
@@ -80,18 +81,6 @@ extension WorkspaceFeature {
             case .analysis: "3"
             case .daily: "4"
             case .invoice: "5"
-            }
-        }
-
-        var symbol: String {
-            switch self {
-            case .timer: "timer"
-            case .overview: "chart.bar"
-            case .history: "list.bullet.rectangle"
-            case .calendar: "calendar.day.timeline.left"
-            case .analysis: "chart.xyaxis.line"
-            case .daily: "calendar"
-            case .invoice: "doc.text"
             }
         }
     }

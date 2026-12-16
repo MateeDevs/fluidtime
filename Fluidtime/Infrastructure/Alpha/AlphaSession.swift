@@ -55,7 +55,7 @@
             return entry
         }
 
-        func copyCompleted(
+        func createCompleted(
             _ connection: Connection, membership: Membership, entry: TimeEntry, interval: DateInterval
         ) throws -> TimeEntry {
             try validate(connection)

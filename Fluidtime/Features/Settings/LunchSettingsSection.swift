@@ -9,16 +9,19 @@ struct LunchSettingsSection: View {
     }
 
     var body: some View {
-        Section(.lunchTitle) {
+        Section {
             LabeledContent {
                 TimeEntryField(title: .lunchStart, selection: time(\.startMinute),
-                               range: date(0) ... date(window.endMinute - 1))
+                               range: date(0) ... date(window.endMinute - 1), commitOnExit: true)
             } label: { Text(.lunchStart) }
             LabeledContent {
                 TimeEntryField(title: .lunchEnd, selection: time(\.endMinute),
-                               range: date(window.startMinute + 1) ... date(1439))
+                               range: date(window.startMinute + 1) ... date(1439), commitOnExit: true)
             } label: { Text(.lunchEnd) }
-            Text(.lunchHelp).font(.callout).foregroundStyle(.secondary)
+        } header: {
+            Text(.lunchTitle)
+        } footer: {
+            Text(.lunchHelp)
         }
         .environment(\.calendar, calendar)
         .environment(\.timeZone, calendar.timeZone)

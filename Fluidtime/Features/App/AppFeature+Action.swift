@@ -46,6 +46,7 @@ extension AppFeature.Action {
         case startRecent(TimeEntry)
         case startTapped
         case stopTapped
+        case calendarRangeSelected(DateInterval)
         case duplicateTapped(TimeEntry)
         case splitTapped(TimeEntry)
         case editTapped(TimeEntry, surface: EntryEditorFeature.Surface = .history,

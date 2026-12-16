@@ -8,7 +8,6 @@ struct VisibleProjectsSettingsSection: View {
 
     var body: some View {
         Section {
-            Text(.projectsVisibilityHelp).font(.callout).foregroundStyle(.secondary)
             if store.availableProjects.isEmpty {
                 Text(.projectsVisibilityEmpty).foregroundStyle(.secondary)
             } else {
@@ -18,8 +17,8 @@ struct VisibleProjectsSettingsSection: View {
                         ProjectVisibilityList(store: store)
                     }
             }
-        } header: {
-            Text(.projectsVisibilityTitle)
+        } footer: {
+            if store.canChangeAccount, !store.availableProjects.isEmpty { Text(.projectsVisibilityHelp) }
         }
     }
 }

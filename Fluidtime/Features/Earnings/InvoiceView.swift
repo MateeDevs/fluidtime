@@ -17,21 +17,14 @@ struct InvoiceView: View {
                 InvoiceDetailsView(store: store, invoice: invoice, entries: data.entries)
             } else {
                 ContentUnavailableView {
-                    VStack(spacing: 12) {
-                        Button(action: unlock) {
-                            Image(systemName: "touchid").font(.system(size: 40))
-                                .padding(4).contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain).foregroundStyle(.tint)
-                        .accessibilityLabel(.invoiceUnlock).help(.invoiceUnlock)
-                        .disabled(cannotUnlock)
-                        Text(.invoiceLocked).font(.title2.bold())
-                    }
+                    Text(.invoiceLocked).font(.title2.bold())
                 } description: {
                     Text(.invoicePrivacyHelp)
                 } actions: {
-                    Button(.invoiceUnlock, action: unlock)
-                        .disabled(cannotUnlock)
+                    Button(action: unlock) {
+                        Label(.invoiceUnlock, systemImage: "touchid")
+                    }
+                    .disabled(cannotUnlock)
                     if store.pendingSurface == .invoice, store.showsProgress {
                         ProgressView().controlSize(.small).accessibilityLabel(.earningsUnlocking)
                     }

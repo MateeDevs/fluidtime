@@ -7,8 +7,9 @@ struct MenuBarSettingsView: View {
     @Bindable var store: StoreOf<AppFeature>
 
     var body: some View {
+        let iconOnly = store.menuBarDisplay == .indicator || store.menuBarDisplay == .clock
         Form {
-            Section(.menuBar) {
+            Section {
                 Picker(.display, selection: Binding(
                     get: { store.menuBarDisplay == .indicator ? .clock : store.menuBarDisplay },
                     set: { send(.binding(.set(\.menuBarDisplay, $0))) }
@@ -18,25 +19,39 @@ struct MenuBarSettingsView: View {
                     Text(.thisWeeksTotal).tag(MenuBarDisplay.week)
                     Text(.clockOnly).tag(MenuBarDisplay.clock)
                 }
-                Toggle(.showSeconds, isOn: $store.menuBarShowsSeconds)
-                    .disabled(store.menuBarDisplay == .indicator || store.menuBarDisplay == .clock)
-                Toggle(.menuBarProjectColor, isOn: $store.menuBarUsesProjectColor)
-                Text(.menuBarTotalsHelp)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-            }
-            Section(.keyboardShortcut) {
-                VStack(alignment: .leading, spacing: 8) {
-                    KeyboardShortcuts.Recorder(String(localized: .showOrHideFluidtime), name: .openFluidtime)
-                        .keyboardShortcutsConflictPolicy(.init(systemShortcut: .block))
-                    Text(.showOrHideTheMenuEvenWhenAnotherAppIsActive)
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
+                if !iconOnly {
+                    Toggle(.showSeconds, isOn: $store.menuBarShowsSeconds)
+                    Toggle(.menuBarShowClock, isOn: $store.menuBarShowsClock)
                 }
-                VStack(alignment: .leading, spacing: 8) {
-                    KeyboardShortcuts.Recorder(String(localized: .shortcutToggleTimer), name: .toggleFluidtimeTimer)
+                Toggle(.menuBarProjectColor, isOn: $store.menuBarUsesProjectColor)
+            } footer: {
+                if store.menuBarDisplay == .today || store.menuBarDisplay == .week {
+                    Text(.menuBarTotalsHelp)
+                }
+            }
+        }
+        .formStyle(.grouped)
+    }
+}
+
+struct ShortcutSettingsView: View {
+    var body: some View {
+        Form {
+            Section(.keyboardShortcut) {
+                LabeledContent {
+                    KeyboardShortcuts.Recorder(for: .openFluidtime)
                         .keyboardShortcutsConflictPolicy(.init(systemShortcut: .block))
-                    Text(.shortcutTimerHelp).font(.callout).foregroundStyle(.secondary)
+                        .accessibilityLabel(.showOrHideFluidtime)
+                } label: {
+                    Text(.showOrHideFluidtime)
+                }
+                LabeledContent {
+                    KeyboardShortcuts.Recorder(for: .toggleFluidtimeTimer)
+                        .keyboardShortcutsConflictPolicy(.init(systemShortcut: .block))
+                        .accessibilityLabel(.shortcutToggleTimer)
+                } label: {
+                    Text(.shortcutToggleTimer)
+                    Text(.shortcutTimerHelp)
                 }
                 Button(.restoreDefault) {
                     KeyboardShortcuts.reset(.openFluidtime)

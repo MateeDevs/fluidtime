@@ -86,8 +86,8 @@ import Testing
             #expect(body["end"] as? String == "2026-10-21T11:00:00Z")
             return (201, Data("{\"data\":\(response)}".utf8))
         }
-        let copy = try await api().copyCompleted(membership: membership(), entry: entry,
-                                                 interval: DateInterval(start: start, end: end))
+        let copy = try await api().createCompleted(membership: membership(), entry: entry,
+                                                   interval: DateInterval(start: start, end: end))
         #expect(copy.end == end)
     }
 

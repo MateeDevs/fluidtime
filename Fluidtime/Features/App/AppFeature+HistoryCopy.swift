@@ -16,7 +16,7 @@ extension AppFeature {
             do {
                 try await Self.checkHistoryEntry(entry, membership: membership, connection: connection, client: client)
                 try Task.checkCancellation()
-                let copy = try await client.copyCompleted(connection, membership, entry, interval)
+                let copy = try await client.createCompleted(connection, membership, entry, interval)
                 saved.append(copy)
                 if let split {
                     // Create the second half first so an interrupted split never discards tracked time.

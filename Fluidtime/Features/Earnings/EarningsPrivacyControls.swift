@@ -9,16 +9,20 @@ struct EarningsPrivacyControls: View {
     var body: some View {
         HStack {
             if store.showsProgress {
-                ProgressView().controlSize(.small).accessibilityLabel(.earningsUnlocking)
+                ProgressView().controlSize(.small).accessibilityHidden(true)
             }
             Button {
                 send(store.surface == surface ? .conceal(surface) : .reveal(surface))
             } label: {
-                Image(systemName: store.surface == surface ? "eye.slash" : "touchid")
+                Label(store.surface == surface ? .earningsConceal : .earningsReveal,
+                      systemImage: store.surface == surface ? "eye.slash" : "touchid")
             }
-            .help(store.surface == surface ? .earningsConceal : .earningsReveal)
-            .accessibilityLabel(store.surface == surface ? .earningsConceal : .earningsReveal)
+            .labelStyle(.titleAndIcon)
             .disabled(store.accountScope.isEmpty || store.operation != nil)
+            if store.showsProgress {
+                Text(store.pendingSurface == nil ? .editorSaving : .earningsUnlocking)
+                    .font(.callout).foregroundStyle(.secondary)
+            }
         }
     }
 }

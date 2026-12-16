@@ -8,49 +8,69 @@ struct OverviewTrendsView: View {
     let preferences: WorkspacePreferences
     let analysis: TimeAnalysis
     let now: Date
+    @Environment(\.locale) private var locale
 
     var body: some View {
         let averages = analysis.averages(basis: store.averageBasis, calendar: store.calendar)
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                GroupBox {
-                    VStack(alignment: .leading, spacing: 12) {
-                        AdaptiveControlRow {
-                            Text(.analyticsAverageOver)
-                            Picker(.analyticsAverageOver, selection: $store.averageBasis) {
-                                ForEach(AverageDayBasis.allCases, id: \.self) { Text($0.title).tag($0) }
-                            }
-                            .labelsHidden()
-                            .accessibilityLabel(.analyticsAverageOver)
-                            .fixedSize(horizontal: true, vertical: false)
+            VStack(alignment: .leading, spacing: 28) {
+                VStack(alignment: .leading, spacing: 16) {
+                    AdaptiveControlRow {
+                        InfoLabel(title: .analyticsAverages, explanation: .analyticsAverageHelp)
+                            .font(.headline).accessibilityAddTraits(.isHeader)
+                        Text(.analyticsAverageOver)
+                        Picker(.analyticsAverageOver, selection: $store.averageBasis) {
+                            ForEach(AverageDayBasis.allCases, id: \.self) { Text($0.title).tag($0) }
                         }
-                        MetricGrid {
-                            metric(.analyticsAverageDay, "sun.max", averages.day)
-                            metric(.analyticsAverageWeek, "calendar", averages.week)
-                            metric(.analyticsAverageMonth, "calendar.badge.clock", averages.month)
-                            metric(.analyticsAverageLunch, "fork.knife", averages.lunchTime)
-                        }
-                    }.padding(6)
-                } label: { InfoLabel(title: .analyticsAverages, explanation: .analyticsAverageHelp) }
-                comparison
+                        .labelsHidden()
+                        .accessibilityLabel(.analyticsAverageOver)
+                        .fixedSize(horizontal: true, vertical: false)
+                    }
+                    MetricGrid {
+                        metric(.analyticsAverageDay, averages.day)
+                        metric(.analyticsAverageWeek, averages.week)
+                        metric(.analyticsAverageMonth, averages.month)
+                        metric(.analyticsAverageLunch, averages.lunchTime)
+                    }
+                    HStack(spacing: 12) {
+                        MetricView(title: .analyticsAverageStart, value: clockTime(averages.firstStart))
+                        MetricView(title: .analyticsAverageEnd, value: clockTime(averages.lastEnd))
+                    }
+                    Text(.analyticsAverageTimesHelp)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                VStack(alignment: .leading, spacing: 12) {
+                    InfoLabel(title: .analyticsWorkTime, explanation: .analyticsComparisonHelp)
+                        .font(.headline).accessibilityAddTraits(.isHeader)
+                    comparison
+                }
                 AnalyticsCharts(analysis: analysis, projects: data.projects)
-            }.padding(16)
+            }.padding(20)
         }
+    }
+
+    private func clockTime(_ seconds: TimeInterval?) -> String {
+        guard let seconds else { return String(localized: .durationUnavailable) }
+        // The average already represents account-local clock time. Avoid applying another time zone offset.
+        return Date(timeIntervalSinceReferenceDate: (seconds / 60).rounded() * 60)
+            .formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: locale, timeZone: .gmt))
     }
 
     private var comparison: some View {
         let previous = store.state.previousAnalysis(data, at: now, lunchWindow: preferences.lunchWindow)
-        return HStack {
+        return HStack(alignment: .top, spacing: 12) {
+            MetricView(title: store.analysisPeriod.title, value: TrackedTime.clock(analysis.work))
             MetricView(title: store.analysisPeriod == .month ? .analyticsPreviousMonthToDate : .analyticsPreviousWork,
-                       symbol: "clock.arrow.circlepath", value: TrackedTime.clock(previous.work),
-                       explanation: .analyticsComparisonHelp)
-            MetricView(title: .analyticsChange, symbol: "chart.line.uptrend.xyaxis", value: previous.work > 0
+                       value: TrackedTime.clock(previous.work))
+            MetricView(title: .analyticsChange, value: previous.work > 0
                 ? (analysis.work / previous.work - 1).formatted(.percent.precision(.fractionLength(0)))
                 : String(localized: .durationUnavailable))
         }
     }
 
-    private func metric(_ title: LocalizedStringResource, _ symbol: String, _ seconds: TimeInterval) -> some View {
-        MetricView(title: title, symbol: symbol, value: TrackedTime.clock(seconds))
+    private func metric(_ title: LocalizedStringResource, _ seconds: TimeInterval) -> some View {
+        MetricView(title: title, value: TrackedTime.clock(seconds))
     }
 }

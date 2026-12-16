@@ -12,7 +12,6 @@ struct MainWindowView: View {
                 SplitEntryView(store: $0)
             }
             .confirmationDialog($store.scope(state: \.destination?.deleteEntry, action: \.destination.deleteEntry))
-            .focusedValue(\.workspaceStore, store)
             .environment(\.calendar, store.user?.calendar ?? .current)
             .environment(\.timeZone, store.user?.calendar.timeZone ?? .current)
     }
@@ -26,9 +25,9 @@ struct MainWindowView: View {
                 earnings: store.scope(state: \.earnings, action: \.earnings),
                 data: store.data,
                 preferences: store.preferences.workspace, scope: store.accountScope,
-                isBusy: store.isBusy || store.destination != nil,
+                isBusy: store.isBusy || store.hasModalDestination,
                 unlockInvoice: { send(.unlockInvoice) },
-                header: { banners }
+                header: { banners(stopTimer: $0) }
             )
         } else if store.isLoadingAccount {
             AccountLoadingView(showsProgress: store.showsProgress)
@@ -38,7 +37,7 @@ struct MainWindowView: View {
             ContentUnavailableView {
                 Label(.connectToSolidtime, systemImage: "clock")
             } description: {
-                Text(.connectYourSolidtimeAccountToTrackTimeFromTheMenuBar)
+                Text(.accountSetupHelp)
             } actions: {
                 Button(.settings) { showSettings() }.buttonStyle(.borderedProminent)
             }
@@ -57,7 +56,7 @@ struct MainWindowView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) { errorBanner }
     }
 
-    private var banners: some View {
+    private func banners(stopTimer: @escaping () -> Void) -> some View {
         VStack(spacing: 0) {
             errorBanner
             if let reminder = store.reminder {
@@ -65,7 +64,8 @@ struct MainWindowView: View {
                     Label(reminder.message, systemImage: "clock.badge.exclamationmark")
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer()
-                    Button(.stopTimer) { send(.stopTapped) }.disabled(store.isBusy || store.destination != nil)
+                    Button(.stopTimer, action: stopTimer)
+                        .disabled(store.isBusy || store.hasModalDestination)
                     Button(.reminderDismiss) { send(.dismissReminder) }
                 }.padding(12).background(.quaternary)
             }

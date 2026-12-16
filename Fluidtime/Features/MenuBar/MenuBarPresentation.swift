@@ -2,6 +2,7 @@ import Foundation
 
 struct MenuBarPresentation: Equatable {
     let text: String?
+    let showsClock: Bool
     let showsActiveIndicator: Bool
     let activeProjectColor: String?
     let accessibilityLabel: String
@@ -21,6 +22,7 @@ struct MenuBarPresentation: Equatable {
         case .indicator, .clock:
             text = nil
         }
+        showsClock = preferences.menuBarShowsClock || text == nil
         showsActiveIndicator = data.active != nil
         activeProjectColor = Self.projectColor(data, preferences: preferences)
         if data.lastSynced == nil, data.active == nil {
@@ -39,7 +41,7 @@ struct MenuBarPresentation: Equatable {
         }
     }
 
-    private static func projectColor(_ data: SessionData, preferences: AppPreferences) -> String? {
+    static func projectColor(_ data: SessionData, preferences: AppPreferences) -> String? {
         guard preferences.menuBarUsesProjectColor, let active = data.active,
               active.organizationId == data.membership?.organization.id else { return nil }
         return data.projects.first { $0.id == active.projectId }?.color

@@ -32,8 +32,13 @@ struct AnalyticsView: View {
                             OverviewTrendsView(store: store, data: data, preferences: preferences,
                                                analysis: analysis, now: date)
                         case .daily:
-                            DailyAnalysisTable(days: analysis.days)
-                                .environment(\.timeZone, store.calendar.timeZone)
+                            DailyAnalysisTable(
+                                days: analysis.days,
+                                projects: data.projects,
+                                today: date,
+                                calendar: store.calendar
+                            )
+                            .environment(\.timeZone, store.calendar.timeZone)
                         default:
                             EmptyView()
                         }

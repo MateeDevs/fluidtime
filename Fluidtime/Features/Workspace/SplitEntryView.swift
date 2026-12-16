@@ -5,6 +5,8 @@ import SwiftUI
 struct SplitEntryView: View {
     @Bindable var store: StoreOf<SplitEntryFeature>
 
+    @State private var timeStatus = TimeInputStatus.valid
+
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text(.entrySplit).font(.title2.bold())
@@ -14,13 +16,19 @@ struct SplitEntryView: View {
                     .foregroundStyle(.secondary)
             }
             EntryDateTimeFields(title: .entrySplitAt, timestamp: $store.point, range: store.range)
-            Text(store.point, format: .dateTime.month().day().hour().minute().second()).monospacedDigit()
+            if timeStatus == .invalid {
+                Label(.editorTimeInvalid, systemImage: "exclamationmark.triangle")
+            } else {
+                Text(store.point, format: .dateTime.month().day().hour().minute().second()).monospacedDigit()
+            }
             HStack {
                 Spacer()
                 Button(.cancel) { send(.cancel) }.keyboardShortcut(.cancelAction)
                 Button(.entrySplit) { send(.confirm) }.keyboardShortcut(.defaultAction)
-                    .disabled(!store.range.contains(store.point))
+                    .disabled(timeStatus != .valid || !store.range.contains(store.point))
             }
-        }.padding(20).frame(width: 400)
+        }
+        .onPreferenceChange(TimeInputStatus.self) { timeStatus = $0 }
+        .padding(20).frame(width: 400)
     }
 }

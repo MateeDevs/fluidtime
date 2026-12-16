@@ -14,9 +14,12 @@ struct MenuBarLabelView: View {
         let presentation = MenuBarPresentation(data: store.data, preferences: store.preferences, now: now)
         HStack(spacing: 4) {
             // MenuBarExtra merges one image and text; additional images can be discarded.
-            Image(nsImage: presentation.showsActiveIndicator
-                ? MenuBarIcon.active(projectHex: presentation.activeProjectColor, isDark: colorScheme == .dark)
-                : MenuBarIcon.clock)
+            if presentation.showsClock || presentation.showsActiveIndicator {
+                Image(nsImage: presentation.showsActiveIndicator
+                    ? MenuBarIcon.active(projectHex: presentation.activeProjectColor, isDark: colorScheme == .dark,
+                                         showsClock: presentation.showsClock)
+                    : MenuBarIcon.clock)
+            }
             #if FLUIDTIME_ALPHA
                 Text(.alphaMenuBarText(presentation.text ?? "")).monospacedDigit()
             #else

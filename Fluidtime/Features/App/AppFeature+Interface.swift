@@ -74,9 +74,10 @@ extension AppFeature {
         guard state.lifecycle == .stopped else { return .none }
         let id = uuid()
         state.lifecycle = .restoring(id)
+        let saved = preferences.load()
+        state.theme = saved.theme
         return .merge(
-            .run { [credentials, preferences] send in
-                let saved = preferences.load()
+            .run { [credentials] send in
                 do {
                     let url = try Connection(instance: saved.instance, token: "lookup").instance
                     let token = try credentials.read(url)
@@ -96,5 +97,25 @@ extension AppFeature {
             }
         )
         .cancellable(id: CancelID.lifecycle, cancelInFlight: true)
+    }
+
+    func finishRestoration(
+        _ id: UUID, saved: AppPreferences, result: Result<Connection?, Failure>, state: inout State
+    ) -> Effect<Action> {
+        guard state.lifecycle == .restoring(id) else { return .none }
+        state.lifecycle = .running(id)
+        // The user can change appearance while Keychain is still loading.
+        let theme = state.theme
+        state.preferences = saved
+        state.theme = theme
+        state.instanceAddress = saved.instance
+        switch result {
+        case let .success(connection):
+            state.connection = connection
+            return refresh(&state, full: true)
+        case let .failure(error):
+            state.error = error.message
+            return .none
+        }
     }
 }

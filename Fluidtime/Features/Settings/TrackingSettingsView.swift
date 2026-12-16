@@ -7,7 +7,7 @@ struct TrackingSettingsView: View {
 
     var body: some View {
         Form {
-            Section(.organization) {
+            Section {
                 if store.isConnected {
                     Picker(
                         .trackTimeIn,
@@ -22,20 +22,26 @@ struct TrackingSettingsView: View {
                         ProgressView().controlSize(.small).accessibilityLabel(.updatingSolidtime)
                     }
                 } else {
-                    Text(.connectYourAccountInTheAccountTabToChooseAnOrganization)
-                        .foregroundStyle(.secondary)
+                    Button(.connectYourAccountInTheAccountTabToChooseAnOrganization) {
+                        store.settingsTab = .account
+                    }
                 }
+            } header: {
+                Text(.organization)
+            } footer: {
+                if store.isConnected, let reason = store.accountSettingsLockReason { Text(reason) }
             }
             if store.isConnected {
                 VisibleProjectsSettingsSection(store: store)
             }
             if let user = store.user {
-                Section(.timeTotals) {
+                Section {
                     LabeledContent(String(localized: .timeZone), value: user.timezone)
                     LabeledContent(String(localized: .weekStartsOn), value: user.localizedWeekStart)
+                } header: {
+                    Text(.timeTotals)
+                } footer: {
                     Text(.trackingTotalsHelp)
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
                 }
             }
             if let error = store.error {

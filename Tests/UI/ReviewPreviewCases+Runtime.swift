@@ -8,10 +8,11 @@ extension ReviewPreviewFixtures {
     }
 
     private func timerBannerCases() -> [ReviewPreviewCase] {
-        [860, 940, 1040].flatMap { width in
+        [860, 1040, 1280].flatMap { width in
             [true, false].map { running in
                 let name = "timer-banner-\(running ? "running" : "idle")-\(width)"
                 var item = preview(name, .main) {
+                    $0.workspace.tab = .timer
                     if !running {
                         $0.data.active = nil
                         $0.data.entries.removeFirst()
@@ -19,7 +20,7 @@ extension ReviewPreviewFixtures {
                     }
                 }
                 item.size = NSSize(width: width, height: 620)
-                item.dark = width == 820
+                item.dark = width == 1040
                 return item
             }
         }
@@ -52,9 +53,9 @@ extension ReviewPreviewFixtures {
 
     private func runtimeSettingsCases() -> [ReviewPreviewCase] {
         var cases: [ReviewPreviewCase] = []
-        for index in 0 ... 5 {
-            var item = preview("runtime-settings-\(index)", .settingsContent(index))
-            if index == 5 {
+        for page in AppFeature.SettingsTab.allCases {
+            var item = preview("runtime-settings-\(page)", .settingsContent(page))
+            if page == .earnings {
                 item.state.preferences.workspace.earningsEnabled = true
                 unlocked(&item.state, surface: .settings)
                 item.state.earnings.settings?.hourlyRate = 30

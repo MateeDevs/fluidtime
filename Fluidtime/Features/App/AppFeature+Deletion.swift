@@ -25,7 +25,7 @@ extension AppFeature {
     }
 
     func deleteEntry(_ entry: TimeEntry, state: inout State) -> Effect<Action> {
-        guard !state.isBusy, state.destination?.deleteEntry != nil, let connection = state.connection,
+        guard !state.isBusy, let connection = state.connection,
               state.data.entries.contains(entry) else { return .none }
         do {
             _ = try state.data.ownedMembership(for: entry)

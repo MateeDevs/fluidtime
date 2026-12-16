@@ -50,6 +50,12 @@ struct TimeAnalysisTests {
         #expect(analysis.work == 4 * 3600)
         #expect(analysis.lunch == 0)
         #expect(analysis.projectTotals.values.reduce(0, +) == analysis.work)
+        let day = try #require(analysis.days.first)
+        let boundary = try #require(entries[0].end)
+        #expect(day.projectTotals == ["one": 10800, "two": 3600])
+        #expect(day.projectTotals.values.reduce(0, +) == day.work)
+        #expect(day.projectIntervals["one"] == [DateInterval(start: entries[0].start, end: boundary)])
+        #expect(day.projectIntervals["two"] == [DateInterval(start: boundary, duration: 3600)])
         #expect(TrackedTime.total(entries, in: interval, now: end) == analysis.work)
     }
 
@@ -85,6 +91,29 @@ struct TimeAnalysisTests {
         #expect(analysis.work == 7 * 3600)
         #expect(analysis.days.map(\.work) == [3600, 6 * 3600])
         #expect(analysis.timeAtWork == analysis.work)
+        let averages = analysis.averages(basis: .trackedDays, calendar: calendar)
+        #expect(averages.firstStart == 11.5 * 3600)
+        #expect(averages.lastEnd == 14.5 * 3600)
+        let weekdays = analysis.averages(basis: .weekdays, calendar: calendar)
+        #expect(weekdays.firstStart == nil)
+        #expect(weekdays.lastEnd == nil)
+    }
+
+    @Test func `clock averages use one pair per worked day including a running timer`() throws {
+        let calendar = try AnalyticsFixtures.calendar("Europe/Prague")
+        let start = try AnalyticsFixtures.date("2026-10-19T22:00:00Z")
+        let now = try AnalyticsFixtures.date("2026-10-22T14:00:00Z")
+        let entries = try [
+            AnalyticsFixtures.entry("early", start: "2026-10-20T06:00:00Z", end: "2026-10-20T09:00:00Z"),
+            AnalyticsFixtures.entry("late", start: "2026-10-20T10:00:00Z", end: "2026-10-20T16:00:00Z"),
+            AnalyticsFixtures.entry("running", start: "2026-10-22T08:00:00Z", end: nil)
+        ]
+        let analysis = TimeAnalysis(entries: entries, calendar: calendar,
+                                    interval: DateInterval(start: start, end: now), now: now)
+        let averages = analysis.averages(basis: .calendarDays, calendar: calendar)
+        #expect(averages.dayCount == 3)
+        #expect(averages.firstStart == 9 * 3600)
+        #expect(averages.lastEnd == 17 * 3600)
     }
 
     @Test func `average day basis includes empty days only when selected`() throws {

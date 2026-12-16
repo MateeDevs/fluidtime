@@ -7,29 +7,54 @@ struct WorkspaceSettingsView: View {
 
     var body: some View {
         Form {
-            Section(.goalsTitle) {
-                TextField(String(localized: .goalsDailyHours), value: preference(\.dailyGoalHours), format: .number)
-                TextField(String(localized: .goalsWeeklyHours), value: preference(\.weeklyGoalHours), format: .number)
-                Text(.goalsHelp).font(.callout).foregroundStyle(.secondary)
-            }
-            LunchSettingsSection(window: preference(\.lunchWindow), calendar: store.user?.calendar ?? .current)
-            Section(.reminderTitle) {
-                Toggle(.feedbackShowConfirmations, isOn: preference(\.timerFeedback))
-                Stepper(value: preference(\.idleReminderMinutes), in: 0 ... 120, step: 5) {
-                    LabeledContent(
-                        String(localized: .reminderIdleMinutes),
-                        value: store.preferences.workspace.idleReminderMinutes.formatted()
-                    )
-                }
-                Stepper(value: preference(\.longTimerReminderHours), in: 0 ... 24) {
-                    LabeledContent(
-                        String(localized: .reminderLongHours),
-                        value: store.preferences.workspace.longTimerReminderHours.formatted()
-                    )
-                }
-                Text(.reminderHelp).font(.callout).foregroundStyle(.secondary)
+            if store.settingsTab == .reminders {
+                reminders
+            } else {
+                schedule
             }
         }.formStyle(.grouped)
+    }
+
+    @ViewBuilder private var schedule: some View {
+        Section {
+            TextField(String(localized: .goalsDailyHours), value: preference(\.dailyGoalHours), format: .number)
+            TextField(String(localized: .goalsWeeklyHours), value: preference(\.weeklyGoalHours), format: .number)
+            TextField(String(localized: .goalsMonthlyHours), value: preference(\.monthlyGoalHours),
+                      format: .number, prompt: Text(.goalsAutomatic))
+        } header: {
+            Text(.goalsTitle)
+        } footer: {
+            Text(.goalsHelp)
+        }
+        Section(.calendarTitle) {
+            Picker(.calendarDaysPerWeek, selection: preference(\.calendarWeekdaysOnly)) {
+                Text(5, format: .number).tag(true)
+                Text(7, format: .number).tag(false)
+            }
+        }
+        LunchSettingsSection(window: preference(\.lunchWindow), calendar: store.user?.calendar ?? .current)
+    }
+
+    @ViewBuilder private var reminders: some View {
+        Section {
+            reminder(.reminderIdleMinutes, value: preference(\.idleReminderMinutes), maximum: 120, step: 5)
+            reminder(.reminderLongHours, value: preference(\.longTimerReminderHours), maximum: 24, step: 1)
+        } footer: {
+            Text(.reminderHelp)
+        }
+        Section {
+            Toggle(.feedbackShowConfirmations, isOn: preference(\.timerFeedback))
+        }
+    }
+
+    private func reminder(_ title: LocalizedStringResource, value: Binding<Int>, maximum: Int, step: Int) -> some View {
+        let amount = value.wrappedValue == 0 ? Text(.reminderOff) : Text(value.wrappedValue, format: .number)
+        return LabeledContent {
+            amount.monospacedDigit()
+            Stepper(value: value, in: 0 ... maximum, step: step) { Text(title) }
+                .labelsHidden()
+                .accessibilityValue(amount)
+        } label: { Text(title) }
     }
 
     private func preference<Value>(_ keyPath: WritableKeyPath<WorkspacePreferences, Value>) -> Binding<Value> {

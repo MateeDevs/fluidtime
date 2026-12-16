@@ -1,6 +1,7 @@
 import AppKit
 import ComposableArchitecture
 import KeyboardShortcuts
+import Observation
 
 /// Synchronization follows the application lifetime, including while the menu panel is closed.
 @MainActor
@@ -58,8 +59,22 @@ final class FluidtimeAppDelegate: NSObject, NSApplicationDelegate {
             self?.store.send(.interface(.toggleTimer))
         }
         store.send(.interface(.start))
+        observeTheme()
         if !isLoginItem {
             store.send(.interface(.openPrimaryInterface))
+        }
+    }
+
+    private func observeTheme() {
+        let theme = withObservationTracking {
+            store.theme
+        } onChange: { [weak self] in
+            Task { @MainActor in self?.observeTheme() }
+        }
+        NSApp.appearance = switch theme {
+        case .auto: nil
+        case .light: NSAppearance(named: .aqua)
+        case .dark: NSAppearance(named: .darkAqua)
         }
     }
 

@@ -7,7 +7,7 @@ struct TimerDescriptionSuggestion: Hashable, Identifiable {
         self
     }
 
-    static func matches(_ text: String, history: [TimeEntry], projects: [Project]) -> [Self] {
+    static func matches(_ text: String, projectID: String, history: [TimeEntry], projects: [Project]) -> [Self] {
         let query = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !query.isEmpty else { return [] }
         let allowed = Set(projects.map(\.id))
@@ -19,6 +19,7 @@ struct TimerDescriptionSuggestion: Hashable, Identifiable {
         var suggestions: [Self] = []
         for entry in matches {
             let pair = Self(description: entry.title, projectID: entry.projectId)
+            if (pair.projectID ?? "") == projectID, pair.description == query { continue }
             guard seen.insert(pair).inserted, let description = entry.description else { continue }
             suggestions.append(Self(description: description, projectID: entry.projectId))
             if suggestions.count == 5 {

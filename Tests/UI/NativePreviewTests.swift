@@ -16,7 +16,7 @@ struct NativePreviewTests {
         state.data.active = nil
         state.data.entries.removeFirst()
         try capture(MenuBarView(store: makeStore(state)), name: "idle", size: NSSize(width: 420, height: 620))
-        try capture(SettingsView(store: makeStore(state)), name: "settings", size: NSSize(width: 600, height: 460))
+        try capture(SettingsView(store: makeStore(state)), name: "settings", size: NSSize(width: 780, height: 580))
         try capture(
             TrackingSettingsView(store: makeStore(state)), name: "tracking", size: NSSize(width: 600, height: 460)
         )

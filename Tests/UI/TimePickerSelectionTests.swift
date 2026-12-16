@@ -4,6 +4,20 @@ import Testing
 
 @MainActor
 struct TimePickerSelectionTests {
+    @Test func `one digit hours support direct and compact typing without accepting invalid minutes`() throws {
+        let calendar = try AnalyticsFixtures.calendar()
+        let date = try AnalyticsFixtures.date("2026-12-03T08:30:00Z")
+        let expected = try AnalyticsFixtures.date("2026-12-03T09:05:00Z")
+        for text in ["905", "0905", "9:05", "09:05"] {
+            #expect(TimeEntryField.date(from: text, on: date, calendar: calendar,
+                                        range: .distantPast ... .distantFuture) == expected)
+        }
+        for text in ["9:", "96", "960", "24:00"] {
+            #expect(TimeEntryField.date(from: text, on: date, calendar: calendar,
+                                        range: .distantPast ... .distantFuture) == nil)
+        }
+    }
+
     @Test func `minute selection stays in the second occurrence of a repeated hour`() throws {
         let calendar = try AnalyticsFixtures.calendar("Europe/Prague")
         let selection = try AnalyticsFixtures.date("2026-10-25T01:15:00Z")

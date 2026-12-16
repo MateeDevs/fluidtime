@@ -20,7 +20,7 @@ extension AppFeatureTests {
             $0.continuousClock = TestClock()
             $0.solidtime.matchesCompleted = { _, _, entry in entry == original }
             $0.solidtime.activeEntry = { _ in nil }
-            $0.solidtime.copyCompleted = { _, member, source, interval in
+            $0.solidtime.createCompleted = { _, member, source, interval in
                 #expect(source == original)
                 #expect(member.id == "member")
                 #expect(interval.start == second.start && interval.end == second.end)

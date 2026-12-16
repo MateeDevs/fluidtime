@@ -6,6 +6,7 @@ struct AccountSettingsView: View {
     @Bindable var store: StoreOf<AppFeature>
 
     var body: some View {
+        let needsKey = store.apiKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         Form {
             Section {
                 TextField(
@@ -17,46 +18,58 @@ struct AccountSettingsView: View {
                 SecureField(.apiKey, text: $store.apiKey, prompt: Text(.enterYourApiKey))
                     .autocorrectionDisabled()
                     .disabled(!store.canChangeAccount)
-                Text(.createAnApiKeyInYourSolidtimeAccountSettingsYourKeyIsStoredSecurelyInKeychain)
-                    .font(.callout).foregroundStyle(.secondary)
+                if let error = store.error {
+                    Label(error, systemImage: "exclamationmark.triangle")
+                        .font(.callout)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 HStack {
+                    Button {
+                        send(.openInstanceTapped)
+                    } label: {
+                        Label(.openSolidtime, systemImage: "arrow.up.right.square")
+                    }
+                    Spacer()
+                    if store.showsProgress {
+                        ProgressView().controlSize(.small).accessibilityLabel(.updatingSolidtime)
+                    }
                     Button(store.isConnected ? .updateConnection : .connect) {
                         send(.connectTapped)
                     }
                     .buttonStyle(.borderedProminent)
-                    .disabled(
-                        store.apiKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !store.canChangeAccount
-                    )
-                    if store.showsProgress {
-                        ProgressView().controlSize(.small).accessibilityLabel(.updatingSolidtime)
-                    }
-                    Spacer()
-                    if store.isConfigured {
-                        Button(.disconnect, role: .destructive) { send(.disconnectTapped) }
-                            .disabled(!store.canChangeAccount)
-                    }
+                    .disabled(needsKey || !store.canChangeAccount)
                 }
-                if let user = store.user {
-                    Label(.connectedAs(user.name), systemImage: "checkmark.circle")
-                        .foregroundStyle(.secondary)
+            } footer: {
+                if let reason = store.accountSettingsLockReason {
+                    Text(reason)
+                } else if needsKey, store.isConfigured {
+                    Text(.settingsReplaceKey)
+                } else if needsKey {
+                    Text(.settingsConnectKey)
+                } else {
+                    Text(.settingsKeyStorage)
                 }
-                if let error = store.error {
-                    Label(error, systemImage: "exclamationmark.triangle")
-                        .font(.callout).foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            } header: {
-                Text(.solidtimeAccount)
             }
 
-            Section {
-                Button {
-                    send(.openInstanceTapped)
-                } label: {
-                    Label(.openSolidtime, systemImage: "arrow.up.right.square")
+            if store.isConfigured {
+                Section {
+                    Button(.disconnect, role: .destructive) { send(.disconnectTapped) }
+                        .disabled(!store.canChangeAccount)
                 }
             }
         }
         .formStyle(.grouped)
+    }
+}
+
+extension AppFeature.State {
+    var accountSettingsLockReason: LocalizedStringResource? {
+        guard !canChangeAccount else { return nil }
+        if lifecycle.isRestoring { return .accountLoading }
+        switch destination {
+        case .editor, .historyEditors, .splitEntry: return .settingsFinishEditing
+        case .disconnect, .deleteEntry: return .settingsFinishConfirmation
+        case nil: return showsProgress ? .settingsWaitForSolidtime : nil
+        }
     }
 }

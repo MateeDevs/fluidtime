@@ -28,14 +28,24 @@ extension AppFeatureTests {
         await store.finish()
     }
 
-    @Test func `confirmed deletion reads the active timer first and preserves an unrelated running timer`() async {
+    @Test(arguments: [false, true])
+    func `confirmed deletion checks and preserves an unrelated running timer`(fromCalendar: Bool) async {
         let calls = LockIsolated<[String]>([])
         var initial = state
         let target = entry(id: "completed", end: date)
         let running = entry(id: "running")
         initial.data.entries = [target, running]
         initial.data.active = running
-        initial.destination = .deleteEntry(AppFeature.entryDeletionConfirmation(target))
+        let confirmation: AppFeature.Action
+        if fromCalendar {
+            initial.destination = .editor(.init(draft: EntryDraft(entry: target), entry: target,
+                                                connection: connection, membership: member, projects: [],
+                                                surface: .calendar))
+            confirmation = .destination(.presented(.editor(.view(.deleteConfirmed))))
+        } else {
+            initial.destination = .deleteEntry(AppFeature.entryDeletionConfirmation(target))
+            confirmation = .destination(.presented(.deleteEntry(.confirm(target))))
+        }
         let store = TestStore(initialState: initial) { AppFeature() } withDependencies: {
             $0.uuid = .constant(id)
             $0.date.now = date
@@ -46,7 +56,7 @@ extension AppFeatureTests {
                 calls.withValue { $0.append("delete") }
             }
         }
-        await store.send(.destination(.presented(.deleteEntry(.confirm(target))))) {
+        await store.send(confirmation) {
             $0.destination = nil
             $0.workID = self.id
         }

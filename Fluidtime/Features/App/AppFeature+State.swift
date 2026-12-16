@@ -2,7 +2,8 @@ import ComposableArchitecture
 import Foundation
 
 extension AppFeature {
-    enum SettingsTab: Hashable { case general, tracking, workspace, earnings, menuBar, account }
+    enum SettingsTab: Hashable,
+        CaseIterable { case account, general, menuBar, shortcuts, tracking, schedule, reminders, earnings }
 
     @ObservableState
     struct State: Equatable {
@@ -35,6 +36,10 @@ extension AppFeature {
                 || destination?.historyEditors?.editors.contains(where: \.isSaving) == true
         }
 
+        var hasModalDestination: Bool {
+            destination != nil && destination?.historyEditors == nil
+        }
+
         var canChangeAccount: Bool {
             !isBusy && destination == nil
         }
@@ -51,6 +56,11 @@ extension AppFeature {
             connection != nil && data.user != nil
         }
 
+        var theme: AppTheme {
+            get { preferences.theme }
+            set { preferences.theme = newValue }
+        }
+
         var menuBarDisplay: MenuBarDisplay {
             get { preferences.menuBarDisplay }
             set { preferences.menuBarDisplay = newValue }
@@ -59,6 +69,11 @@ extension AppFeature {
         var menuBarUsesProjectColor: Bool {
             get { preferences.menuBarUsesProjectColor }
             set { preferences.menuBarUsesProjectColor = newValue }
+        }
+
+        var menuBarShowsClock: Bool {
+            get { preferences.menuBarShowsClock }
+            set { preferences.menuBarShowsClock = newValue }
         }
 
         var menuBarShowsSeconds: Bool {

@@ -1,30 +1,19 @@
-import ComposableArchitecture
 @testable import FluidtimeCore
-import SwiftUI
+import Foundation
+import Testing
 
-/// Mirrors the app's Settings container so each existing tab can be seeded without real input.
-struct ReviewSettingsTabs: View {
-    @Bindable var store: StoreOf<AppFeature>
-    let selection: Int
-
-    var body: some View {
-        TabView(selection: .constant(selection)) {
-            GeneralSettingsView(
-                store: store.scope(state: \.generalSettings, action: \.generalSettings)
-            )
-            .tabItem { Label(.general, systemImage: "gearshape") }.tag(3)
-            TrackingSettingsView(store: store)
-                .tabItem { Label(.tracking, systemImage: "timer") }.tag(1)
-            WorkspaceSettingsView(store: store)
-                .tabItem { Label(.settingsWorkspace, systemImage: "macwindow") }.tag(4)
-            EarningsSettingsView(store: store)
-                .tabItem { Label(.workspaceEarnings, systemImage: "banknote") }.tag(5)
-            MenuBarSettingsView(store: store)
-                .tabItem { Label(.menuBar, systemImage: "menubar.rectangle") }.tag(2)
-            AccountSettingsView(store: store)
-                .tabItem { Label(.account, systemImage: "person.crop.circle") }.tag(0)
+struct SettingsSearchTests {
+    @Test func `localized control names find their pages`() {
+        for page in AppFeature.SettingsTab.allCases {
+            #expect(page.match("") == String(localized: page.title))
+            #expect(page.match(String(localized: page.title)) == String(localized: page.title))
         }
-        .frame(width: 600, height: 460)
-        .confirmationDialog($store.scope(state: \.destination?.disconnect, action: \.destination.disconnect))
+        #expect(AppFeature.SettingsTab.schedule
+            .match(String(localized: .calendarDaysPerWeek)) == String(localized: .calendarDaysPerWeek))
+        #expect(AppFeature.SettingsTab.reminders
+            .match(String(localized: .reminderIdleMinutes)) == String(localized: .reminderIdleMinutes))
+        #expect(AppFeature.SettingsTab.shortcuts
+            .match(String(localized: .shortcutToggleTimer)) == String(localized: .shortcutToggleTimer))
+        #expect(AppFeature.SettingsTab.menuBar.match(String(localized: .shortcutToggleTimer)) == nil)
     }
 }

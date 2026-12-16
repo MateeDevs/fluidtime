@@ -36,12 +36,12 @@ struct TimerTrackerView: View {
 }
 
 struct TrackerElapsedTime: View {
-    let entry: TimeEntry
+    let start: Date
     var isCompact = false
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
-            let value = TrackedTime.clock(entry.elapsed(at: context.date))
+            let value = TrackedTime.clock(context.date.timeIntervalSince(start))
             Text(value)
                 .font(.system(isCompact ? .headline : .largeTitle, design: .rounded).weight(.medium))
                 .monospacedDigit()
@@ -59,8 +59,9 @@ struct TrackerStatus: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            Circle().fill(isRunning ? Color.green : Color.secondary).frame(width: 6, height: 6)
-                .accessibilityHidden(true)
+            if isRunning {
+                Circle().fill(.green).frame(width: 6, height: 6).accessibilityHidden(true)
+            }
             Text(isRunning ? .timerRunning : .newTimer)
         }
         .font(.caption)

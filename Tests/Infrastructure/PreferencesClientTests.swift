@@ -11,6 +11,8 @@ struct PreferencesClientTests {
         let settings = try JSONDecoder().decode(WorkspacePreferences.self, from: json)
         #expect(settings.dailyGoalHours == 7.5)
         #expect(settings.weeklyGoalHours == 35)
+        #expect(settings.monthlyGoalHours == nil)
+        #expect(!settings.calendarWeekdaysOnly)
         #expect(!settings.timerFeedback)
         #expect(settings.idleReminderMinutes == 10)
         #expect(settings.longTimerReminderHours == 3)
@@ -25,18 +27,24 @@ struct PreferencesClientTests {
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let client = PreferencesClient.live(store: PreferencesStore(defaults: defaults))
+        #expect(client.load().theme == .auto)
+        #expect(client.load().menuBarShowsClock)
         #expect(client.load().menuBarShowsSeconds)
         #expect(!client.load().menuBarUsesProjectColor)
         #expect(client.load().projectVisibility.hiddenIDs(in: "account").isEmpty)
 
         client.setInstance("https://example.invalid/solidtime")
         client.setMembership("member")
+        client.setTheme(.dark)
         client.setMenuBarDisplay(.today)
+        client.setMenuBarShowsClock(false)
         client.setMenuBarShowsSeconds(false)
         client.setMenuBarUsesProjectColor(true)
         var workspace = WorkspacePreferences()
         workspace.lunchWindow = LunchWindow(startMinute: 12 * 60, endMinute: 14 * 60)
         workspace.dailyGoalHours = 7.5
+        workspace.monthlyGoalHours = 153.5
+        workspace.calendarWeekdaysOnly = true
         workspace.idleReminderMinutes = 10
         client.setWorkspace(workspace)
         var visibility = ProjectVisibilityPreferences()
@@ -46,7 +54,9 @@ struct PreferencesClientTests {
         let stored = PreferencesStore(defaults: defaults).load()
         #expect(stored.instance == "https://example.invalid/solidtime")
         #expect(stored.membershipId == "member")
+        #expect(stored.theme == .dark)
         #expect(stored.menuBarDisplay == .today)
+        #expect(!stored.menuBarShowsClock)
         #expect(!stored.menuBarShowsSeconds)
         #expect(stored.menuBarUsesProjectColor)
         #expect(stored.workspace == workspace)

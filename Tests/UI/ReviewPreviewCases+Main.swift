@@ -1,13 +1,23 @@
 import AppKit
 import ComposableArchitecture
 @testable import FluidtimeCore
+import SwiftUI
 
 extension ReviewPreviewFixtures {
     func overviewCases() -> [ReviewPreviewCase] {
         var cases = [
             preview("main-overview", .main),
+            preview("main-invoice-locked", .main) { $0.workspace.tab = .invoice },
             preview("main-overview-charts", .main) { $0.workspace.tab = .analysis },
             preview("main-overview-daily", .main) { $0.workspace.tab = .daily },
+            preview("daily-projects", .main) { state in
+                state.workspace.tab = .daily
+                state.workspace.analysisPeriod = .custom
+                state.data.entries = state.data.entries.map { entry in
+                    guard entry.id == "day-1-15" else { return entry }
+                    return Self.entry(entry.id, start: entry.start, end: entry.end, project: "web")
+                }
+            },
             ReviewPreviewCase("main-welcome", .main, state: AppFeature.State()),
             preview("main-overview-empty", .main) { $0.data.active = nil; $0.data.entries = [] },
             preview("main-overview-unsynced", .main) { $0.data.lastSynced = nil },
@@ -17,6 +27,7 @@ extension ReviewPreviewFixtures {
             },
             preview("main-overview-reminder", .main) { $0.reminder = .idle },
             preview("main-overview-custom", .main) { $0.workspace.analysisPeriod = .custom },
+            preview("main-overview-monthly-reached", .main) { $0.preferences.workspace.monthlyGoalHours = 0.5 },
             preview("main-overview-targets-off", .main) {
                 $0.preferences.workspace.dailyGoalHours = 0; $0.preferences.workspace.weeklyGoalHours = 0
             },
@@ -25,11 +36,6 @@ extension ReviewPreviewFixtures {
         var minimum = preview("main-overview-minimum", .main)
         minimum.size = NSSize(width: 820, height: 620)
         cases.append(minimum)
-        var dailyNarrow = preview("main-overview-daily-narrow", .main) {
-            $0.workspace.tab = .daily
-        }
-        dailyNarrow.size = NSSize(width: 640, height: 760)
-        cases.append(dailyNarrow)
         var middle = preview("main-overview-middle", .main)
         middle.scroll = 0.5
         cases.append(middle)
@@ -43,7 +49,39 @@ extension ReviewPreviewFixtures {
         var dark = preview("main-overview-dark", .main)
         dark.dark = true
         cases.append(dark)
-        return cases
+        return cases + projectChartCases + narrowReportCases + hoverCases
+    }
+
+    private var projectChartCases: [ReviewPreviewCase] {
+        [preview("project-bars-single", .projectBars)] + [WorkspaceFeature.Tab.overview, .analysis, nil].map { tab in
+            let name = tab == .overview ? "overview-project-bars" : "analysis-project-bars"
+            return preview(tab == nil ? "project-bars-hover" : name, tab == nil ? .projectBars : .main) { state in
+                state.workspace.tab = tab
+                state.data.entries = state.data.entries.map { entry in
+                    guard entry.id.hasSuffix("-15") else { return entry }
+                    return Self.entry(entry.id, start: entry.start, end: entry.end, project: "web")
+                }
+            }
+        }
+    }
+
+    private var narrowReportCases: [ReviewPreviewCase] {
+        var trends = preview("main-analysis-narrow", .main) { $0.workspace.tab = .analysis }
+        trends.size = NSSize(width: 820, height: 620)
+        trends.dark = true
+        var dailyNarrow = preview("main-overview-daily-narrow", .main) {
+            $0.workspace.tab = .daily
+        }
+        dailyNarrow.size = NSSize(width: 640, height: 760)
+        return [trends, dailyNarrow]
+    }
+
+    private var hoverCases: [ReviewPreviewCase] {
+        [
+            preview("daily-hover-project", .timeline(0.03)),
+            preview("daily-hover-lunch", .timeline(0.46)),
+            preview("daily-hover-end", .timeline(0.98))
+        ]
     }
 
     func historyCases() -> [ReviewPreviewCase] {
@@ -55,6 +93,18 @@ extension ReviewPreviewFixtures {
             preview("main-history-updating", .main) { $0.workID = UUID(0); $0.showsProgress = true },
             preview("main-history-export-error", .main) { $0.workspace.exportError = String(localized: .exportFailed) }
         ].map { item in var item = item; item.state.workspace.tab = .history; return item }
+        let previous = calendar.date(byAdding: .year, value: -1, to: now)!
+        let acrossYears = preview("main-history-years", .main) {
+            $0.workspace.tab = .history
+            $0.workspace.history.period = .custom
+            $0.workspace.history.start = previous
+            $0.data.entries = [$0.data.active, Self.entry("previous", start: previous,
+                                                          end: previous.addingTimeInterval(3600))].compactMap(\.self)
+        }
+        cases.append(acrossYears)
+        var darkYears = ReviewPreviewCase("main-history-years-dark", .main, state: acrossYears.state)
+        darkYears.dark = true
+        cases.append(darkYears)
         var bottom = preview("main-history-bottom", .main) { $0.workspace.tab = .history }
         bottom.scroll = 1
         cases.append(bottom)
@@ -66,7 +116,35 @@ extension ReviewPreviewFixtures {
         customMinimum.size = minimum.size
         var dark = preview("main-history-dark", .main) { $0.workspace.tab = .history }
         dark.dark = true
-        return cases + [minimum, customMinimum, dark]
+        return cases + [minimum, customMinimum, dark] + calendarCases()
+    }
+
+    private func calendarCases() -> [ReviewPreviewCase] {
+        var lunch = preview("calendar-lunch", .main) { $0.workspace.tab = .calendar }
+        lunch.scroll = 0.55
+        var narrow = preview("calendar-lunch-dark", .main) { $0.workspace.tab = .calendar }
+        narrow.scroll = 0.55
+        narrow.dark = true
+        narrow.size = NSSize(width: 820, height: 620)
+        var weekdays = preview("calendar-weekdays", .main) {
+            $0.workspace.tab = .calendar
+            $0.preferences.workspace.calendarWeekdaysOnly = true
+        }
+        weekdays.scroll = lunch.scroll
+        var finish = preview("calendar-finish-dark", .main) {
+            $0.workspace.tab = .calendar
+            $0.preferences.workspace.dailyGoalHours = 3
+        }
+        finish.dark = true
+        finish.size = narrow.size
+        finish.scroll = narrow.scroll
+        var noTarget = preview("calendar-no-target", .main) {
+            $0.workspace.tab = .calendar
+            $0.preferences.workspace.dailyGoalHours = 0
+        }
+        noTarget.scroll = lunch.scroll
+        let hover = preview("calendar-finish-hover", .finishHover)
+        return [lunch, narrow, weekdays, finish, noTarget, hover]
     }
 
     func earningsCases() -> [ReviewPreviewCase] {
@@ -105,5 +183,33 @@ extension ReviewPreviewFixtures {
         }
         dark.dark = true
         return cases + [minimum, dark]
+    }
+}
+
+@MainActor
+extension ReviewPreviewCase {
+    var finishHoverPreview: AnyView {
+        AnyView(CalendarFinishMarker(message: .finishExpectedAt("16:45"), hovered: true)
+            .frame(width: 84)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
+            .calendarFinishPopup())
+    }
+
+    var projectBarsPreview: AnyView {
+        let analysis = state.workspace.analysis(state.data, at: .now, lunchWindow: LunchWindow())
+        let hovered = analysis.days.last { $0.projectTotals.count > 1 } ?? analysis.days.last
+        return AnyView(DailyWorkChart(days: analysis.days, calendar: analysis.calendar, projects: state.data.projects,
+                                      hoveredDate: hovered?.date).padding())
+    }
+
+    func timelinePreview(_ fraction: CGFloat) -> AnyView {
+        let calendar = state.workspace.calendar
+        let end = calendar.startOfDay(for: .now)
+        let start = calendar.date(byAdding: .day, value: -1, to: end)!
+        let analysis = TimeAnalysis(entries: state.data.entries, calendar: calendar,
+                                    interval: DateInterval(start: start, end: end), now: end)
+        let projects = Dictionary(uniqueKeysWithValues: state.data.projects.map { ($0.id, $0) })
+        return AnyView(DailyWorkTimeline(day: analysis.days[0], projects: projects, hoverFraction: fraction)
+            .padding(.horizontal, 16).padding(.top, 48))
     }
 }

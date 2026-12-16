@@ -65,23 +65,16 @@ struct EarningsOverviewSection: View {
     }
 
     private var lockedContent: some View {
-        HStack(alignment: .top, spacing: 12) {
-            Button { send(.reveal(.preview)) } label: {
-                Image(systemName: "touchid").font(.title2).padding(6)
-            }
-            .buttonStyle(.plain).foregroundStyle(.tint)
-            .help(.earningsReveal).accessibilityLabel(.earningsReveal)
-            .disabled(cannotUnlock)
-            VStack(alignment: .leading, spacing: 8) {
-                Text(.earningsHidden).font(.headline)
-                Text(.earningsPrivacyHelp).font(.callout).foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                HStack(spacing: 8) {
-                    Button(.earningsUnlockPreview) { send(.reveal(.preview)) }
-                        .disabled(cannotUnlock)
-                    if store.showsProgress {
-                        ProgressView().controlSize(.small).accessibilityLabel(.earningsUnlocking)
-                    }
+        VStack(alignment: .leading, spacing: 8) {
+            Text(.earningsPrivacyHelp).font(.callout).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 8) {
+                Button { send(.reveal(.preview)) } label: {
+                    Label(.earningsUnlockPreview, systemImage: "touchid")
+                }
+                .disabled(cannotUnlock)
+                if store.showsProgress {
+                    ProgressView().controlSize(.small).accessibilityLabel(.earningsUnlocking)
                 }
             }
         }
